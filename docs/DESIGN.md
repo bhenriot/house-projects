@@ -81,3 +81,9 @@ Smaller choices made in D3:
 - Long titles stop after three lines on the card. The project page shows them in full.
 
 Not checked yet: a real iPhone, including its keyboard and long press.
+
+## Final approval
+
+Boris approved the design on 2027-01-01, including the picture carousel and draggable steps. The trial estimates are
+believable to him. Two additions: an 11th house question, "Is the space under the roof lived in?", and Claude's figures are
+rounded up (rule in PLAN.md). The prototype shows neither; the build must. The reused Claude token is recorded in PLAN.md.

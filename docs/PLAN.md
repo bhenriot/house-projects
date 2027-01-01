@@ -1,6 +1,6 @@
 # House Projects: project plan
 
-Status: **approved by Boris 2027-01-01**; D1 and D2 decided, design round D3 in progress. Readers: Boris, then the Designer agent, then the Developer agent.
+Status: **approved by Boris 2027-01-01**; design approved 2027-01-01, build in progress. Readers: Boris, then the Designer agent, then the Developer agent.
 
 ## 1. Why and for whom
 
@@ -53,6 +53,8 @@ Users: Boris and Mui only, equal rights, English, iPhone first, desktop too. One
 - Shown as a range from the lower cost to the higher: DIY 10k and contractor 20k reads **€10k–20k**.
 - If only one is known or realistic (few people build an extension themselves), show that one: **~€20k**.
 - Costs are euros, VAT included.
+- **Claude's figures are rounded up** (Boris, 2027-01-01): to the next €10 below €500, €100 below €5,000, €500 below €20,000,
+  €1,000 above. A cost someone typed is never rounded.
 
 ### Claude fills in what's empty
 - On save, Claude fills any empty description, steps, DIY cost and contractor cost. The project is saved and visible
@@ -68,7 +70,7 @@ Users: Boris and Mui only, equal rights, English, iPhone first, desktop too. One
 - If Claude fails or the plan's usage limit is reached, the project works normally, shows "estimate later", and retries.
 
 ### Settings
-- **About the house**: about 10 questions, all skippable, each with ready-made answers to tap **and a free-text field to be more
+- **About the house**: 11 questions, all skippable, each with ready-made answers to tap **and a free-text field to be more
   specific** (Boris, 2027-01-01; Claude reads both), plus the facts learned from corrections (viewable, editable, removable).
   Until it's filled in, estimates are labelled "rough".
   1. Year built, roughly
@@ -80,7 +82,8 @@ Users: Boris and Mui only, equal rights, English, iPhone first, desktop too. One
   7. Garden or land area (m²)
   8. Access for deliveries: truck, van, or on foot only
   9. Near a protected monument or in a protected area: yes, no, don't know
-  10. What you're comfortable doing yourselves: painting, carpentry, plumbing, electrics, masonry
+  10. Is the space under the roof lived in? (Boris, 2027-01-01: it can change the roof estimate fourfold)
+  11. What you're comfortable doing yourselves: painting, carpentry, plumbing, electrics, masonry
 - **Who are you?** Pick Boris or Mui once per device. Used for comments and the unread dot. No passwords.
 
 ### Not in this version
