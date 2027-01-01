@@ -11,8 +11,9 @@ export const test = base.extend<{ start: (options?: Options, path?: string) => P
   start: async ({ page, request }, use) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => {
-      // WebKit's words for a picture still being kept for offline (offline.ts) when the page reloads. The app handles it.
-      if (/\/api\/pictures\/\w+\/card due to access control checks|^Context is stopped$/.test(e.message)) return;
+      // WebKit's words for a request cut off because the page went elsewhere: the board, or a picture being kept for
+      // offline (offline.ts). The app handles it.
+      if (/\/api\/(pictures\/\w+\/card|projects) due to access control checks|^Context is stopped$/.test(e.message)) return;
       errors.push(e.message);
     });
     await use(async (options = { six: true }, path = '/') => {

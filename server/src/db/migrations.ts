@@ -208,4 +208,17 @@ ALTER TABLE estimates ADD COLUMN kind TEXT NOT NULL DEFAULT 'fill' CHECK (kind I
 ALTER TABLE jobs ADD COLUMN waits INTEGER NOT NULL DEFAULT 0;
 `,
   },
+  {
+    id: 5,
+    name: 'guesses and corrections',
+    sql: `
+-- The facts Claude was given, to tell which corrections the costs don't use yet.
+ALTER TABLE estimates ADD COLUMN facts_json TEXT NOT NULL DEFAULT '[]' CHECK (json_valid(facts_json));
+-- 0 when it only filled in a description or steps: then an older estimate is still the one behind the costs.
+ALTER TABLE estimates ADD COLUMN for_costs INTEGER NOT NULL DEFAULT 1 CHECK (for_costs IN (0,1));
+-- Claude's new figure, rounded up, beside one a person typed. Empty once they chose.
+ALTER TABLE estimates ADD COLUMN diy_offer INTEGER;
+ALTER TABLE estimates ADD COLUMN contractor_offer INTEGER;
+`,
+  },
 ];

@@ -1,5 +1,5 @@
 // One project. The page itself is the editor: every field saves by itself.
-import { type Project, ProjectStatus, type StagedPicture } from '@house/shared';
+import { isRough, type Project, ProjectStatus, type StagedPicture } from '@house/shared';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { attachPicture, deleteProject, markRead, moveAndSay, movePicture, patchProject, removePicture, restorePicture, setStatus, unread } from './actions';
 import { NoBudget } from './Board';
@@ -10,7 +10,7 @@ import { an, budget, contractor, folk, STATUS, when } from './format';
 import { DateBox, HelperChips, OwnerChips, SeasonChips } from './pickers';
 import { AddPictureSheet, sendPicture } from './pictures';
 import { blockedOffline, toast, useStore } from './store';
-import { ClaudeNote } from './Claude';
+import { ClaudeNote, CostBasis } from './Claude';
 import { Steps } from './Steps';
 import { Chip, Icon, IconButton, Page, Sheet, SheetRow, Status, useWide } from './ui';
 
@@ -77,7 +77,8 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
   useEffect(() => close.current?.querySelector('button')?.focus({ preventScroll: true }), []);
 
   // Opening it, or seeing a comment arrive while it's open, clears the dot for this person.
-  const { me, offline } = useStore((s) => s);
+  const { me, offline, house } = useStore((s) => s);
+  const rough = isRough(house);
   const isNew = unread(p, me);
   useEffect(() => {
     if (me && isNew && !offline) markRead(p, me);
@@ -176,7 +177,7 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
             <Steps project={p} />
             <div className="sec">
               <h3>
-                Cost <small>{claude ? 'Rough estimate' : ''}</small>
+                Cost <small>{claude ? (rough ? 'Rough estimate' : 'Estimate') : ''}</small>
               </h3>
               <div className="two">
                 <CostField
@@ -194,6 +195,7 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
                   onSave={(contractorEur) => patchProject(p.id, { contractorEur })}
                 />
               </div>
+              <CostBasis project={p} />
             </div>
             <Comments project={p} />
             {!wide && whenSection}

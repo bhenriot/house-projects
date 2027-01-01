@@ -2,6 +2,7 @@
 import type { Board, ClaudeWork, Comment, Helper, Person, NewProject, Picture, Project, ProjectPatch, Step } from '@house/shared';
 import type { DB } from '../db/index.js';
 import { claudeWork } from '../ai/jobs.js';
+import { readBases, readHouse } from './house.js';
 import { moved } from './order.js';
 
 /** Something the app asked for that can't be done. `code` is for the app, never shown as is. */
@@ -86,8 +87,10 @@ export function readBoard(db: DB): Board {
     );
     const reads = group(db.prepare('SELECT project_id, person, last_read_id AS last FROM comment_reads').all() as { project_id: number; person: Person; last: number }[]);
     const work = claudeWork(db);
+    const bases = readBases(db, rows.map((r) => r.id));
     return {
       rev,
+      house: readHouse(db),
       projects: rows.map((r, i): Project => {
         const who = people.get(r.id) ?? [];
         return {
@@ -110,6 +113,7 @@ export function readBoard(db: DB): Board {
           bestSeason: r.best_season,
           pictures: (pictures.get(r.id) ?? []).map(({ id, key, width, height }) => ({ id, key, width, height })),
           claude: showWork(r, work.get(r.id)),
+          basis: bases.get(r.id) ?? null,
           comments: (comments.get(r.id) ?? []).map(({ id, author, text, at, edited }) => ({ id, author, text, at, edited: !!edited })),
           read: { boris: 0, mui: 0, ...Object.fromEntries((reads.get(r.id) ?? []).map((x) => [x.person, x.last])) },
         };
@@ -157,6 +161,9 @@ export function patchProject(db: DB, id: number, patch: ProjectPatch): void {
       set('description = ?, description_by = ?', patch.description || null, patch.description ? 'person' : 'cleared');
     if (patch.diyEur !== undefined && patch.diyEur !== old.diy_eur)
       set('diy_eur = ?, diy_by = ?', patch.diyEur, patch.diyEur === null ? 'cleared' : 'person');
+    // Whoever changes the cost has made their choice.
+    for (const [cost, now, before] of [['diy', patch.diyEur, old.diy_eur], ['contractor', patch.contractorEur, old.contractor_eur]] as const)
+      if (now !== undefined && now !== before) db.prepare(`UPDATE estimates SET ${cost}_offer = NULL WHERE project_id = ?`).run(id);
     if (patch.contractorEur !== undefined && patch.contractorEur !== old.contractor_eur)
       set('contractor_eur = ?, contractor_by = ?', patch.contractorEur, patch.contractorEur === null ? 'cleared' : 'person');
 

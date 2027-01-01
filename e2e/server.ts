@@ -44,15 +44,27 @@ const estimate = {
   steps: ['Measure the attic', 'Clear it out', 'Lay the wool'],
   diy: { eur: 1234, note: '80 m² of glass wool at €15' },
   contractor: { eur: 5001, note: '80 m² at €62' },
-  assumptions: [{ label: 'Attic floor area', value: '80', unit: 'm²', about: 'house' }],
-  sources: [],
+  assumptions: [
+    { label: 'Attic floor area', value: '80', unit: 'm²', about: 'house' },
+    { label: 'Insulation', value: 'glass wool, 30 cm', unit: null, about: 'project' },
+    { label: 'Existing insulation', value: 'none that has to go', unit: null, about: 'house' },
+    { label: 'Access', value: 'through a hatch', unit: null, about: 'house' },
+    { label: 'House older than 2 years', value: 'yes', unit: null, about: 'house' },
+  ],
+  sources: [
+    { title: 'Laine de verre 300 mm, prix au m²', url: 'https://www.bricolage.example/laine-de-verre' },
+    { title: 'Isolation des combles : prix 2026', url: 'https://prix.example/combles' },
+  ],
 };
+/** The costs of a second look, with the corrected area. */
+const second = { ...estimate, assumptions: estimate.assumptions.slice(1), sources: [], diy: { eur: 1470, note: '95 m² at €15' }, contractor: { eur: 5990, note: '95 m² at €62' } };
 const worker = new Worker(db, {
-  async send() {
+  async send(call) {
     while (mode === 'busy') await new Promise<void>((done) => (changed = done));
     if (mode === 'limit') throw new ClaudeLimitError('limit reached', new Date(Date.now() + 3600_000));
     if (mode === 'fail') throw new Error('no answer');
-    return { data: estimate, hits: [], stats: { durationMs: 1, turns: 1, searches: [], models: {}, listPriceUsd: 0, limits: [], tools: [], apiKeySource: null } };
+    const again = JSON.parse(call.prompt).last_estimate !== undefined;
+    return { data: again ? second : estimate, hits: estimate.sources, stats: { durationMs: 1, turns: 1, searches: [], models: {}, listPriceUsd: 0, limits: [], tools: [], apiKeySource: null } };
   },
 });
 
@@ -74,7 +86,7 @@ app.post('/test/reset', async (req) => {
   const { six, projects } = Reset.parse(req.body ?? {});
   setMode('off');
   await worker.idle();
-  for (const table of ['jobs', 'estimates', 'projects', 'pictures', 'staged_pictures', 'steps', 'people', 'comments', 'comment_reads']) db.exec(`DELETE FROM ${table}`);
+  for (const table of ['jobs', 'estimates', 'house_facts', 'project_facts', 'projects', 'pictures', 'staged_pictures', 'steps', 'people', 'comments', 'comment_reads']) db.exec(`DELETE FROM ${table}`);
   db.exec('DELETE FROM sqlite_sequence');
   if (six) await seedSix(db, dir);
   for (const project of projects) createProject(db, project);

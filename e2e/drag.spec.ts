@@ -194,6 +194,7 @@ test('two people moving at once keep a whole order, also with news during a drag
   }
   await Promise.all(Array.from({ length: 12 }, (_, i) => request.post(`/api/projects/${(i % 4) + 1}/move`, { data: { number: ((i * 3) % 6) + 1 } })));
   await page.reload();
+  await expect(page.locator('.card')).toHaveCount(isPhone ? 6 : 5);
   const shown = await titles(page);
   expect(new Set(shown).size).toBe(shown.length);
   expect(await plates(page)).toEqual(shown.map((_, i) => String(i + 1)));

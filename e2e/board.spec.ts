@@ -32,7 +32,12 @@ test('asks who you are once, and lets you change it', async ({ page, start, isPh
   await page.reload();
   await expect(page.locator('.card')).toHaveCount(6);
   await expect(sheet).toBeHidden();
-  await page.getByRole('button', { name: isPhone ? 'Menu' : 'You are Mui' }).click();
+  if (!isPhone) {
+    await page.getByRole('button', { name: 'Settings' }).click();
+    await expect(page.locator('main').getByRole('button', { name: 'Mui' })).toHaveAttribute('aria-pressed', 'true');
+    return;
+  }
+  await page.getByRole('button', { name: 'Menu' }).click();
   const menu = page.getByRole('dialog', { name: 'Menu' });
   await expect(menu.getByRole('button', { name: 'Mui' })).toHaveAttribute('aria-pressed', 'true');
   await shot(page, 'menu');

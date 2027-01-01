@@ -22,25 +22,25 @@
 - **B12** (2027-01-01): search, filters, sort and the Done view. All on the device (`web/src/find.ts`), so it also works offline.
 - **B13** (2027-01-01): Claude fills empty fields of a new project, in `server/src/ai/` (`jobs.ts`, `worker.ts`). Projects from before get the button
   "Fill in with Claude"; nothing starts for them by itself. Tried once with the real Claude: 24 seconds, 3 searches.
+- **B14** (2027-01-01): Settings with 11 house questions, corrected guesses, Re-estimate, price sources, in `shared/src/house.ts`, `server/src/board/house.ts`,
+  `web/src/Settings.tsx` and `web/src/Claude.tsx`. Two real runs: a corrected attic area (80 to 95 m²) changed only the area in the sums (8 seconds, no
+  search), and the next project used it (31 seconds, 3 searches).
 
 ## Next
 
-Boris's findings from `IPHONE-CHECK.md`, and **B14**: about the house, guesses, Re-estimate, price sources.
+Boris's findings from `IPHONE-CHECK.md`, and **B15**: polish with Boris and Mui on their own phones.
 
 ## Left out on purpose, and where it goes
 
-| What | Task | Where |
-|---|---|---|
-| Guesses, price sources, Re-estimate | B14 | Under the costs on the project page |
-| Settings, house questions | B14 | "Settings" in the menu and the desktop header |
+Nothing is left for a later task.
 
 - Searching ignores accents. It doesn't look in done projects. Opening the app again starts with everything shown in our own order.
 - The project being added is kept on the device (local storage), so it survives the iPhone closing the app behind the camera.
-- New words, not in the spec: "The projects didn’t load", "Check the connection to the house, then try again.", "You are Boris" in the desktop header.
+- New words, not in the spec: "The projects didn’t load", "Check the connection to the house, then try again.".
 - Giving a step a person or a date counts as editing it, so Claude's list becomes yours. Ticking doesn't.
 - A step typed on the project page but not added is added when the page closes, like the spec asks for "Add".
 - A cost that can't be read ("a lot") stays on screen with "That didn’t save. Try again."
-- The phone menu holds "Done projects" and "You are". On desktop "You are …" in the header opens the same sheet, until Settings exists (B14).
+- The phone menu holds "Done projects", "Settings" and "You are".
 
 - A half-typed comment isn't sent when the page closes; it's kept on the device and is there again when the project is opened.
 - Without a name picked on a device, the comment box is replaced by the two names. Comments are never sent to Claude.
@@ -50,6 +50,12 @@ Boris's findings from `IPHONE-CHECK.md`, and **B14**: about the house, guesses, 
 
 ## Surprises and things to know
 
+- **Guesses**: a list, not one line as in the prototype, because Claude makes up to 8. Whether one is about the house or the project is Claude's own judgement.
+- The same thing said twice (a question in Settings and a corrected guess): the last time counts. "Not sure" isn't sent.
+- "Fill in with Claude" for a description doesn't touch the costs, so it also doesn't use up a correction: "The costs still use…" stays.
+- A re-estimate that didn't search keeps the sources of the one before, because it keeps its prices.
+- **What Claude gets**: title, description, steps, answers, corrections, its own last estimate and the town. Not comments or pictures. Names, email, our domain and street addresses like
+  "12 rue Neuve" are taken out first (`scrub` in `estimate.ts`); an address written in another way can get through, so Settings asks to leave it out.
 - **Claude's jobs**: one at a time. A failure is tried again after 5 minutes and after an hour, then only when asked ("Try now"). A usage limit makes all
   jobs wait until Claude says it's over; that isn't a failure, but after 20 times in a row it stops too. A restart picks up the interrupted job.
 - Claude's own figures are in `estimates`, not rounded. They're rounded up only on the way into a project, so never twice.
@@ -68,8 +74,7 @@ Boris's findings from `IPHONE-CHECK.md`, and **B14**: about the house, guesses, 
 - Changes sent by another website open in the same browser are refused (`sec-fetch-site`), because there is no login.
 - Setting a done project to another status puts it last. With `keepPlace: true`, for Undo, it returns to its old place.
 - **Re-estimates must send the previous estimate**, or Claude may switch method and the cost jumps for the wrong reason. `estimateProject` takes it as `last`.
-- **A correction must keep the name of the guess it corrects** ("Loft floor area", not "Roof area"). For B14: store it under the guess's own label.
-- For B14: the house questions should ask whether the space under the roof is lived in. It changes the roof estimate about fourfold.
+- **A correction keeps the name of the guess it corrects** ("Loft floor area", not "Roof area"): with another name Claude may ignore it.
 - One search result was a dead page, so a source link can fail.
 - Two figures 20 to 25% apart can come from the same facts. Don't present a small change as news.
 - The database itself refuses to let Claude write over a person's text or a cleared field (`who wrote it` is `empty`, `claude`, `person` or `cleared`).

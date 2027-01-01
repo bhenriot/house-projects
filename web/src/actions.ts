@@ -1,5 +1,6 @@
 // Changes to projects, each with what it looks like before the server answers.
-import type { Board, Comment, Person, Picture, Project, ProjectPatch, StepPatch } from '@house/shared';
+import type { Answer as HouseAnswer, Board, Comment, Guess, LearnedFact, Person, Picture, Project, ProjectPatch, StepPatch } from '@house/shared';
+import { euros } from './format';
 import { change, getState, toast } from './store';
 
 type Answer = { board: Board };
@@ -126,3 +127,28 @@ export const tryNow = (p: Project) =>
   change<Answer>('POST', `/api/projects/${p.id}/retry`, undefined, {
     now: edit(p.id, (x) => ({ ...x, claude: x.claude && { ...x.claude, state: 'working' } })),
   });
+
+// Behind Claude's costs.
+export async function correctGuess(p: Project, guess: Guess, value: string) {
+  const done = await change<Answer>('POST', `/api/projects/${p.id}/guess`, { label: guess.label, value });
+  if (done) toast(guess.about === 'house' ? `${guess.label} saved for future projects` : 'Saved for this project');
+  return done;
+}
+export const reestimate = (p: Project) =>
+  change<Answer>('POST', `/api/projects/${p.id}/reestimate`, undefined, {
+    now: edit(p.id, (x) => ({ ...x, claude: { kind: 'reestimate', state: 'working', again: true } })),
+  });
+export async function answerOffer(p: Project, cost: 'diy' | 'contractor', use: boolean) {
+  const mine = cost === 'diy' ? p.diyEur : p.contractorEur;
+  const done = await change<Answer>('POST', `/api/projects/${p.id}/offer`, { cost, use });
+  if (done && use && mine !== null)
+    toast(`Changed from ${euros(mine)}`, 'Undo', () => void patchProject(p.id, cost === 'diy' ? { diyEur: mine } : { contractorEur: mine }));
+}
+
+// About the house.
+export const saveAnswer = (question: string, answer: HouseAnswer) => change<Answer>('PUT', `/api/house/answers/${question}`, answer);
+export const editFact = (fact: LearnedFact, value: string) => change<Answer>('PATCH', `/api/house/facts/${fact.id}`, { value });
+export async function removeFact(fact: LearnedFact) {
+  if (await change<Answer>('DELETE', `/api/house/facts/${fact.id}`))
+    toast(`${fact.label} removed`, 'Undo', () => void change('POST', `/api/house/facts/${fact.id}/restore`));
+}

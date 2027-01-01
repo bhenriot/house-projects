@@ -6,6 +6,7 @@ import { Board, DoneBoard } from './Board';
 import { ALL } from './find';
 import { PEOPLE } from './format';
 import { Header } from './Header';
+import { QuestionPage, Settings } from './Settings';
 import { ProjectPage } from './ProjectPage';
 import { close, openView, useRoute } from './router';
 import { blockedOffline, refresh, setMe, startStore, toast, useStore } from './store';
@@ -41,6 +42,15 @@ function Menu({ done, onClose }: { /** how many */ done: number; onClose: () => 
         }}
       >
         Done projects
+      </SheetRow>
+      <SheetRow
+        icon="gear"
+        onClick={() => {
+          onClose();
+          openView('/settings');
+        }}
+      >
+        Settings
       </SheetRow>
       <div className="opt" style={{ cursor: 'default' }}>
         <span>You are</span>
@@ -79,8 +89,8 @@ export function App() {
 
   const route = useRoute();
   // What's on screen, or behind a project.
-  const [view, setView] = useState<'board' | 'done'>('board');
-  if ((route.page === 'board' || route.page === 'done') && route.page !== view) setView(route.page);
+  const [view, setView] = useState<'board' | 'done' | 'settings'>('board');
+  if ((route.page === 'board' || route.page === 'done' || route.page === 'settings') && route.page !== view) setView(route.page);
   useEffect(() => scrollTo(0, 0), [view]);
   const [find, setFind] = useState(ALL);
   const [finding, setFinding] = useState(false);
@@ -141,6 +151,7 @@ export function App() {
           )}
           {board && view === 'board' && <Board projects={board} find={find} filters={finding} onFind={(f) => setFind((now) => ({ ...now, ...f }))} />}
           {done && view === 'done' && <DoneBoard projects={done} />}
+          {projects && view === 'settings' && <Settings question={route.page === 'settings' ? route.question : null} />}
           {!projects && failed && (
             <div className="none">
               <h2>The projects didn’t load</h2>
@@ -153,6 +164,7 @@ export function App() {
         </main>
       </div>
       {project && <ProjectPage key={project.id} project={project} count={board?.length ?? 0} onClose={close} />}
+      {route.page === 'settings' && route.question !== null && !wide && projects && <QuestionPage number={route.question} />}
       {route.page === 'new' && (
         <AddPage
           onClose={close}
@@ -164,7 +176,7 @@ export function App() {
       )}
       {!me && !later && projects && <FirstVisit onClose={() => setLater(true)} />}
       {menu && <Menu done={done?.length ?? 0} onClose={() => setMenu(false)} />}
-      <Toast wide={wide} aboveFooter={route.page === 'new'} />
+      <Toast wide={wide} aboveFooter={route.page === 'new' || (route.page === 'settings' && route.question !== null && !wide)} />
       <p id="grip-help" hidden>
         Drag it, or use the up and down arrow keys.
       </p>

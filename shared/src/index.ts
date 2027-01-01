@@ -2,6 +2,7 @@
 import { z } from 'zod';
 
 export * from './common.js';
+export * from './house.js';
 export * from './board.js';
 
 const Check = z.object({ ok: z.boolean(), detail: z.string() });

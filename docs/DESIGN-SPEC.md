@@ -127,7 +127,7 @@ A step typed but not yet added is saved too. If everything is filled in, don't c
 **Sheet.** Title, close button, content. One sheet at a time, above the page. Tap outside, close button or Escape closes it.
 
 **House question.** Tap answers, then "In your own words", then Skip and Next. Next with nothing filled in counts as Skip.
-On the phone: one question per screen with a 10-part progress line. On desktop: it opens in place, in the list.
+On the phone: one question per screen with an 11-part progress line. On desktop: it opens in place, in the list.
 
 **Message (toast).** 7 seconds with a button, 10 after deleting a project, 4 without a button. Only one at a time.
 On the phone it's under the header on the board, and at the bottom on a page or sheet, above the footer if there is one. On desktop it's at the bottom.
@@ -202,7 +202,7 @@ Same on the project page and in "Add more details".
 | House fact corrected | Roof area saved for future projects | |
 | Project-only guess corrected | Saved for this project | |
 | House fact removed | Roof area removed | Undo |
-| Last house question | All 10 done. Thank you. | |
+| Last house question | All 11 done. Thank you. | |
 | Change tried offline | You’re offline, so this can’t be saved. | |
 
 **Notices on the board**
@@ -229,12 +229,12 @@ Same on the project page and in "Add more details".
 - Limit: "**Estimate later.** Claude has reached its limit for now. It tries again by itself." Button: "Try now".
 - Failed: "**Estimate later.** Claude couldn’t finish this one. It tries again by itself." Button: "Try now".
 - Something empty: "Fill in with Claude".
-- Heading beside Cost: "Rough estimate" until all 10 house questions are answered or skipped, then "Estimate". Nothing when both figures are a person’s.
-- Guess: "Claude assumed 80 m² of roof", "Change". After a correction: "Roof area: 95 m², from you".
+- Heading beside Cost: "Rough estimate" until all 11 house questions are answered or skipped, then "Estimate". Nothing when both figures are a person’s.
+- Guesses, one per line, three at first: "Claude assumed roof area: 80 m²", "Change". "Show N more guesses". After a correction: "Roof area: 95 m², from you".
 - In the correction sheet: "This is about the house, so it’s saved for future projects too." or "This stays with this project."
-- After a correction: "The costs still use 80 m²." Button: "Re-estimate". Then "Estimating again with 95 m²".
+- After a correction: "The costs still use 80 m²." With several, or a long one: "The costs don’t use your corrections yet." Button: "Re-estimate". Then "Estimating again with 95 m²".
 - New figure beside yours: "**Claude now says €10.7k** for a roofer. Yours is €8k." Buttons: "Use €10.7k", "Keep mine".
-- "See the 3 price sources". Each source is a link that opens in a new tab.
+- "See the 3 price sources". Each source is a link that opens in a new tab. Below them, how Claude worked out each cost. Without sources: "See how Claude got here".
 
 **Picture from a link**
 
@@ -245,10 +245,10 @@ Same on the project page and in "Add more details".
 **Settings**
 
 - "Who are you?", "For comments and the red dot, on this device only." First visit: "You choose once on each phone or computer. It’s for comments and the red dot."
-- "N of 10 done. Estimates say “rough” until you’ve answered or skipped the rest.", button "Answer the other N". After that: "All 10 done. Estimates no longer say “rough”."
-- "In your own words", "Use this alone, or with an answer above."
+- "N of 11 done. Estimates say “rough” until you’ve answered or skipped the rest.", button "Answer the other N". After that: "All 11 done. Estimates no longer say “rough”."
+- "In your own words", "Use this alone, or with an answer above. Claude gets your answers for its estimates, so leave out your street address."
 - "Learned from your corrections", "Claude uses these in every new estimate." Empty: "When you correct a guess about the house, it’s kept here."
-- The 10 questions, their answers and examples are in the prototype’s `Q` list.
+- The 11 questions, their answers and examples are in `shared/src/house.ts`. The prototype has 10; "Is the space under the roof lived in?" was added later.
 
 **Nothing set:** "No owner yet", "No date", "Add a description", "Add a step", "Add a comment".
 

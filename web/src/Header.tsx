@@ -1,11 +1,9 @@
 import { useEffect, useRef } from 'react';
-import { PEOPLE } from './format';
 import { open, openView } from './router';
-import { useStore } from './store';
 import { Icon, IconButton } from './ui';
 
 interface Props {
-  view: 'board' | 'done';
+  view: 'board' | 'done' | 'settings';
   q: string;
   /** The search field (phone) and the filters are open. */
   finding: boolean;
@@ -17,7 +15,6 @@ interface Props {
 }
 
 export function Header({ view, q, finding, onSearch, onFinding, onHome, onMenu }: Props) {
-  const me = useStore((s) => s.me);
   const field = useRef<HTMLInputElement>(null);
   const board = view === 'board';
   const opened = useRef(false);
@@ -28,7 +25,7 @@ export function Header({ view, q, finding, onSearch, onFinding, onHome, onMenu }
   return (
     <header className={`hd ${board ? (finding ? 'find' : '') : 'sub'}`}>
       <IconButton icon="back" label="Back to the board" className="bk" onClick={onHome} />
-      <h1>{board ? 'House Projects' : 'Done projects'}</h1>
+      <h1>{board ? 'House Projects' : view === 'done' ? 'Done projects' : 'Settings'}</h1>
       <label className="field">
         <Icon name="find" />
         <input
@@ -79,11 +76,11 @@ export function Header({ view, q, finding, onSearch, onFinding, onHome, onMenu }
       >
         Filter and sort
       </button>
-      <button type="button" className={`lk wide ${board ? '' : 'on'}`} aria-current={board ? undefined : 'page'} onClick={() => openView('/done')}>
+      <button type="button" className={`lk wide ${view === 'done' ? 'on' : ''}`} aria-current={view === 'done' ? 'page' : undefined} onClick={() => openView('/done')}>
         Done
       </button>
-      <button type="button" className="lk wide" onClick={onMenu}>
-        {me ? `You are ${PEOPLE[me]}` : 'Who are you?'}
+      <button type="button" className={`lk wide ${view === 'settings' ? 'on' : ''}`} aria-current={view === 'settings' ? 'page' : undefined} onClick={() => openView('/settings')}>
+        Settings
       </button>
       <button type="button" className="go wide" onClick={() => open('/new')}>
         <Icon name="add" />

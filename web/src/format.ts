@@ -28,6 +28,7 @@ export function readEuros(typed: string): number | null | undefined {
   return value <= 10_000_000 ? value : undefined;
 }
 
+export const inWords = (f: { value: string; unit: string | null }) => (f.unit ? `${f.value} ${f.unit}` : f.value);
 export const an = (word: string) => (/^[aeiou]/i.test(word) ? 'an ' : 'a ') + word.toLowerCase();
 export const contractor = (p: Pick<Project, 'contractorLabel'>) => p.contractorLabel || 'Contractor';
 export const nameOf = (who: Helper, p: Pick<Project, 'contractorLabel'>) => (who === 'contractor' ? contractor(p) : PEOPLE[who]);

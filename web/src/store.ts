@@ -1,5 +1,5 @@
 // What the app knows: the board from the server, changes still on their way, and who is using this device.
-import { type Board, Person, type Project } from '@house/shared';
+import { type Board, type House, Person, type Project } from '@house/shared';
 import { useEffect, useSyncExternalStore } from 'react';
 import { keepCards, saveBoard, savedBoard } from './offline';
 
@@ -12,6 +12,7 @@ interface State {
   failed: boolean;
   /** No connection, or the server doesn't answer. Look, but don't change. */
   offline: boolean;
+  house: House;
   me: Person | null;
   toast: Toast | null;
 }
@@ -31,7 +32,7 @@ function savedMe(): Person | null {
   }
 }
 
-let state: State = { projects: null, failed: false, offline: !navigator.onLine, me: savedMe(), toast: null };
+let state: State = { projects: null, failed: false, offline: !navigator.onLine, house: { answers: {}, facts: [] }, me: savedMe(), toast: null };
 const listeners = new Set<() => void>();
 function set(next: Partial<State>) {
   state = { ...state, ...next };
@@ -63,7 +64,7 @@ function show() {
   if (!server || holds) return;
   let projects = server.projects;
   for (const change of pending) projects = renumber(change(projects));
-  set({ projects, failed: false });
+  set({ projects, house: server.house, failed: false });
 }
 
 function accept(board: Board) {

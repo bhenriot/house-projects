@@ -4,6 +4,7 @@
 //   waiting  Claude's usage limit was reached. Everything waits until run_after, not just this job
 //   done, failed (gave up; someone can press "Try now")
 import type { ClaudeWork } from '@house/shared';
+import { costEstimate } from '../board/house.js';
 import { AppError, bump, empties, getProject } from '../board/projects.js';
 import type { DB } from '../db/index.js';
 
@@ -50,6 +51,19 @@ export function askFill(db: DB, project: number, canRun: boolean): void {
     if (isOpen(db, project)) retry(db, project);
     else queueFill(db, project);
     if (!canRun) db.prepare("UPDATE jobs SET status = 'failed', error = 'no Claude token' WHERE project_id = ? AND status = 'queued'").run(project);
+    bump();
+  })();
+}
+
+/** "Re-estimate": the costs again, with what's known now. */
+export function askAgain(db: DB, project: number, canRun: boolean): void {
+  db.transaction(() => {
+    if (getProject(db, project).status === 'done') throw new AppError(409, 'done');
+    if (!costEstimate(db, project)) throw new AppError(409, 'no_estimate');
+    const open = db.prepare("SELECT id, status FROM jobs WHERE project_id = ? AND status IN ('queued','running','waiting')").get(project) as { id: number; status: string } | undefined;
+    if (open?.status === 'running') throw new AppError(409, 'busy');
+    if (open) db.prepare("UPDATE jobs SET status = 'done', finished_at = datetime('now') WHERE id = ?").run(open.id);
+    db.prepare("INSERT INTO jobs (project_id, kind, status, error) VALUES (?, 'reestimate', ?, ?)").run(project, canRun ? 'queued' : 'failed', canRun ? null : 'no Claude token');
     bump();
   })();
 }

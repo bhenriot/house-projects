@@ -1,5 +1,6 @@
 // The board as the server sends it, and what the app may send back.
 import { z } from 'zod';
+import { House } from './house.js';
 import { Person, ProjectStatus, WrittenBy } from './common.js';
 
 export const Season = z.enum(['spring', 'summer', 'autumn', 'winter']);
@@ -37,6 +38,30 @@ export const ClaudeWork = z.object({
 });
 export type ClaudeWork = z.infer<typeof ClaudeWork>;
 
+/** Something Claude assumed, or a correction of it. */
+export const Guess = z.object({
+  label: z.string(),
+  value: z.string(),
+  unit: z.string().nullable(),
+  about: z.enum(['house', 'project']),
+  fromYou: z.boolean(),
+  /** What the costs on the page were worked out with, when that's something else. */
+  costsUse: z.string().nullable(),
+});
+export type Guess = z.infer<typeof Guess>;
+
+/** Behind Claude's costs. */
+export const CostBasis = z.object({
+  guesses: z.array(Guess),
+  sources: z.array(z.object({ title: z.string(), url: z.string() })),
+  diyNote: z.string(),
+  contractorNote: z.string(),
+  /** A new figure from Claude, beside one a person typed. */
+  diyOffer: z.number().nullable(),
+  contractorOffer: z.number().nullable(),
+});
+export type CostBasis = z.infer<typeof CostBasis>;
+
 export const Project = z.object({
   id: z.number(),
   /** Place on the board, from 1. Null when done. */
@@ -61,6 +86,8 @@ export const Project = z.object({
   pictures: z.array(Picture),
   /** Null when there's nothing to say about it. */
   claude: ClaudeWork.nullable().default(null),
+  /** Null until Claude has made an estimate. */
+  basis: CostBasis.nullable().default(null),
   /** Oldest first. */
   comments: z.array(Comment).default([]),
   /** Id of the newest comment each person has seen. */
@@ -76,6 +103,7 @@ export const Board = z.object({
   rev: z.number(),
   /** Numbered projects in their order, then the done ones, newest first. */
   projects: z.array(Project),
+  house: House.default({ answers: {}, facts: [] }),
 });
 export type Board = z.infer<typeof Board>;
 
@@ -131,6 +159,12 @@ export const NewComment = z.strictObject({ author: Person, text: CommentText });
 /** Who is asking. Only the author may change a comment. */
 export const ByPerson = z.strictObject({ author: Person });
 export const MarkRead = z.strictObject({ person: Person, last: z.number().int().positive() });
+
+const FactValue = z.string().trim().min(1).max(200);
+/** `label` is the guess's own name, as Claude gave it. */
+export const Correction = z.strictObject({ label: z.string().min(1).max(200), value: FactValue });
+export const FactPatch = z.strictObject({ value: FactValue });
+export const OfferAnswer = z.strictObject({ cost: z.enum(['diy', 'contractor']), use: z.boolean() });
 
 export const PictureLink = z.strictObject({ url: z.url({ protocol: /^https?$/ }).max(4000) });
 export const AddPicture = z.strictObject({ key: z.string() });
