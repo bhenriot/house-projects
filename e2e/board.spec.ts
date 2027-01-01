@@ -40,17 +40,15 @@ test('asks who you are once, and lets you change it', async ({ page, start, isPh
   await expect(menu).toBeHidden();
 });
 
-test('keeps done projects at the end, without a number, and long titles in three lines', async ({ page, start }) => {
+test('long titles in three lines', async ({ page, start }) => {
   await start({
     projects: [
-      { title: 'Paint the hallway', status: 'done', diyEur: 180 },
       { title: 'Replace the old wooden shutters on the street side, repaint the ones facing the garden, and fix the hinge that squeaks' },
       { title: 'Donaudampfschifffahrtsgesellschaftskapitänswitwe' },
     ],
   });
-  await expect(page.locator('.plate')).toHaveText(['1', '2', '']);
-  expect((await titles(page))[2]).toBe('Paint the hallway');
-  await shot(page, 'long-and-done');
+  await expect(page.locator('.plate')).toHaveText(['1', '2']);
+  await shot(page, 'long');
 });
 
 test('never scrolls sideways at 360', async ({ page, start, isPhone }) => {

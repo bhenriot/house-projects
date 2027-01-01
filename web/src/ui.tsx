@@ -8,6 +8,12 @@ import { clearToast, useStore } from './store';
 // ---------- icons ----------
 
 const PATHS = {
+  find: (
+    <>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5 5" />
+    </>
+  ),
   add: <path d="M12 4v16M4 12h16" />,
   back: <path d="m14.5 5-7 7 7 7" />,
   dots: <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3.5" />,

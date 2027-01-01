@@ -33,12 +33,15 @@ interface Live {
   dropping?: boolean;
 }
 
-/** `ids` are the numbered projects in order; only those can be dragged. `onDrop` gets the new number, from 1. */
-export function useCardDrag(grid: RefObject<HTMLOListElement | null>, ids: number[], onDrop: (id: number, number: number) => void): CardDrag | null {
+/**
+ * `ids` are the numbered projects in order; only those can be dragged. `onDrop` gets the new number, from 1.
+ * `refuse` is there when dragging is off: it says why.
+ */
+export function useCardDrag(grid: RefObject<HTMLOListElement | null>, ids: number[], onDrop: (id: number, number: number) => void, refuse: (() => void) | null): CardDrag | null {
   const [drag, setDrag] = useState<CardDrag | null>(null);
-  const now = useRef({ ids, onDrop });
+  const now = useRef({ ids, onDrop, refuse });
   useEffect(() => {
-    now.current = { ids, onDrop };
+    now.current = { ids, onDrop, refuse };
   });
 
   useEffect(() => {
@@ -56,6 +59,11 @@ export function useCardDrag(grid: RefObject<HTMLOListElement | null>, ids: numbe
 
     const begin = (card: HTMLElement, x: number, y: number) => {
       if (live || getState().offline || now.current.ids.length < 2 || !card.isConnected) return false;
+      if (now.current.refuse) {
+        ignoreClicksUntil = performance.now() + 400;
+        now.current.refuse();
+        return false;
+      }
       const id = idOf(card);
       const order = now.current.ids;
       const box = card.getBoundingClientRect();

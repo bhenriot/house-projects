@@ -89,7 +89,9 @@ test('a picture that isn’t one is refused, and added projects can start as don
   await add.getByRole('button', { name: 'Done' }).click();
   await add.getByRole('button', { name: 'Add project' }).click();
   await expect(page.getByText('Added to Done')).toBeVisible();
-  await expect(page.locator('.card.done')).toHaveCount(1);
+  await expect(page.locator('.card')).toHaveCount(0);
+  await page.goto('/done');
+  await expect.poll(() => titles(page)).toEqual(['Repair the garden gate']);
 });
 
 test('opens a project at its own address; back closes it', async ({ page, start }) => {
@@ -250,14 +252,15 @@ test('status, owner, date: saved at once from their sheets', async ({ page, star
   await page.getByRole('button', { name: 'Status: Doing. Change' }).click();
   await dialog(page, 'Status').getByRole('button', { name: 'Done' }).click();
   await expect(page.getByText('Moved to Done')).toBeVisible();
-  await expect.poll(() => titles(page)).toEqual(['Shelf', 'Lamp']);
+  await expect.poll(() => titles(page)).toEqual(['Shelf']);
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect.poll(() => titles(page)).toEqual(['Lamp', 'Shelf']);
   // Done projects stay reachable, and can come back.
   await card(page, 'Lamp').click();
   await page.getByRole('button', { name: 'Status: Doing. Change' }).click();
   await dialog(page, 'Status').getByRole('button', { name: 'Done' }).click();
-  await expect.poll(() => titles(page)).toEqual(['Shelf', 'Lamp']);
+  await expect.poll(() => titles(page)).toEqual(['Shelf']);
+  await page.goto('/done');
   await card(page, 'Lamp').click();
   await page.getByRole('button', { name: 'Status: Done. Change' }).click();
   await dialog(page, 'Status').getByRole('button', { name: 'Idea' }).click();

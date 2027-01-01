@@ -2,12 +2,14 @@ import { Person } from '@house/shared';
 import { useEffect, useState } from 'react';
 import { moveAndSay, projectNow } from './actions';
 import { AddPage } from './AddPage';
-import { Board } from './Board';
+import { Board, DoneBoard } from './Board';
+import { ALL } from './find';
 import { PEOPLE } from './format';
+import { Header } from './Header';
 import { ProjectPage } from './ProjectPage';
-import { close, open, useRoute } from './router';
+import { close, openView, useRoute } from './router';
 import { blockedOffline, refresh, setMe, startStore, toast, useStore } from './store';
-import { calm, Chip, Icon, IconButton, Sheet, Toast, useKeyboardSpace, usePageOpen, useSheetOpen, useWide } from './ui';
+import { calm, Chip, Sheet, SheetRow, Toast, useKeyboardSpace, usePageOpen, useSheetOpen, useWide } from './ui';
 
 function FirstVisit({ onClose }: { onClose: () => void }) {
   return (
@@ -26,10 +28,20 @@ function FirstVisit({ onClose }: { onClose: () => void }) {
   );
 }
 
-function Menu({ onClose }: { onClose: () => void }) {
+function Menu({ done, onClose }: { /** how many */ done: number; onClose: () => void }) {
   const me = useStore((s) => s.me);
   return (
     <Sheet title="Menu" onClose={onClose}>
+      <SheetRow
+        icon="ok"
+        note={String(done)}
+        onClick={() => {
+          onClose();
+          openView('/done');
+        }}
+      >
+        Done projects
+      </SheetRow>
       <div className="opt" style={{ cursor: 'default' }}>
         <span>You are</span>
         <span className="chs" style={{ marginLeft: 'auto' }}>
@@ -66,6 +78,19 @@ export function App() {
   useEffect(startStore, []);
 
   const route = useRoute();
+  // What's on screen, or behind a project.
+  const [view, setView] = useState<'board' | 'done'>('board');
+  if ((route.page === 'board' || route.page === 'done') && route.page !== view) setView(route.page);
+  useEffect(() => scrollTo(0, 0), [view]);
+  const [find, setFind] = useState(ALL);
+  const [finding, setFinding] = useState(false);
+  const home = () => {
+    setFind(ALL);
+    setFinding(false);
+    if (view !== 'board') close();
+  };
+  const board = projects?.filter((p) => p.number !== null);
+  const done = projects?.filter((p) => p.number === null);
   const project = route.page === 'project' ? projects?.find((p) => p.id === route.id) : undefined;
   const gone = route.page === 'project' && projects && !project;
   useEffect(() => {
@@ -76,6 +101,7 @@ export function App() {
   useEffect(() => {
     if (!offline) return;
     const stop = (e: InputEvent) => {
+      if (e.target instanceof HTMLElement && e.target.dataset.offline !== undefined) return; // searching works offline
       e.preventDefault();
       blockedOffline();
     };
@@ -86,18 +112,18 @@ export function App() {
   return (
     <>
       <div id="app" inert={page || sheet}>
-        <header className="hd">
-          <h1>House Projects</h1>
-          <IconButton icon="menu" label="Menu" className="nar" onClick={() => setMenu(true)} />
-          <button type="button" className="lk wide" onClick={() => setMenu(true)}>
-            {me ? `You are ${PEOPLE[me]}` : 'Who are you?'}
-          </button>
-          <IconButton icon="add" label="Add a project" className="nar add" onClick={() => open('/new')} />
-          <button type="button" className="go wide" onClick={() => open('/new')}>
-            <Icon name="add" />
-            Add project
-          </button>
-        </header>
+        <Header
+          view={view}
+          q={find.q}
+          finding={finding}
+          onSearch={(q) => {
+            setFind((f) => ({ ...f, q }));
+            if (view !== 'board') close();
+          }}
+          onFinding={setFinding}
+          onHome={home}
+          onMenu={() => setMenu(true)}
+        />
         <main>
           {offline && (
             <div id="off">
@@ -106,7 +132,8 @@ export function App() {
               </div>
             </div>
           )}
-          {projects && <Board projects={projects} />}
+          {board && view === 'board' && <Board projects={board} find={find} filters={finding} onFind={(f) => setFind((now) => ({ ...now, ...f }))} />}
+          {done && view === 'done' && <DoneBoard projects={done} />}
           {!projects && failed && (
             <div className="none">
               <h2>The projects didn’t load</h2>
@@ -118,10 +145,18 @@ export function App() {
           )}
         </main>
       </div>
-      {project && <ProjectPage key={project.id} project={project} count={projects?.filter((p) => p.number !== null).length ?? 0} onClose={close} />}
-      {route.page === 'new' && <AddPage onClose={close} onAdded={added} />}
+      {project && <ProjectPage key={project.id} project={project} count={board?.length ?? 0} onClose={close} />}
+      {route.page === 'new' && (
+        <AddPage
+          onClose={close}
+          onAdded={(id) => {
+            home(); // nothing may hide the new one
+            added(id);
+          }}
+        />
+      )}
       {!me && !later && projects && <FirstVisit onClose={() => setLater(true)} />}
-      {menu && <Menu onClose={() => setMenu(false)} />}
+      {menu && <Menu done={done?.length ?? 0} onClose={() => setMenu(false)} />}
       <Toast wide={wide} aboveFooter={route.page === 'new'} />
       <p id="grip-help" hidden>
         Drag it, or use the up and down arrow keys.

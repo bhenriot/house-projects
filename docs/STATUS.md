@@ -19,28 +19,28 @@
 - **B9** (2027-01-01): live at projects.meandfrenchie.com, with Caddy, the nightly backup (04:20) and a tested restore in production.
 - **B10** (2027-01-01): Homepage link done. Kuma monitor: Boris adds it by hand (homelab `TODO.md`).
 - **B11** (2027-01-01): comments, and the red dot for the other person. Oldest first. Only the author can edit or delete.
+- **B12** (2027-01-01): search, filters, sort and the Done view. All on the device (`web/src/find.ts`), so it also works offline.
 
 ## Next
 
-Boris's findings from `IPHONE-CHECK.md`, and **B12**: search, filters, sort, Done view.
+Boris's findings from `IPHONE-CHECK.md`, and **B13**: Claude fills empty fields.
 
 ## Left out on purpose, and where it goes
 
 | What | Task | Where |
 |---|---|---|
-| Search, filters, sort, Done view (and turning off dragging, with the reason) | B12 | Magnifying glass in the phone header; search field, "Filter and sort" and "Done" in the desktop header; "Done projects" in the menu |
 | "Claude fills in only what you leave empty.", "Fill in with Claude", "Estimating", "Estimate later" | B13 | Under "Add more details" (`AddPage.tsx`), under the description (`ProjectPage.tsx`), on the card |
 | Guesses, price sources, Re-estimate | B14 | Under the costs on the project page |
 | Settings, house questions | B14 | "Settings" in the menu and the desktop header |
 
-- **Done projects** sit at the end of the board, with a tick and no number, until B12 gives them their own view. They can't be dragged.
+- Searching ignores accents. It doesn't look in done projects. Opening the app again starts with everything shown in our own order.
 - "Claude's suggestion", "Claude's figure" and "Rough estimate" do show, but only on something Claude wrote, which for now is only the seed data.
 - The project being added is kept on the device (local storage), so it survives the iPhone closing the app behind the camera.
 - New words, not in the spec: "The projects didn’t load", "Check the connection to the house, then try again.", "You are Boris" in the desktop header.
 - Giving a step a person or a date counts as editing it, so Claude's list becomes yours. Ticking doesn't.
 - A step typed on the project page but not added is added when the page closes, like the spec asks for "Add".
 - A cost that can't be read ("a lot") stays on screen with "That didn’t save. Try again."
-- The menu holds only "You are Boris / Mui". On desktop the same sheet opens from "You are …" in the header.
+- The phone menu holds "Done projects" and "You are". On desktop "You are …" in the header opens the same sheet, until Settings exists (B14).
 
 - A half-typed comment isn't sent when the page closes; it's kept on the device and is there again when the project is opened.
 - Without a name picked on a device, the comment box is replaced by the two names. Comments are never sent to Claude.
