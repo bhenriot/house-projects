@@ -181,5 +181,5 @@ The first release comes at B9, before the Claude features, so real use can steer
 1. Approve this plan.
 2. Approve D1, D2 and D3.
 3. ~~Create the GitHub repo~~ Done 2027-01-01: `bhenriot/house-projects`.
-4. Before B2: agree to reuse the Claude token already set up for Trip Planner, or provide another.
+4. ~~Claude token~~ Agreed 2027-01-01: reuse the token already set up for Trip Planner. Copy it between the `.env` files, never into git.
 5. At B10: possibly add the Kuma monitor by hand, if it can't be done from here.
