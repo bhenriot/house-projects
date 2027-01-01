@@ -1227,6 +1227,21 @@ input[type='search'] {
   cursor: default;
 }
 
+.ways .got.sending img {
+  opacity: 0.5;
+}
+.ways .got.sending .ic {
+  animation: pulse 1.6s infinite;
+}
+.go:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+/* Empty until something goes wrong. */
+.err:empty {
+  margin: 0;
+}
+
 /* ---------- wider ---------- */
 @media (min-width: 600px) {
   .grid {

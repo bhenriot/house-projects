@@ -8,10 +8,11 @@
 - **B4** (2027-01-01): pictures, in `server/src/pictures/`. Checked with real iPhone 7 and 13 Pro Max HEIC photos and real links, also in
   `node:22-bookworm-slim`, the container production will use.
 - **B5** (2027-01-01): colours, type, sheets, messages, name picker, board. Browser tests in `e2e/`, with Chromium and WebKit, on phone and desktop sizes.
+- **B6** (2027-01-01): add project, and the project page with pictures, title, status, owner, description, costs, date and season.
 
 ## Next
 
-**B6**: add project, and the project screen with basic fields.
+**B7**: dragging cards and the non-drag move.
 
 ## Left out on purpose, and where it goes
 
@@ -19,9 +20,14 @@
 |---|---|---|
 | Red dot, comments | B11 | Dot on the card (`Board.tsx`), section on the project page after Cost |
 | Search, filters, sort, Done view | B12 | Magnifying glass in the phone header; search field, "Filter and sort" and "Done" in the desktop header; "Done projects" in the menu |
+| "Claude fills in only what you leave empty.", "Fill in with Claude", "Estimating", "Estimate later" | B13 | Under "Add more details" (`AddPage.tsx`), under the description (`ProjectPage.tsx`), on the card |
+| Guesses, price sources, Re-estimate | B14 | Under the costs on the project page |
 | Settings, house questions | B14 | "Settings" in the menu and the desktop header |
 
 - **Done projects** sit at the end of the board, with a tick and no number, until B12 gives them their own view. They can't be dragged.
+- "Claude's suggestion", "Claude's figure" and "Rough estimate" do show, but only on something Claude wrote, which for now is only the seed data.
+- The project being added is kept on the device (local storage), so it survives the iPhone closing the app behind the camera.
+- New words, not in the spec: "The projects didn’t load", "Check the connection to the house, then try again.", "You are Boris" in the desktop header.
 - The menu holds only "You are Boris / Mui". On desktop the same sheet opens from "You are …" in the header.
 
 ## Surprises and things to know

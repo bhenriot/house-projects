@@ -1,9 +1,13 @@
 import { Person } from '@house/shared';
 import { useEffect, useState } from 'react';
+import { projectNow } from './actions';
+import { AddPage } from './AddPage';
 import { Board } from './Board';
 import { PEOPLE } from './format';
-import { refresh, setMe, startStore, useStore } from './store';
-import { Chip, IconButton, Sheet, Toast, useKeyboardSpace, usePageOpen, useSheetOpen, useWide } from './ui';
+import { ProjectPage } from './ProjectPage';
+import { close, open, useRoute } from './router';
+import { blockedOffline, refresh, setMe, startStore, toast, useStore } from './store';
+import { calm, Chip, Icon, IconButton, Sheet, Toast, useKeyboardSpace, usePageOpen, useSheetOpen, useWide } from './ui';
 
 function FirstVisit({ onClose }: { onClose: () => void }) {
   return (
@@ -40,6 +44,14 @@ function Menu({ onClose }: { onClose: () => void }) {
   );
 }
 
+/** Shows where the new project ended up. */
+function added(id: number) {
+  close();
+  const number = projectNow(id)?.number;
+  toast(number ? `Added as number ${number}` : 'Added to Done');
+  setTimeout(() => document.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }), 50);
+}
+
 export function App() {
   const { projects, failed, offline, me } = useStore((s) => s);
   const wide = useWide();
@@ -50,6 +62,24 @@ export function App() {
   useKeyboardSpace();
   useEffect(startStore, []);
 
+  const route = useRoute();
+  const project = route.page === 'project' ? projects?.find((p) => p.id === route.id) : undefined;
+  const gone = route.page === 'project' && projects && !project;
+  useEffect(() => {
+    if (gone) close();
+  }, [gone]);
+
+  // Offline, nothing can be typed that couldn't be saved.
+  useEffect(() => {
+    if (!offline) return;
+    const stop = (e: InputEvent) => {
+      e.preventDefault();
+      blockedOffline();
+    };
+    document.addEventListener('beforeinput', stop);
+    return () => document.removeEventListener('beforeinput', stop);
+  }, [offline]);
+
   return (
     <>
       <div id="app" inert={page || sheet}>
@@ -58,6 +88,11 @@ export function App() {
           <IconButton icon="menu" label="Menu" className="nar" onClick={() => setMenu(true)} />
           <button type="button" className="lk wide" onClick={() => setMenu(true)}>
             {me ? `You are ${PEOPLE[me]}` : 'Who are you?'}
+          </button>
+          <IconButton icon="add" label="Add a project" className="nar add" onClick={() => open('/new')} />
+          <button type="button" className="go wide" onClick={() => open('/new')}>
+            <Icon name="add" />
+            Add project
           </button>
         </header>
         <main>
@@ -80,9 +115,11 @@ export function App() {
           )}
         </main>
       </div>
+      {project && <ProjectPage key={project.id} project={project} onClose={close} />}
+      {route.page === 'new' && <AddPage onClose={close} onAdded={added} />}
       {!me && !later && projects && <FirstVisit onClose={() => setLater(true)} />}
       {menu && <Menu onClose={() => setMenu(false)} />}
-      <Toast wide={wide} aboveFooter={false} />
+      <Toast wide={wide} aboveFooter={route.page === 'new'} />
       <div id="live" className="vh" aria-live="assertive" />
     </>
   );
