@@ -11,4 +11,4 @@ Open projects.meandfrenchie.com in Safari at home, then tick these off. Write do
 - [ ] Swipe between the pictures of a project. Swiping from the left edge goes back instead.
 - [ ] Turn on airplane mode, close the app and open it: projects and pictures show, with "You’re offline".
 - [ ] Turn airplane mode off: the message goes away by itself and you can change things again.
-- [ ] Mui does the first one on her phone and picks her name. A change on one phone shows on the other after reopening the app.
+- [ ] Mui does the first one on their own phone and picks their name. A change on one phone shows on the other after reopening the app.

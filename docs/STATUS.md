@@ -16,10 +16,12 @@
 
 - **B9, in the repo** (2027-01-01): installable app that opens offline, `Dockerfile`, `compose.yaml`, `scripts/deploy.sh`, backup and restore.
   Tried in a throwaway container: starts empty, HEIC and links, restart, restore over newer data and into an empty volume. Not live yet.
+- **B9** (2027-01-01): live at projects.meandfrenchie.com, with Caddy, the nightly backup (04:20) and a tested restore in production.
+- **B10** (2027-01-01): Homepage link done. Kuma monitor: Boris adds it by hand (homelab `TODO.md`).
 
 ## Next
 
-**B9, going live**: clone, `.env`, Caddy, cron for the backup (README, "Production"). Then Boris goes through `IPHONE-CHECK.md`, because none of that can be tested here.
+Boris's findings from `IPHONE-CHECK.md`, then **B11**: comments and unread dot.
 
 ## Left out on purpose, and where it goes
 
