@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>House Projects board A</title>
+<meta name="claude:search" content="A follow-up on the House Projects picture board, direction A, House numbers. It shows two ways to make clear which project a status belongs to, and two versions of the project page side by side. It ends with a recommendation and two short decisions to make.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161b);--band:light-dark(#eef1f6,#1d2027);--ink:light-dark(#181b22,#f0f1f4);--soft:light-dark(#525866,#b3b8c4);--line:light-dark(#cdd3de,#3b404c);--act:light-dark(#1f3f96,#a9c0ff);--on:light-dark(#fff,#10182c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- the page around the mockups ---------- */
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+.top{padding-block:36px 32px}
+.top h1{font-size:clamp(34px,6.5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:700;max-width:15ch;text-wrap:balance}
+.note{margin-top:14px;color:var(--soft);max-width:60ch}
+.rec{margin-top:24px;background:var(--act);color:var(--on);border-radius:14px;padding:20px 22px}
+.rec h2{font-size:22px;line-height:1.25;margin-bottom:6px;text-wrap:balance}.rec p{max-width:68ch}
+.dir{padding-block:44px 48px;border-top:1px solid var(--line)}
+.dir h2{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.015em}
+.idea{font-size:19px;margin-top:10px;max-width:60ch}
+.phones{display:grid;gap:36px 20px;margin-top:30px;justify-items:center;margin-inline:-8px}
+@media(min-width:600px){.phones{grid-template-columns:1fr 1fr;align-items:start;margin-inline:0}}
+.phones figure{width:100%;max-width:402px}
+figcaption{font-size:16px;margin-bottom:12px;color:var(--soft)}figcaption b{color:var(--ink)}
+.phones figcaption{padding-inline:8px}@media(min-width:600px){.phones figcaption{min-height:3em}}
+.desk-fig{margin-top:40px}
+.hint{display:none}@media(max-width:599px){.hint{display:inline}}
+.ask{padding-block:44px}
+.ask h2{font-size:clamp(28px,5vw,38px);line-height:1.1;letter-spacing:-.015em}
+.ask ol{margin-top:22px;display:grid;gap:0;counter-reset:q}
+.ask li{counter-increment:q;padding:16px 0 16px 44px;position:relative;border-top:1px solid var(--line)}
+.ask li::before{content:counter(q);position:absolute;left:0;top:14px;font-weight:700;font-size:22px;color:var(--act)}
+.ask b{display:block;font-size:18px;line-height:1.35}.ask span{color:var(--soft)}
+.cred{font-size:14px;color:var(--soft);padding-block:20px 48px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+
+/* ---------- device frames ---------- */
+.ph{width:402px;border:6px solid #0d0e11;border-radius:50px;background:#0d0e11;position:relative;zoom:var(--z,1)}
+.ph>.scr{width:390px;min-height:844px;border-radius:44px;overflow:clip;position:relative;text-align:start}
+.ph:not(.x)::before,.ph:not(.x)::after{content:"";position:absolute;top:843px;width:6px;height:3px;background:#ffb02e}
+.ph::before{left:-6px}.ph::after{right:-6px}
+.bar{height:50px;display:flex;align-items:end;justify-content:space-between;padding:0 30px 6px;font:600 16px/1 system-ui,sans-serif}
+.bar svg{height:13px;width:auto}
+.deskbox{overflow-x:auto;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.pc-win{width:1280px;zoom:var(--z,.6);background:#fff}
+.pc-win>.scr{min-height:760px;overflow:clip;position:relative}
+.chrome{height:40px;background:#dfe2e8;display:flex;align-items:center;gap:8px;padding:0 16px;color:#3b404c;font:500 14px system-ui,sans-serif}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#a7adb9}.chrome span{margin:auto;background:#fff;border-radius:7px;padding:4px 120px;transform:translateX(-26px)}
+.ib{width:50px;height:50px;display:grid;place-items:center;flex:none}.ib svg{width:25px;height:25px}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scr h3,.scr h4{margin:0;text-wrap:balance}
+.scr summary{list-style:none;cursor:pointer;min-height:50px;display:flex;align-items:center}
+.scr summary::-webkit-details-marker{display:none}
+.st{display:inline-flex;align-items:center;gap:6px}
+.st svg{width:13px;height:13px;flex:none}
+.step{display:flex;gap:12px;align-items:center;min-height:50px;cursor:pointer}
+.step input{appearance:none;color:inherit;background:none;width:26px;height:26px;flex:none;margin:0;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.step input:checked{background:var(--tick);border-color:var(--tick)}
+.step input:checked::after{content:"";width:6px;height:12px;border:solid var(--tickon,#fff);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+.step input:checked+span{opacity:.72;text-decoration:line-through;text-decoration-thickness:1px}
+
+/* ---------- A. House numbers ---------- */
+.a{background:#fff;color:#14203a;font:400 16px/1.4 Barlow,"Arial Narrow",Arial,sans-serif;--blue:#1f3f96;--tick:#1f3f96}
+.a .hd{display:flex;align-items:center;padding:0 6px 6px 16px}
+.a .hd h3{font-size:25px;font-weight:700;margin-right:auto;letter-spacing:-.01em}
+.a .hd .add{color:#fff}.a .hd .add svg{background:var(--blue);border-radius:6px;width:38px;height:38px;padding:7px}
+.a .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding:2px 16px 26px}
+.a .card{position:relative}
+.a .pic{aspect-ratio:173/156;position:relative;border-radius:5px;overflow:clip;background:#dfe7f7}
+.a .pic img,.a .pic>svg{width:100%;height:100%;object-fit:cover;display:block}
+.plate{position:absolute;z-index:1;left:8px;top:8px;min-width:42px;height:42px;padding:0 6px;background:#1f3f96;color:#fff;border-radius:6px;display:grid;place-items:center;font:700 25px/1 Barlow,Arial,sans-serif;box-shadow:inset 0 0 0 2px #1f3f96,inset 0 0 0 3.5px #fff,0 2px 5px rgb(0 0 0/.4)}
+.dot{position:absolute;z-index:1;right:10px;top:10px;width:16px;height:16px;border-radius:50%;background:#e3262e;box-shadow:0 0 0 3px #fff,0 1px 7px 3px rgb(0 0 0/.35)}
+.a .card h4{font-size:17px;font-weight:600;line-height:1.18;margin-top:8px;min-height:40px}
+.a .meta{display:flex;justify-content:space-between;gap:6px;font-size:15px;color:#46526b;white-space:nowrap}
+.a .meta b{color:#14203a;font-weight:600}
+.a .st svg{color:var(--blue)}
+.pc-win .a .hd{padding:18px 34px 14px 40px}.pc-win .a .hd h3{font-size:32px}
+.pc-win .a .grid{grid-template-columns:repeat(3,1fr);gap:28px 24px;padding:4px 40px 40px}
+.pc-win .a .pic{aspect-ratio:8/5.1}
+.pc-win .a .card h4{font-size:23px;min-height:0;margin-top:12px}
+.pc-win .a .meta{font-size:20px;justify-content:start;gap:18px;margin-top:4px}
+.pc-win .a .plate{min-width:58px;height:58px;font-size:36px;left:12px;top:12px}
+.a .hero{position:relative;height:330px}.a .hero>img{width:100%;height:100%;object-fit:cover}
+.a .hero .bar{position:absolute;inset:0 0 auto;color:#fff;z-index:1}
+.a .hero::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#000a,#0000)}
+.a .nav{position:absolute;left:12px;right:12px;top:54px;display:flex;justify-content:space-between}
+.a .nav .ib{background:#fff;border-radius:6px;width:46px;height:46px}
+.a .hero .plate{top:auto;bottom:-20px;left:16px;min-width:62px;height:62px;font-size:38px}
+.a .thumbs{display:flex;gap:8px;justify-content:end;padding:10px 16px 0}.a .thumbs img{width:58px;height:48px;object-fit:cover;border-radius:4px}
+.a .thumbs button{width:58px;height:48px;border-radius:4px;background:#e6ecf9;color:var(--blue);display:grid;place-items:center}
+.a .body{padding:12px 16px 30px}
+.a .body h3{font-size:31px;line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.a .body .lead{display:flex;gap:16px;font-size:18px;margin:8px 0 4px}.a .lead b{font-weight:700}
+.a .who{color:#46526b}
+.a .desc{margin-top:12px;font-size:17px}
+.a .by{font-size:14px;color:#46526b}
+.a .sec{margin-top:22px;border-top:2px solid #14203a;padding-top:12px}
+.a .sec h4{font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.a .sec h4 small{font-size:15px;font-weight:500;color:#46526b}
+.a .step{font-size:17px;border-bottom:1px solid #dbe1ec}.a .step input{border-radius:5px}
+.a summary{color:var(--blue);font-weight:600}
+.a .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.a .two div{background:#eaf0fb;border-radius:5px;padding:12px 14px}.a .two b{display:block;font-size:30px;line-height:1.1;font-weight:700}
+.a .ass{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#46526b}.a .ass button{color:var(--blue);font-weight:600;min-height:48px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.a .com{margin-top:12px}.a .com b{font-weight:700}.a .com small{color:#46526b;font-size:14px;margin-left:6px}
+.a .say{width:100%;text-align:start;min-height:48px;border:1.5px solid #8d99b0;border-radius:5px;color:#46526b;padding:0 14px;margin-top:16px}
+
+
+/* ---------- Fix 1: status right under the title, wide space between rows ---------- */
+.f1 .grid{gap:28px 14px;padding-bottom:22px}
+.f1 .pic{aspect-ratio:auto;height:147px}
+.f1 .card h4,.f2 .card h4{min-height:0;text-wrap:wrap}
+.f1 .card h4{margin-top:7px}.f1 .meta,.f2 .meta{margin-top:3px}
+.f1 .meta{justify-content:start;gap:14px}
+/* ---------- Fix 2: every project on its own card ---------- */
+.f2{background:#dfe7f5}
+.f2 .grid{gap:12px;padding:2px 12px 20px}
+.f2 .card{background:#fff;border-radius:10px;overflow:clip;padding-bottom:10px;box-shadow:0 1px 3px rgb(20 32 58/.28)}
+.f2 .pic{aspect-ratio:auto;height:148px;border-radius:0}
+.f2 .card h4,.f2 .meta{padding-inline:10px}
+.pc-win .f2 .grid{gap:24px;padding:4px 40px 40px}
+.pc-win .f2 .pic{height:246px}.pc-win .f2 .card{padding-bottom:16px;border-radius:12px}
+.pc-win .f2 .card h4,.pc-win .f2 .meta{padding-inline:18px}
+/* ---------- B's project layout in A's look ---------- */
+.n .hero{height:600px;display:flex;flex-direction:column;justify-content:end;padding:0 16px 18px;isolation:isolate;color:#fff}
+.n .hero>img{position:absolute;inset:0;z-index:-2;object-position:52% 50%}
+.n .hero::before{inset:0;height:auto;z-index:-1;background:linear-gradient(#0c1630cc,#0c163000 20%,#0c163000 48%,#0c16308c 66%,#0c1630b3 80%,#0c1630cc)}
+.n .hero .plate{position:static;min-width:62px;width:62px;height:62px;flex:none}
+.n .nav .ib{color:#14203a}.phones .tag{margin-left:2px}@media(min-width:600px){.phones figcaption{min-height:4.9em}}
+.n .tl{display:flex;gap:14px;align-items:center}.n .tl h3{font-size:36px;line-height:1.04;font-weight:700;letter-spacing:-.01em}
+.n .ps{display:flex;gap:6px;align-items:center;margin-bottom:14px;font-size:16px;font-weight:500}.n .ps i{width:26px;height:4px;border-radius:2px;background:#ffffff80}.n .ps i:first-child{background:#fff}.n .ps span{margin-left:6px}
+.n .hero .lead{display:flex;gap:18px;font-size:19px;margin-top:12px}.n .hero .lead b{font-weight:700}.n .hero .st svg{color:#fff}
+.n .body{padding-top:18px}.n .desc{margin-top:0;font-size:18px;line-height:1.45}.n .by{margin-top:4px}.n .who{margin-top:12px;font-size:17px}
+.n details{border-top:2px solid #14203a}.n details:first-of-type{margin-top:20px}
+.n summary{min-height:60px;color:#14203a;gap:12px}.n summary h4{font-size:22px;font-weight:700}.n summary span{margin-left:auto;font-weight:500;color:#46526b}
+.n summary::after{content:"";width:10px;height:10px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:0 5px 5px 2px}.n details[open] summary::after{transform:rotate(225deg);margin:5px 5px 0 2px}
+.n details>div{padding-bottom:18px}
+.n .range{display:flex;justify-content:space-between;position:relative;padding-top:38px;font-size:17px}
+.n .range::before{content:"";position:absolute;top:10px;left:8px;right:8px;height:5px;background:var(--blue)}
+.n .range div{position:relative}.n .range div::before{content:"";position:absolute;top:-35px;left:0;width:19px;height:19px;border-radius:50%;background:#fff;border:5px solid var(--blue)}
+.n .range div:last-child{text-align:end}.n .range div:last-child::before{left:auto;right:0;background:var(--blue)}
+.n .range b{display:block;font-size:32px;line-height:1.1;font-weight:700}
+.n .com:first-child{margin-top:0}
+.sec-h{font-size:clamp(28px,5vw,38px);line-height:1.1;letter-spacing:-.015em}
+.alt{background:var(--band)}.tag{display:inline-block;background:var(--act);color:var(--on);border-radius:6px;padding:1px 9px;font-weight:600;margin-left:4px}
+</style>
+</head>
+<body>
+<header class="in top">
+  <h1>Board A, with the status fixed</h1>
+  <p class="note">You were right: “Planned” sat closer to the picture below than to its own title. Here are two fixes, then the project page from B in A’s colours.</p>
+  <div class="rec"><h2>My pick: fix 2, and B’s project page in A’s colours</h2><p>A card around each project leaves no doubt what belongs to what. The project page then gives you the big picture the board can’t.</p></div>
+  <p class="note">Statuses, costs and comments are made up, and the pictures are stand-ins.</p>
+</header>
+<main>
+<section class="dir alt"><div class="in">
+  <h2 class="sec-h">Which project is it for?</h2>
+  <p class="idea">All six projects still fit on the first iPhone screen in both.</p>
+  <div class="phones">
+    <figure data-t="ph"><figcaption><b>Fix 1. Closer text.</b> Status sits right under its title, with a wide space before the next row.</figcaption><div class="ph x"><div class="scr a f1" id="f1"></div></div></figure>
+    <figure data-t="ph"><figcaption><b>Fix 2. One card each.</b> <span class="tag">My pick</span> Picture, title, status and budget share one white card.</figcaption><div class="ph x"><div class="scr a f2" id="f2"></div></div></figure>
+  </div>
+  <figure class="desk-fig" data-t="pc"><figcaption><b>Fix 2 on a computer.</b> <span class="hint">Swipe sideways to see it all.</span></figcaption><div class="deskbox" tabindex="0" role="group" aria-label="Fix 2 on a computer"><div class="pc-win"><div class="chrome"><i></i><i></i><i></i><span>House Projects</span></div><div class="scr a f2" id="desk"></div></div></div></figure>
+</div></section>
+<section class="dir"><div class="in">
+  <h2 class="sec-h">Which project page?</h2>
+  <p class="idea">Same content in both. You can tick steps and fold sections; the other buttons do nothing yet. The orange marks show where the first screen ends.</p>
+  <div class="phones">
+    <figure data-t="ph"><figcaption><b>Page A, as before.</b> Smaller picture, title below it, all sections open.</figcaption><div class="ph"><div class="scr a" id="a-open"></div></div></figure>
+    <figure data-t="ph"><figcaption><b>Page B, in A’s colours.</b> <span class="tag">My pick</span> Large picture with the title on it, sections that fold.</figcaption><div class="ph"><div class="scr a n" id="n-open"></div></div></figure>
+  </div>
+</div></section>
+</main>
+<section class="ask"><div class="in">
+  <h2>Two things to decide</h2>
+  <ol>
+    <li><b>Which card fix: 1 or 2?</b><span>Default: 2, one card each.</span></li>
+    <li><b>Which project page: A or B?</b><span>Default: B, in A’s colours.</span></li>
+  </ol>
+</div></section>
+<footer class="in cred"><p>Photos from Wikimedia Commons, resized, some cropped. Attic: Richard Needham, CC BY-SA 3.0. Roof tiles: Paul.schrepfer, CC BY-SA 4.0. Insulation: FMI Fachverband Mineralwolleindustrie, CC BY-SA 3.0 DE. Drawer: Jarosław Ceborski, CC0. Compost bin: daryl_mitchell, CC BY-SA 2.0. Kitchen shelf: Katrin Gilger, CC BY-SA 2.0. Blue door: @ S@ndrine, CC BY 2.0. Links are in CREDITS.md, beside this page.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const P=[
+ {t:'House Roof Insulation',s:'Planned',c:'€4k–9k',i:'roof',alt:'Attic with old wooden beams',u:1,p:'50% 50%'},
+ {t:'Extend house for Laundry room',s:'Idea',c:'~€35k'},
+ {t:'Fix Kitchen drawers',s:'Doing',c:'€80–300',i:'drawers',alt:'Open kitchen drawer with cutlery',p:'78% 50%'},
+ {t:'Create a Compost system',s:'Planned',c:'~€120',i:'compost',alt:'Wooden compost bin among plants',p:'45% 50%'},
+ {t:'Reorganize the Kitchen Pantry',s:'Idea',c:'~€150',i:'pantry',alt:'Kitchen shelf with glass jars',u:1,p:'62% 60%'},
+ {t:'Design the front door',s:'Idea',c:'€1k–3k',i:'door',alt:'Blue front door in a stone wall',p:'60% 42%'}];
+const ic=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I={s:ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5"/>'),a:ic('<path d="M12 4v16M4 12h16"/>'),b:ic('<path d="m14.500 5-7 7 7 7"/>'),m:ic('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.500"/>')};
+const mark={Idea:'<circle cx="8" cy="8" r="6.500"/>',Planned:'<circle cx="8" cy="8" r="6.500"/><path d="M8 1.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/>',Doing:'<circle cx="8" cy="8" r="6.500" fill="currentColor"/>'};
+const st=s=>`<span class="st"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${mark[s]}</svg>${s}</span>`;
+const bar=`<div class="bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 64 13" fill="currentColor"><path d="M0 8h3v5H0zM5 5.500h3V13H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><path d="M31 2.500c2.700 0 5.100 1 7 2.700l1.300-1.400A12 12 0 0 0 31 .6a12 12 0 0 0-8.300 3.200L24 5.200a10 10 0 0 1 7-2.700zM31 7c1.500 0 2.800.5 3.900 1.500l1.400-1.500A7.700 7.700 0 0 0 31 5a7.700 7.700 0 0 0-5.300 2L27 8.500A5.700 5.700 0 0 1 31 7zM31 9.400l-2.300 1.100L31 13l2.300-2.500z"/><rect x="44" y="1" width="17" height="11" rx="3" opacity=".45"/><rect x="45.500" y="2.500" width="12" height="8" rx="1.500"/></svg></div>`;
+const btn=(k,l,c='')=>`<button class="ib ${c}" aria-label="${l}">${I[k]}</button>`;
+const head=`<div class="hd"><h3>House Projects</h3>${btn('s','Search')}${btn('a','Add a project','add')}</div>`;
+const img=p=>`<img src="${p.i}.jpg" alt="${p.alt}" style="object-position:${p.p}">`;
+// Pictures for a project that has none yet, one per direction
+const win=(x,y)=>`<path d="M${x} ${y}h20v32h-20z" fill="#fff"/><path d="M${x-12} ${y}h10v32h-10zM${x+22} ${y}h10v32h-10z" fill="#1f3f96"/><path d="M${x+10} ${y}v32M${x} ${y+16}h20" stroke="#1f3f96" stroke-width="2"/>`;
+const phA=`<svg viewBox="0 0 240 190" preserveAspectRatio="xMidYMax slice" role="img" aria-label="No picture yet"><path fill="#b9cdf3" d="M0 0h240v190H0z"/><path d="M0 150q60-28 120-10t120-14v64H0z" fill="#8fade6"/><path d="M62 74h122v116H62z" fill="#f4f7fe"/><path d="m48 78 75-44 75 44z" fill="#1f3f96"/><path d="M160 34h14v34h-14z" fill="#1f3f96"/>${win(86,90)}${win(140,90)}<path d="M112 190v-34a11 11 0 0 1 22 0v34z" fill="#1f3f96"/><path d="M0 184h240v6H0z" fill="#14203a"/></svg>`;
+const dot='<span class="dot" role="img" aria-label="Unread comment"></span>';
+const A=`<ol class="grid">${P.map((p,k)=>`<li class="card"><div class="pic">${p.i?img(p):phA}<span class="plate">${k+1}</span>${p.u?dot:''}</div><h4>${p.t}</h4><p class="meta">${st(p.s)}<b>${p.c}</b></p></li>`).join('')}</ol>`;
+$('f1').innerHTML=$('f2').innerHTML=bar+head+A;$('desk').innerHTML=head+A;
+const S=[['Clear out the attic',1],['Check the beams for damp and woodworm',1],['Measure the space between the rafters',0],['Choose wood fibre or glass wool',0],['Lay the insulation between the rafters',0],['Fit the vapour barrier and tape the joints',0],['Close it all in with plasterboard',0]];
+const step=(x)=>`<label class="step"><input type="checkbox"${x[1]?' checked':''}><span>${x[0]}</span></label>`;
+const D='The bedrooms under the roof are too hot in July and cold in January. Insulate between the rafters, then close it in so the attic can be used for storage.';
+const M=['I’d rather have wood fibre, it keeps the heat out better in summer.','The beams are dry. I can do the clearing and measuring myself.'];
+const Ad='<button aria-label="Add a picture" class="ad">'+I.a.replace('class="ic"','class="ic" width="24" height="24"')+'</button>';
+
+$('a-open').innerHTML=`<div class="hero">${bar}<img src="roof.jpg" alt="Attic with old wooden beams"><div class="nav">${btn('b','Back to the board')}${btn('m','More')}</div><span class="plate">1</span></div>
+<div class="thumbs"><img src="tiles.jpg" alt="Roof tiles with a hole"><img src="wool.jpg" alt="Types of insulation">${Ad}</div>
+<div class="body"><h3>House Roof Insulation</h3><p class="lead">${st('Planned')}<b>€4k–9k</b></p><p class="who">Boris’s project, with Mui and a roofer</p>
+<p class="desc">${D}</p><p class="by">Written by Claude. Tap to change.</p>
+<div class="sec"><h4>Steps <small>2 of 7 done</small></h4>${S.slice(0,4).map(step).join('')}<details><summary>Show 3 more steps</summary>${S.slice(4).map(step).join('')}</details></div>
+<div class="sec"><h4>Cost</h4><div class="two"><div>Doing it ourselves<b>€4k</b></div><div>With a roofer<b>€9k</b></div></div><p class="ass"><span>Claude assumed 80 m² of roof</span><button>Change</button></p></div>
+<div class="sec"><h4>Comments</h4><div class="com"><b>Mui</b><small>30 December</small><p>${M[0]}</p></div><div class="com"><b>Boris</b><small>28 December</small><p>${M[1]}</p></div><button class="say">Add a comment</button></div></div>`;
+
+$('n-open').innerHTML=`<div class="hero">${bar}<img src="roof.jpg" alt="Attic with old wooden beams"><div class="nav">${btn('b','Back to the board')}${btn('m','More')}</div><div class="ps"><i></i><i></i><i></i><span>3 pictures</span></div><div class="tl"><span class="plate">1</span><h3>House Roof Insulation</h3></div><p class="lead">${st('Planned')}<b>€4k–9k</b></p></div>
+<div class="body"><p class="desc">${D}</p><p class="by">Written by Claude. Tap to change.</p><p class="who">Boris’s project, with Mui and a roofer</p>
+<details open><summary><h4>Steps</h4><span>2 of 7 done</span></summary><div>${S.map(step).join('')}</div></details>
+<details open><summary><h4>Cost</h4><span>€4k–9k</span></summary><div><div class="range"><div><b>€4k</b>Doing it ourselves</div><div><b>€9k</b>With a roofer</div></div><p class="ass"><span>Claude assumed 80 m² of roof</span><button>Change</button></p></div></details>
+<details open><summary><h4>Comments</h4><span>1 new</span></summary><div><div class="com"><b>Mui</b><small>30 December</small><p>${M[0]}</p></div><div class="com"><b>Boris</b><small>28 December</small><p>${M[1]}</p></div><button class="say">Add a comment</button></div></details></div>`;
+// Scale each mockup to the space it has
+const fit=()=>{for(const f of document.querySelectorAll('figure')){const pc=f.dataset.t=='pc',w=(pc?f.querySelector('.deskbox').clientWidth:f.clientWidth);
+ f.style.setProperty('--z',pc?(w<560?.6:Math.min(1,w/1280)):Math.min(1,w/402))}};
+fit();addEventListener('resize',fit);
+}
+</script>
+</body>
+</html>
