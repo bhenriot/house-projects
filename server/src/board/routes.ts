@@ -3,6 +3,7 @@ import { Move, NewProject, ProjectPatch } from '@house/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import type { DB } from '../db/index.js';
+import { attachPictures } from '../pictures/store.js';
 import { createProject, deleteProject, moveProject, patchProject, readBoard, restoreProject } from './projects.js';
 
 const Id = z.object({ id: z.coerce.number().int().positive() });
@@ -12,7 +13,12 @@ export function boardRoutes(app: FastifyInstance, db: DB): void {
   app.get('/api/projects', async () => readBoard(db));
 
   app.post('/api/projects', async (req, reply) => {
-    const id = createProject(db, NewProject.parse(req.body));
+    const input = NewProject.parse(req.body);
+    const id = db.transaction(() => {
+      const id = createProject(db, input);
+      attachPictures(db, id, input.pictures ?? []);
+      return id;
+    })();
     return reply.code(201).send({ id, board: readBoard(db) });
   });
 

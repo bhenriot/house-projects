@@ -101,3 +101,9 @@ export const StepPatch = z.strictObject({
   dueDate: Day.nullable().optional(),
 });
 export type StepPatch = z.infer<typeof StepPatch>;
+
+export const PictureLink = z.strictObject({ url: z.url({ protocol: /^https?$/ }).max(4000) });
+export const AddPicture = z.strictObject({ key: z.string() });
+/** A picture that was sent but isn't part of a project yet. */
+export const StagedPicture = z.object({ key: z.string(), width: z.number(), height: z.number() });
+export type StagedPicture = z.infer<typeof StagedPicture>;

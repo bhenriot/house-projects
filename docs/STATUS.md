@@ -5,12 +5,20 @@
 - **B1** (2027-01-01): npm workspaces, database with its first migration, `/api/health`, noindex, README. The web app is only a placeholder page.
 - **B2** (2027-01-01): estimates with web search, 8 real runs. Results in `TRIAL-estimates.md`. Boris finds the numbers believable.
 - **B3** (2027-01-01): projects API, in `server/src/board/`. Every change answers with the whole board.
+- **B4** (2027-01-01): pictures, in `server/src/pictures/`. Checked with real iPhone 7 and 13 Pro Max HEIC photos and real links, also in
+  `node:22-bookworm-slim`, the container production will use.
 
 ## Next
 
-**B4**: pictures (upload, link, resize, main picture).
+**B5**: design foundations, name picker, board (view only).
 
 ## Surprises and things to know
+
+- **HEIC**: `sharp` can't decode iPhone photos, so `libheif-js` (WebAssembly, nothing to install) does it in a separate thread. About 1.3 s for a 12 megapixel photo.
+- Pictures are kept as WebP: a full size (at most 2000 px) and a card size. The original isn't kept.
+- A picture is sent first and given to a project after. Ones never used are removed after 7 days. Pictures of deleted projects stay on disk; nothing removes them yet.
+- Links: Pinterest and Castorama worked, IKEA and Leroy Merlin's home page gave no preview picture. Only ports 80 and 443 are allowed.
+- A link can't reach private addresses. It could reach a device at home that has its own public IPv6 address and answers on port 80 or 443; the router's firewall doesn't stop the server itself.
 
 - Changes sent by another website open in the same browser are refused (`sec-fetch-site`), because there is no login.
 - Setting a done project to another status puts it last. With `keepPlace: true`, for Undo, it returns to its old place.

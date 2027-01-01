@@ -184,4 +184,17 @@ CREATE UNIQUE INDEX jobs_one_open ON jobs(project_id) WHERE status IN ('queued',
 ALTER TABLE people ADD COLUMN involved INTEGER NOT NULL DEFAULT 1 CHECK (involved IN (0,1));
 `,
   },
+  {
+    id: 3,
+    name: 'pictures sent before their project exists',
+    sql: `
+CREATE TABLE staged_pictures (
+  file_key TEXT PRIMARY KEY,
+  source_url TEXT,
+  width INTEGER NOT NULL,
+  height INTEGER NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+`,
+  },
 ];

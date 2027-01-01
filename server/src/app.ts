@@ -8,10 +8,13 @@ import { AppError } from './board/projects.js';
 import { boardRoutes } from './board/routes.js';
 import type { Config } from './config.js';
 import { checkDb, type DB } from './db/index.js';
+import type { FetchOptions } from './pictures/fetch.js';
+import { pictureRoutes } from './pictures/routes.js';
+import { pictureStore } from './pictures/store.js';
 
 export const VERSION = process.env.GIT_SHA ?? 'dev';
 
-export async function buildApp(config: Config, db: DB): Promise<FastifyInstance> {
+export async function buildApp(config: Config, db: DB, fetchOptions?: FetchOptions): Promise<FastifyInstance> {
   const app = Fastify({ logger: config.LOG_LEVEL === 'silent' ? false : { level: config.LOG_LEVEL } });
 
   // No login (the home network is the protection), so keep every response out of search engines.
@@ -45,6 +48,7 @@ export async function buildApp(config: Config, db: DB): Promise<FastifyInstance>
   });
 
   boardRoutes(app, db);
+  await pictureRoutes(app, db, pictureStore(db, config.DATA_DIR), fetchOptions);
 
   if (fs.existsSync(config.WEB_DIST)) {
     await app.register(fastifyStatic, { root: config.WEB_DIST, wildcard: false });
