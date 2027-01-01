@@ -1,6 +1,6 @@
 # House Projects: project plan
 
-Status: **approved by Boris 2027-01-01**; design round D2 in progress. Readers: Boris, then the Designer agent, then the Developer agent.
+Status: **approved by Boris 2027-01-01**; D1 and D2 decided, design round D3 in progress. Readers: Boris, then the Designer agent, then the Developer agent.
 
 ## 1. Why and for whom
 
@@ -44,6 +44,8 @@ Users: Boris and Mui only, equal rights, English, iPhone first, desktop too. One
 | Target date, best season | Optional, tucked away |
 | Comments | By Boris or Mui, with date. Authors can edit and delete their own |
 
+- **Adding**: title and optional picture, plus an "Add more details" link that unfolds every other field, all optional
+  (Boris, 2027-01-01). Closed by default, so a title and one tap is still enough. Whatever is left empty, Claude fills in.
 - Every field saves by itself when changed. There is no long edit form.
 - Delete has an undo.
 
@@ -66,7 +68,8 @@ Users: Boris and Mui only, equal rights, English, iPhone first, desktop too. One
 - If Claude fails or the plan's usage limit is reached, the project works normally, shows "estimate later", and retries.
 
 ### Settings
-- **About the house**: about 10 questions, all skippable, plus the facts learned from corrections (viewable, editable, removable).
+- **About the house**: about 10 questions, all skippable, each with ready-made answers to tap **and a free-text field to be more
+  specific** (Boris, 2027-01-01; Claude reads both), plus the facts learned from corrections (viewable, editable, removable).
   Until it's filled in, estimates are labelled "rough".
   1. Year built, roughly
   2. Type: house or townhouse, detached or attached
