@@ -34,11 +34,11 @@ Users: Boris and Mui only, equal rights, English, iPhone first, desktop too. One
 |---|---|
 | Title | The only required field |
 | Main picture | Upload, phone camera, or a pasted link. Good-looking placeholder if none |
-| More pictures | Like Norish: one big picture, more can be added, any can become the main one |
+| More pictures | Like Norish: one big picture, more can be added, any can become the main one. On the project page they're a carousel you swipe in place, not a popup (Boris, 2027-01-01) |
 | Description | Free text. Claude writes it if empty |
 | Owner | Boris, Mui, or nobody yet |
 | People involved | Boris, Mui, "Contractor"; the contractor label can be renamed per project. Plain text, no contact list |
-| Steps | Checkbox + text, reorderable; optional person and due date, hidden until wanted. Claude writes them if empty |
+| Steps | Checkbox + text, reordered by dragging (Boris, 2027-01-01), with a non-drag way too; optional person and due date, hidden until wanted. Claude writes them if empty |
 | Budget | One DIY cost and one contractor cost, both editable. Claude estimates them if empty |
 | Status | See above |
 | Target date, best season | Optional, tucked away |
