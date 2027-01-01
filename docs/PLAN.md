@@ -1,6 +1,6 @@
 # House Projects: project plan
 
-Status: **approved by Boris 2027-01-01**; design round D1 in progress. Readers: Boris, then the Designer agent, then the Developer agent.
+Status: **approved by Boris 2027-01-01**; design round D2 in progress. Readers: Boris, then the Designer agent, then the Developer agent.
 
 ## 1. Why and for whom
 
