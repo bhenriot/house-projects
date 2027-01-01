@@ -120,7 +120,7 @@ On desktop the left column has picture to description plus when, the right colum
 Claude fills only "empty". A cleared one stays empty until someone taps "Fill in with Claude".
 A re-estimate replaces Claude's own figures. For a person's figure it keeps theirs and shows the new one beside it with two buttons.
 
-**Add.** Title has focus. Picture choices are Camera (phone only), Photos or Upload, and Link. "Add more details" is closed by default.
+**Add.** Title has focus. Picture choices are Photo (Upload on desktop) and Link. There is no camera button: the iPhone asks "library, camera or files" itself (Boris, 2027-01-01; the prototype still has one). "Add more details" is closed by default.
 The Add button sits in a fixed footer above the keyboard. Keep the draft if the screen is closed by mistake.
 A step typed but not yet added is saved too. If everything is filled in, don't call Claude.
 

@@ -13,12 +13,6 @@ const PATHS = {
   dots: <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3.5" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   x: <path d="m6 6 12 12M18 6 6 18" />,
-  camera: (
-    <>
-      <path d="M4 8h4l1.5-2.500h5L16 8h4v11H4z" />
-      <circle cx="12" cy="13" r="3.5" />
-    </>
-  ),
   photos: (
     <>
       <rect x="4" y="5" width="16" height="14" rx="1.5" />

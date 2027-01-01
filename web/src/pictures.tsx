@@ -20,19 +20,19 @@ export async function sendPicture(file: Blob): Promise<StagedPicture | null> {
   }
 }
 
-/** The camera (phones only) and the photo library, as real file inputs. */
-export function Pickers({ row, onFiles }: { row?: boolean; onFiles: (files: File[]) => void }) {
+/** One button. On an iPhone it asks: photo library, camera or files. */
+export function Picker({ row, onFiles }: { row?: boolean; onFiles: (files: File[]) => void }) {
   const touch = isTouch();
-  const picker = (camera: boolean, text: string) => (
-    <label className={`${row ? 'opt' : ''} ${camera ? 'cam' : ''}`}>
-      <Icon name={camera ? 'camera' : 'photos'} />
-      <span>{text}</span>
+  return (
+    <label className={row ? 'opt' : ''}>
+      <Icon name="photos" />
+      <span>{row ? (touch ? 'Take or choose a photo' : 'Choose a file') : touch ? 'Photo' : 'Upload'}</span>
       <input
         className="vh"
         type="file"
+        multiple
         // iPhones turn their photos into JPEG for "image/*". Elsewhere HEIC files have to be named to be offered.
         accept={touch ? 'image/*' : 'image/*,.heic,.heif'}
-        {...(camera ? { capture: 'environment' as const } : { multiple: true })}
         onChange={(e) => {
           const files = [...(e.target.files ?? [])];
           e.target.value = '';
@@ -40,12 +40,6 @@ export function Pickers({ row, onFiles }: { row?: boolean; onFiles: (files: File
         }}
       />
     </label>
-  );
-  return (
-    <>
-      {picker(true, row ? 'Take a photo' : 'Camera')}
-      {picker(false, row ? (touch ? 'Choose from your photos' : 'Choose a file') : touch ? 'Photos' : 'Upload')}
-    </>
   );
 }
 
@@ -94,7 +88,7 @@ export function AddPictureSheet({ onClose, onFiles, onPicture }: { onClose: () =
   if (link) return <LinkSheet onClose={onClose} onPicture={onPicture} />;
   return (
     <Sheet title="Add a picture" onClose={onClose}>
-      <Pickers row onFiles={onFiles} />
+      <Picker row onFiles={onFiles} />
       <SheetRow icon="link" onClick={() => setLink(true)}>
         Paste a link
       </SheetRow>

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { addFiles, addStaged, clearDraft, getDraft, newId, picturesSent, setDraft, useDraft } from './draft';
 import { GrowingText } from './fields';
 import { an, readEuros, STATUS } from './format';
-import { LinkSheet, Pickers } from './pictures';
+import { LinkSheet, Picker } from './pictures';
 import { DateBox, HelperChips, OwnerChips, SeasonChips } from './pickers';
 import { StepList } from './StepList';
 import { blockedOffline, change, toast } from './store';
@@ -110,7 +110,7 @@ export function AddPage({ onClose, onAdded }: { onClose: () => void; onAdded: (i
                   <Icon name={p.key ? 'x' : 'clock'} />
                 </button>
               ))}
-              <Pickers onFiles={addFiles} />
+              <Picker onFiles={addFiles} />
               <button type="button" onClick={() => !blockedOffline() && setLink(true)}>
                 <Icon name="link" />
                 Link

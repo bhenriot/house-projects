@@ -33,7 +33,7 @@ Users: Boris and Mui only, equal rights, English, iPhone first, desktop too. One
 | Field | Rule |
 |---|---|
 | Title | The only required field |
-| Main picture | Upload, phone camera, or a pasted link. Good-looking placeholder if none |
+| Main picture | One photo button (the phone offers camera or library), or a pasted link. Good-looking placeholder if none |
 | More pictures | Like Norish: one big picture, more can be added, any can become the main one. On the project page they're a carousel you swipe in place, not a popup (Boris, 2027-01-01) |
 | Description | Free text. Claude writes it if empty |
 | Owner | Boris, Mui, or nobody yet |

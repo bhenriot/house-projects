@@ -32,7 +32,10 @@ test('adds every detail, keeps the draft when closed, and takes pictures and lin
   const { site } = await start({}, '/new');
   const add = dialog(page, 'New project');
   await page.getByLabel('Title', { exact: true }).fill('Tile the shower');
-  await add.locator('input[type=file]').last().setInputFiles(photo('tiles'));
+  // One button: the iPhone itself asks "library, camera or files", but only without `capture`.
+  await expect(add.locator('input[type=file]')).toHaveCount(1);
+  await expect(add.locator('input[type=file][capture]')).toHaveCount(0);
+  await add.locator('input[type=file]').setInputFiles(photo('tiles'));
   await expect(add.getByRole('button', { name: 'Remove this picture' })).toHaveCount(1);
   await add.getByRole('button', { name: 'Link' }).click();
   const link = dialog(page, 'Paste a link');
@@ -78,7 +81,7 @@ test('adds every detail, keeps the draft when closed, and takes pictures and lin
 test('a picture that isn’t one is refused, and added projects can start as done', async ({ page, start }) => {
   await start({}, '/new');
   const add = dialog(page, 'New project');
-  await add.locator('input[type=file]').last().setInputFiles({ name: 'x.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('hello') });
+  await add.locator('input[type=file]').setInputFiles({ name: 'x.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('hello') });
   await expect(page.getByText('That picture didn’t work. Try another one.')).toBeVisible();
   await expect(add.locator('.got')).toHaveCount(0);
   await page.getByLabel('Title', { exact: true }).fill('Repair the garden gate');
@@ -216,7 +219,7 @@ test('adds pictures to a project, by file and by link', async ({ page, start }) 
   await page.locator('.hero').getByRole('button', { name: 'Add a picture' }).click();
   const sheet = dialog(page, 'Add a picture');
   await shot(page, 'add-picture');
-  await sheet.locator('input[type=file]').last().setInputFiles([photo('door'), photo('wool')]);
+  await sheet.locator('input[type=file]').setInputFiles([photo('door'), photo('wool')]);
   await expect(page.getByText('Picture added')).toBeVisible();
   await expect(position(page)).toHaveText('2 / 2');
   await page.locator('.ths').getByRole('button', { name: 'Add a picture' }).click();

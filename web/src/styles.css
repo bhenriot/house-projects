@@ -1419,9 +1419,6 @@ input[type='search'] {
   .arr:not([hidden]) {
     display: grid;
   }
-  .cam {
-    display: none !important;
-  }
   .card:not(.done) {
     cursor: grab;
   }
