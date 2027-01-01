@@ -18,16 +18,16 @@
   Tried in a throwaway container: starts empty, HEIC and links, restart, restore over newer data and into an empty volume. Not live yet.
 - **B9** (2027-01-01): live at projects.meandfrenchie.com, with Caddy, the nightly backup (04:20) and a tested restore in production.
 - **B10** (2027-01-01): Homepage link done. Kuma monitor: Boris adds it by hand (homelab `TODO.md`).
+- **B11** (2027-01-01): comments, and the red dot for the other person. Oldest first. Only the author can edit or delete.
 
 ## Next
 
-Boris's findings from `IPHONE-CHECK.md`, then **B11**: comments and unread dot.
+Boris's findings from `IPHONE-CHECK.md`, and **B12**: search, filters, sort, Done view.
 
 ## Left out on purpose, and where it goes
 
 | What | Task | Where |
 |---|---|---|
-| Red dot, comments | B11 | Dot on the card (`Board.tsx`), section on the project page after Cost |
 | Search, filters, sort, Done view (and turning off dragging, with the reason) | B12 | Magnifying glass in the phone header; search field, "Filter and sort" and "Done" in the desktop header; "Done projects" in the menu |
 | "Claude fills in only what you leave empty.", "Fill in with Claude", "Estimating", "Estimate later" | B13 | Under "Add more details" (`AddPage.tsx`), under the description (`ProjectPage.tsx`), on the card |
 | Guesses, price sources, Re-estimate | B14 | Under the costs on the project page |
@@ -42,8 +42,12 @@ Boris's findings from `IPHONE-CHECK.md`, then **B11**: comments and unread dot.
 - A cost that can't be read ("a lot") stays on screen with "That didn’t save. Try again."
 - The menu holds only "You are Boris / Mui". On desktop the same sheet opens from "You are …" in the header.
 
+- A half-typed comment isn't sent when the page closes; it's kept on the device and is there again when the project is opened.
+- Without a name picked on a device, the comment box is replaced by the two names. Comments are never sent to Claude.
+
 ## Surprises and things to know
 
+- `server/test/fixtures/first-release.db` is a database made by the first live version. `upgrade.test.ts` checks that every new version opens it unchanged.
 - **HEIC**: `sharp` can't decode iPhone photos, so `libheif-js` (WebAssembly, nothing to install) does it in a separate thread. About 1.3 s for a 12 megapixel photo.
 - Pictures are kept as WebP: a full size (at most 2000 px) and a card size. The original isn't kept.
 - A picture is sent first and given to a project after. Ones never used are removed after 7 days. Pictures of a deleted project go after 30 days (at start and daily).

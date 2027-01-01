@@ -1,5 +1,5 @@
 // Projects in the database: read the board, create, edit per field, order, delete and undo.
-import type { Board, Helper, NewProject, Picture, Project, ProjectPatch, Step } from '@house/shared';
+import type { Board, Comment, Helper, Person, NewProject, Picture, Project, ProjectPatch, Step } from '@house/shared';
 import type { DB } from '../db/index.js';
 import { moved } from './order.js';
 
@@ -65,6 +65,15 @@ export function readBoard(db: DB): Board {
       db.prepare('SELECT project_id, who, label, involved FROM people ORDER BY who').all() as
         { project_id: number; who: Helper; label: string | null; involved: number }[],
     );
+    const comments = group(
+      db
+        .prepare(
+          `SELECT project_id, id, author, body AS text, strftime('%Y-%m-%dT%H:%M:%SZ', created_at) AS at, edited_at IS NOT NULL AS edited
+           FROM comments WHERE deleted_at IS NULL ORDER BY id`,
+        )
+        .all() as (Omit<Comment, 'edited'> & { project_id: number; edited: number })[],
+    );
+    const reads = group(db.prepare('SELECT project_id, person, last_read_id AS last FROM comment_reads').all() as { project_id: number; person: Person; last: number }[]);
     return {
       rev,
       projects: rows.map((r, i): Project => {
@@ -88,6 +97,8 @@ export function readBoard(db: DB): Board {
           targetDate: r.target_date,
           bestSeason: r.best_season,
           pictures: (pictures.get(r.id) ?? []).map(({ id, key, width, height }) => ({ id, key, width, height })),
+          comments: (comments.get(r.id) ?? []).map(({ id, author, text, at, edited }) => ({ id, author, text, at, edited: !!edited })),
+          read: { boris: 0, mui: 0, ...Object.fromEntries((reads.get(r.id) ?? []).map((x) => [x.person, x.last])) },
         };
       }),
     };

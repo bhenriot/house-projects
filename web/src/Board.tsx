@@ -1,10 +1,11 @@
 import type { Project } from '@house/shared';
 import { useRef } from 'react';
-import { moveProject } from './actions';
+import { moveProject, unread } from './actions';
 import { useCardDrag } from './cardDrag';
 import { budget, STATUS } from './format';
 import { pictureUrl } from './pictures';
 import { open } from './router';
+import { useStore } from './store';
 import { House, Icon, say, Status } from './ui';
 
 /** For VoiceOver and the like, which can't drag. */
@@ -33,12 +34,14 @@ function MoveButtons({ project: p, count }: { project: Project; count: number })
 
 function Card({ project: p, count, hole }: { project: Project; count: number; hole: boolean }) {
   const money = budget(p);
-  const label = `${p.number ? `${p.number}. ` : ''}${p.title}. ${STATUS[p.status]}. ${money || 'No budget'}`;
+  const dot = useStore((s) => unread(p, s.me));
+  const label = `${p.number ? `${p.number}. ` : ''}${p.title}. ${STATUS[p.status]}. ${money || 'No budget'}${dot ? '. New comment' : ''}`;
   return (
     <li className={`card ${p.number ? '' : 'done'} ${hole ? 'hole' : ''}`} data-id={p.id}>
       <div className="pic">
         {p.pictures[0] ? <img src={pictureUrl(p.pictures[0].key, 'card')} alt="" draggable={false} /> : <House />}
         <span className="plate">{p.number ?? <Icon name="ok" />}</span>
+        {dot && <span className="dot" />}
       </div>
       <h2>
         <button type="button" aria-label={label} onClick={() => open(`/project/${p.id}`)}>

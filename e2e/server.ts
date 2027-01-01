@@ -41,7 +41,7 @@ const app = await buildApp(config, db, {
 const Reset = z.object({ six: z.boolean().default(false), projects: z.array(NewProject).default([]) });
 app.post('/test/reset', async (req) => {
   const { six, projects } = Reset.parse(req.body ?? {});
-  for (const table of ['projects', 'pictures', 'staged_pictures', 'steps', 'people']) db.exec(`DELETE FROM ${table}`);
+  for (const table of ['projects', 'pictures', 'staged_pictures', 'steps', 'people', 'comments', 'comment_reads']) db.exec(`DELETE FROM ${table}`);
   db.exec('DELETE FROM sqlite_sequence');
   if (six) await seedSix(db, dir);
   for (const project of projects) createProject(db, project);

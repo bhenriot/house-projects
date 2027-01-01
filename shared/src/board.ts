@@ -19,6 +19,16 @@ export const Step = z.object({
 });
 export type Step = z.infer<typeof Step>;
 
+export const Comment = z.object({
+  id: z.number(),
+  author: Person,
+  text: z.string(),
+  /** Moment in UTC, such as 2027-01-01T12:00:00Z. */
+  at: z.string(),
+  edited: z.boolean(),
+});
+export type Comment = z.infer<typeof Comment>;
+
 export const Project = z.object({
   id: z.number(),
   /** Place on the board, from 1. Null when done. */
@@ -41,6 +51,10 @@ export const Project = z.object({
   bestSeason: Season.nullable(),
   /** The first one is the main picture. */
   pictures: z.array(Picture),
+  /** Oldest first. */
+  comments: z.array(Comment).default([]),
+  /** Id of the newest comment each person has seen. */
+  read: z.object({ boris: z.number(), mui: z.number() }).default({ boris: 0, mui: 0 }),
 });
 export type Project = z.infer<typeof Project>;
 
@@ -101,6 +115,12 @@ export const StepPatch = z.strictObject({
   dueDate: Day.nullable().optional(),
 });
 export type StepPatch = z.infer<typeof StepPatch>;
+
+const CommentText = z.string().trim().min(1).max(5000);
+export const NewComment = z.strictObject({ author: Person, text: CommentText });
+/** Who is asking. Only the author may change a comment. */
+export const ByPerson = z.strictObject({ author: Person });
+export const MarkRead = z.strictObject({ person: Person, last: z.number().int().positive() });
 
 export const PictureLink = z.strictObject({ url: z.url({ protocol: /^https?$/ }).max(4000) });
 export const AddPicture = z.strictObject({ key: z.string() });

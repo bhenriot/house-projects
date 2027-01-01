@@ -1,5 +1,5 @@
 // Changes to projects, each with what it looks like before the server answers.
-import type { Board, Picture, Project, ProjectPatch, StepPatch } from '@house/shared';
+import type { Board, Comment, Person, Picture, Project, ProjectPatch, StepPatch } from '@house/shared';
 import { change, getState, toast } from './store';
 
 type Answer = { board: Board };
@@ -93,4 +93,26 @@ export async function removeStep(project: number, step: number) {
     now: edit(project, (p) => ({ ...p, steps: p.steps.filter((s) => s.id !== step) })),
   });
   if (done) toast('Step deleted', 'Undo', () => void change('POST', `/api/steps/${step}/restore`));
+}
+
+// Comments. The red dot is for what the other one wrote since you last opened the project.
+const lastFrom = (p: Project, me: Person) => p.comments.findLast((c) => c.author !== me)?.id ?? 0;
+export const unread = (p: Project, me: Person | null) => me !== null && lastFrom(p, me) > p.read[me];
+/** Silent: when it fails, the dot is still there next time. */
+export function markRead(p: Project, me: Person) {
+  const last = lastFrom(p, me);
+  void change<Answer>('POST', `/api/projects/${p.id}/read`, { person: me, last }, {
+    now: edit(p.id, (x) => ({ ...x, read: { ...x.read, [me]: Math.max(last, x.read[me]) } })),
+    onError: () => true,
+  });
+}
+export const addComment = (project: number, author: Person, text: string) =>
+  change<Answer>('POST', `/api/projects/${project}/comments`, { author, text });
+export const editComment = (c: Comment, text: string) => change<Answer>('PATCH', `/api/comments/${c.id}`, { author: c.author, text });
+export async function removeComment(project: number, c: Comment) {
+  const { author } = c;
+  const done = await change<Answer>('DELETE', `/api/comments/${c.id}`, { author }, {
+    now: edit(project, (p) => ({ ...p, comments: p.comments.filter((x) => x.id !== c.id) })),
+  });
+  if (done) toast('Comment deleted', 'Undo', () => void change('POST', `/api/comments/${c.id}/restore`, { author }));
 }

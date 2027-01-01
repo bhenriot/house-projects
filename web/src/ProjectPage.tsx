@@ -1,13 +1,14 @@
 // One project. The page itself is the editor: every field saves by itself.
 import { type Project, ProjectStatus, type StagedPicture } from '@house/shared';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { attachPicture, deleteProject, moveAndSay, movePicture, patchProject, removePicture, restorePicture, setStatus } from './actions';
+import { attachPicture, deleteProject, markRead, moveAndSay, movePicture, patchProject, removePicture, restorePicture, setStatus, unread } from './actions';
 import { Carousel, Thumbnails, useShown } from './Carousel';
+import { Comments } from './Comments';
 import { CostField, TextField } from './fields';
 import { an, budget, contractor, folk, STATUS, when } from './format';
 import { DateBox, HelperChips, OwnerChips, SeasonChips } from './pickers';
 import { AddPictureSheet, sendPicture } from './pictures';
-import { blockedOffline, toast } from './store';
+import { blockedOffline, toast, useStore } from './store';
 import { Steps } from './Steps';
 import { Chip, Icon, IconButton, Page, Sheet, SheetRow, Status, useWide } from './ui';
 
@@ -72,6 +73,14 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
   const close = useRef<HTMLDivElement>(null);
   const [solid, setSolid] = useState(false);
   useEffect(() => close.current?.querySelector('button')?.focus({ preventScroll: true }), []);
+
+  // Opening it, or seeing a comment arrive while it's open, clears the dot for this person.
+  const { me, offline } = useStore((s) => s);
+  const isNew = unread(p, me);
+  useEffect(() => {
+    if (me && isNew && !offline) markRead(p, me);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [me, isNew, offline, p.comments.length]);
 
   const added = async (picture: StagedPicture) => {
     const answer = await attachPicture(p.id, picture.key);
@@ -177,6 +186,7 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
                 />
               </div>
             </div>
+            <Comments project={p} />
             {!wide && whenSection}
           </div>
         </div>

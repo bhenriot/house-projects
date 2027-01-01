@@ -38,6 +38,14 @@ export function day(date: string, now = new Date()): string {
   return new Date(`${date}T12:00`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', ...(!sameYear && { year: 'numeric' }) });
 }
 
+/** "Today", "Yesterday", "28 December" */
+export function ago(moment: string, now = new Date()): string {
+  const local = (d: Date) => d.toLocaleDateString('sv');
+  const date = local(new Date(moment));
+  if (date === local(now)) return 'Today';
+  return date === local(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1)) ? 'Yesterday' : day(date, now);
+}
+
 /** "By 15 January, best in autumn" */
 export function when(p: Pick<Project, 'targetDate' | 'bestSeason'>): string {
   const season = p.bestSeason && (p.targetDate ? 'best in ' : 'Best in ') + p.bestSeason;

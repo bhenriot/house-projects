@@ -1,9 +1,10 @@
 // Every change answers with the whole board. It's small, and it saves the app from guessing what else moved.
-import { Move, NewProject, NewStep, ProjectPatch, StepPatch } from '@house/shared';
+import { ByPerson, MarkRead, Move, NewComment, NewProject, NewStep, ProjectPatch, StepPatch } from '@house/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import type { DB } from '../db/index.js';
 import { attachPictures } from '../pictures/store.js';
+import { addComment, editComment, markRead, setCommentDeleted } from './comments.js';
 import { createProject, deleteProject, moveProject, patchProject, readBoard, restoreProject } from './projects.js';
 import { addStep, moveStep, patchStep, setStepDeleted } from './steps.js';
 
@@ -44,4 +45,19 @@ export function boardRoutes(app: FastifyInstance, db: DB): void {
   change('POST', '/api/steps/:id/move', (id, body) => moveStep(db, id, Move.parse(body).number));
   change('DELETE', '/api/steps/:id', (id) => setStepDeleted(db, id, true));
   change('POST', '/api/steps/:id/restore', (id) => setStepDeleted(db, id, false));
+
+  change('POST', '/api/projects/:id/comments', (id, body) => {
+    const { author, text } = NewComment.parse(body);
+    addComment(db, id, author, text);
+  });
+  change('POST', '/api/projects/:id/read', (id, body) => {
+    const { person, last } = MarkRead.parse(body);
+    markRead(db, id, person, last);
+  });
+  change('PATCH', '/api/comments/:id', (id, body) => {
+    const { author, text } = NewComment.parse(body);
+    editComment(db, id, author, text);
+  });
+  change('DELETE', '/api/comments/:id', (id, body) => setCommentDeleted(db, id, ByPerson.parse(body).author, true));
+  change('POST', '/api/comments/:id/restore', (id, body) => setCommentDeleted(db, id, ByPerson.parse(body).author, false));
 }
