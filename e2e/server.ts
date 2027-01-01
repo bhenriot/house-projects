@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 import { NewProject } from '@house/shared';
 import { z } from 'zod';
 import { seedSix } from '../server/dev/six.js';
+import { ClaudeLimitError } from '../server/src/ai/claude.js';
+import { Worker } from '../server/src/ai/worker.js';
 import { buildApp } from '../server/src/app.js';
 import { createProject } from '../server/src/board/projects.js';
 import { loadConfig } from '../server/src/config.js';
@@ -31,17 +33,48 @@ const sitePort = (site.address() as AddressInfo).port;
 const web = path.join(dir, 'web');
 fs.cpSync(fileURLToPath(new URL('../web/dist', import.meta.url)), web, { recursive: true });
 
+// Plays Claude. 'off', the default: nobody asks it anything. 'busy': no answer until the mode changes.
+const ClaudeMode = z.enum(['off', 'busy', 'answer', 'limit', 'fail']);
+let mode: z.infer<typeof ClaudeMode> = 'off';
+let changed = () => {};
+db.function('claude_off', () => (mode === 'off' ? 1 : 0));
+db.exec('CREATE TEMP TRIGGER claude_off BEFORE INSERT ON main.jobs WHEN claude_off() BEGIN SELECT RAISE(IGNORE); END');
+const estimate = {
+  description: 'Insulate the attic floor with 30 cm of glass wool.',
+  steps: ['Measure the attic', 'Clear it out', 'Lay the wool'],
+  diy: { eur: 1234, note: '80 m² of glass wool at €15' },
+  contractor: { eur: 5001, note: '80 m² at €62' },
+  assumptions: [{ label: 'Attic floor area', value: '80', unit: 'm²', about: 'house' }],
+  sources: [],
+};
+const worker = new Worker(db, {
+  async send() {
+    while (mode === 'busy') await new Promise<void>((done) => (changed = done));
+    if (mode === 'limit') throw new ClaudeLimitError('limit reached', new Date(Date.now() + 3600_000));
+    if (mode === 'fail') throw new Error('no answer');
+    return { data: estimate, hits: [], stats: { durationMs: 1, turns: 1, searches: [], models: {}, listPriceUsd: 0, limits: [], tools: [], apiKeySource: null } };
+  },
+});
+
 const config = loadConfig({ WEB_DIST: web, PORT: process.env.PORT, DATA_DIR: dir, LOG_LEVEL: process.env.LOG_LEVEL ?? 'silent', CLAUDE_BIN: 'true' });
 const app = await buildApp(config, db, {
   isAllowed: (address) => address === '127.0.0.1',
   ports: 'any',
   resolve: async () => [{ address: '127.0.0.1', family: 4 }],
-});
+}, worker);
+
+const setMode = (to: typeof mode) => {
+  mode = to;
+  changed();
+};
+app.post('/test/claude', async (req) => setMode(ClaudeMode.parse((req.body as { mode: unknown }).mode)));
 
 const Reset = z.object({ six: z.boolean().default(false), projects: z.array(NewProject).default([]) });
 app.post('/test/reset', async (req) => {
   const { six, projects } = Reset.parse(req.body ?? {});
-  for (const table of ['projects', 'pictures', 'staged_pictures', 'steps', 'people', 'comments', 'comment_reads']) db.exec(`DELETE FROM ${table}`);
+  setMode('off');
+  await worker.idle();
+  for (const table of ['jobs', 'estimates', 'projects', 'pictures', 'staged_pictures', 'steps', 'people', 'comments', 'comment_reads']) db.exec(`DELETE FROM ${table}`);
   db.exec('DELETE FROM sqlite_sequence');
   if (six) await seedSix(db, dir);
   for (const project of projects) createProject(db, project);

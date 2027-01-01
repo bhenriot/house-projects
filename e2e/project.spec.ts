@@ -14,7 +14,7 @@ test('adds a project with only a title', async ({ page, start, isPhone }) => {
   await page.getByRole('button', { name: isPhone ? 'Add a project' : 'Add project' }).click();
   await expect(page).toHaveURL('/new');
   await expect(page.getByLabel('Title', { exact: true })).toBeFocused();
-  await expect(page.getByText('Claude')).toHaveCount(0);
+  await expect(page.getByText('Claude fills in only what you leave empty.')).toBeVisible();
   await shot(page, 'add');
   await dialog(page, 'New project').getByRole('button', { name: 'Add project' }).click();
   await expect(page.getByRole('alert').getByText('Give it a title first.')).toBeVisible();

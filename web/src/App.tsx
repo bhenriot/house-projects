@@ -1,5 +1,5 @@
 import { Person } from '@house/shared';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { moveAndSay, projectNow } from './actions';
 import { AddPage } from './AddPage';
 import { Board, DoneBoard } from './Board';
@@ -9,7 +9,7 @@ import { Header } from './Header';
 import { ProjectPage } from './ProjectPage';
 import { close, openView, useRoute } from './router';
 import { blockedOffline, refresh, setMe, startStore, toast, useStore } from './store';
-import { calm, Chip, Sheet, SheetRow, Toast, useKeyboardSpace, usePageOpen, useSheetOpen, useWide } from './ui';
+import { calm, Chip, say, Sheet, SheetRow, Toast, useKeyboardSpace, usePageOpen, useSheetOpen, useWide } from './ui';
 
 function FirstVisit({ onClose }: { onClose: () => void }) {
   return (
@@ -91,6 +91,13 @@ export function App() {
   };
   const board = projects?.filter((p) => p.number !== null);
   const done = projects?.filter((p) => p.number === null);
+  // Claude takes a while: tell a screen reader when it's done.
+  const busy = useRef(new Set<number>());
+  useEffect(() => {
+    const now = new Set(projects?.flatMap((p) => (p.claude?.state === 'working' ? p.id : [])));
+    for (const p of projects ?? []) if (busy.current.has(p.id) && !p.claude) say(`Estimate ready for ${p.title}`);
+    busy.current = now;
+  }, [projects]);
   const project = route.page === 'project' ? projects?.find((p) => p.id === route.id) : undefined;
   const gone = route.page === 'project' && projects && !project;
   useEffect(() => {

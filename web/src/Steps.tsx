@@ -121,6 +121,7 @@ export function Steps({ project: p }: { project: Project }) {
           Show {n - limit} more steps
         </button>
       )}
+      {p.stepsBy === 'empty' && !n && p.claude?.state === 'working' && <p className="by">Claude is writing these…</p>}
       {p.stepsBy === 'claude' && n > 0 && <p className="by">Claude’s suggestion. Tap a step to change it.</p>}
       <NewStep
         onAdd={(text) => {

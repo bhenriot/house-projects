@@ -4,6 +4,7 @@ import type { Health } from '@house/shared';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { z, ZodError } from 'zod';
 import { claudeStatus } from './ai/claude.js';
+import type { Worker } from './ai/worker.js';
 import { AppError } from './board/projects.js';
 import { boardRoutes } from './board/routes.js';
 import type { Config } from './config.js';
@@ -14,7 +15,7 @@ import { pictureStore } from './pictures/store.js';
 
 export const VERSION = process.env.GIT_SHA ?? 'dev';
 
-export async function buildApp(config: Config, db: DB, fetchOptions?: FetchOptions): Promise<FastifyInstance> {
+export async function buildApp(config: Config, db: DB, fetchOptions?: FetchOptions, worker?: Worker): Promise<FastifyInstance> {
   const app = Fastify({ logger: config.LOG_LEVEL === 'silent' ? false : { level: config.LOG_LEVEL } });
 
   // No login (the home network is the protection), so keep every response out of search engines.
@@ -47,7 +48,7 @@ export async function buildApp(config: Config, db: DB, fetchOptions?: FetchOptio
     return { ok: database.ok && claude.ok, version: VERSION, database, claude };
   });
 
-  boardRoutes(app, db);
+  boardRoutes(app, db, worker && (() => worker.kick()));
   await pictureRoutes(app, db, pictureStore(db, config.DATA_DIR), fetchOptions);
 
   if (fs.existsSync(config.WEB_DIST)) {

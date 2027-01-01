@@ -20,21 +20,21 @@
 - **B10** (2027-01-01): Homepage link done. Kuma monitor: Boris adds it by hand (homelab `TODO.md`).
 - **B11** (2027-01-01): comments, and the red dot for the other person. Oldest first. Only the author can edit or delete.
 - **B12** (2027-01-01): search, filters, sort and the Done view. All on the device (`web/src/find.ts`), so it also works offline.
+- **B13** (2027-01-01): Claude fills empty fields of a new project, in `server/src/ai/` (`jobs.ts`, `worker.ts`). Projects from before get the button
+  "Fill in with Claude"; nothing starts for them by itself. Tried once with the real Claude: 24 seconds, 3 searches.
 
 ## Next
 
-Boris's findings from `IPHONE-CHECK.md`, and **B13**: Claude fills empty fields.
+Boris's findings from `IPHONE-CHECK.md`, and **B14**: about the house, guesses, Re-estimate, price sources.
 
 ## Left out on purpose, and where it goes
 
 | What | Task | Where |
 |---|---|---|
-| "Claude fills in only what you leave empty.", "Fill in with Claude", "Estimating", "Estimate later" | B13 | Under "Add more details" (`AddPage.tsx`), under the description (`ProjectPage.tsx`), on the card |
 | Guesses, price sources, Re-estimate | B14 | Under the costs on the project page |
 | Settings, house questions | B14 | "Settings" in the menu and the desktop header |
 
 - Searching ignores accents. It doesn't look in done projects. Opening the app again starts with everything shown in our own order.
-- "Claude's suggestion", "Claude's figure" and "Rough estimate" do show, but only on something Claude wrote, which for now is only the seed data.
 - The project being added is kept on the device (local storage), so it survives the iPhone closing the app behind the camera.
 - New words, not in the spec: "The projects didn’t load", "Check the connection to the house, then try again.", "You are Boris" in the desktop header.
 - Giving a step a person or a date counts as editing it, so Claude's list becomes yours. Ticking doesn't.
@@ -45,7 +45,16 @@ Boris's findings from `IPHONE-CHECK.md`, and **B13**: Claude fills empty fields.
 - A half-typed comment isn't sent when the page closes; it's kept on the device and is there again when the project is opened.
 - Without a name picked on a device, the comment box is replaced by the two names. Comments are never sent to Claude.
 
+- "Claude fills in only what you leave empty." shows under "Add more details", also when that's closed: most projects start with only a title.
+- New words: "Claude is filling in what’s empty. You can carry on.", "Claude couldn’t finish this one.", "Claude: not realistic" under a cost it has no figure for.
+
 ## Surprises and things to know
+
+- **Claude's jobs**: one at a time. A failure is tried again after 5 minutes and after an hour, then only when asked ("Try now"). A usage limit makes all
+  jobs wait until Claude says it's over; that isn't a failure, but after 20 times in a row it stops too. A restart picks up the interrupted job.
+- Claude's own figures are in `estimates`, not rounded. They're rounded up only on the way into a project, so never twice.
+- Without a Claude token nothing starts for new projects, and the button answers "Estimate later".
+- News from the server waits while someone is in that field, even if they haven't typed yet.
 
 - `server/test/fixtures/first-release.db` is a database made by the first live version. `upgrade.test.ts` checks that every new version opens it unchanged.
 - **HEIC**: `sharp` can't decode iPhone photos, so `libheif-js` (WebAssembly, nothing to install) does it in a separate thread. About 1.3 s for a 12 megapixel photo.
@@ -61,7 +70,7 @@ Boris's findings from `IPHONE-CHECK.md`, and **B13**: Claude fills empty fields.
 - **Re-estimates must send the previous estimate**, or Claude may switch method and the cost jumps for the wrong reason. `estimateProject` takes it as `last`.
 - **A correction must keep the name of the guess it corrects** ("Loft floor area", not "Roof area"). For B14: store it under the guess's own label.
 - For B14: the house questions should ask whether the space under the roof is lived in. It changes the roof estimate about fourfold.
-- For B13: round small costs to the nearest 5 or 10. One search result was a dead page, so a source link can fail.
+- One search result was a dead page, so a source link can fail.
 - Two figures 20 to 25% apart can come from the same facts. Don't present a small change as news.
 - The database itself refuses to let Claude write over a person's text or a cleared field (`who wrote it` is `empty`, `claude`, `person` or `cleared`).
   To use Claude's figure instead of one's own, set the field to `empty` first, in the same transaction.

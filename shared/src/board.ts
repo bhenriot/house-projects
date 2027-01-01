@@ -29,6 +29,14 @@ export const Comment = z.object({
 });
 export type Comment = z.infer<typeof Comment>;
 
+/** What Claude is doing for a project. `again`: it will try again by itself. */
+export const ClaudeWork = z.object({
+  kind: z.enum(['fill', 'reestimate']),
+  state: z.enum(['working', 'limit', 'failed']),
+  again: z.boolean(),
+});
+export type ClaudeWork = z.infer<typeof ClaudeWork>;
+
 export const Project = z.object({
   id: z.number(),
   /** Place on the board, from 1. Null when done. */
@@ -51,6 +59,8 @@ export const Project = z.object({
   bestSeason: Season.nullable(),
   /** The first one is the main picture. */
   pictures: z.array(Picture),
+  /** Null when there's nothing to say about it. */
+  claude: ClaudeWork.nullable().default(null),
   /** Oldest first. */
   comments: z.array(Comment).default([]),
   /** Id of the newest comment each person has seen. */

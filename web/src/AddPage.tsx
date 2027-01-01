@@ -120,6 +120,9 @@ export function AddPage({ onClose, onAdded }: { onClose: () => void; onAdded: (i
               <Icon name="down" />
               {d.more ? 'Fewer details' : 'Add more details'}
             </button>
+            <p className="by" style={{ marginTop: 0 }}>
+              Claude fills in only what you leave empty.
+            </p>
             {d.more && (
               <>
                 <label className="lb" htmlFor="draft-description">

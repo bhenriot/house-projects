@@ -1,6 +1,7 @@
 // Projects in the database: read the board, create, edit per field, order, delete and undo.
-import type { Board, Comment, Helper, Person, NewProject, Picture, Project, ProjectPatch, Step } from '@house/shared';
+import type { Board, ClaudeWork, Comment, Helper, Person, NewProject, Picture, Project, ProjectPatch, Step } from '@house/shared';
 import type { DB } from '../db/index.js';
+import { claudeWork } from '../ai/jobs.js';
 import { moved } from './order.js';
 
 /** Something the app asked for that can't be done. `code` is for the app, never shown as is. */
@@ -19,7 +20,7 @@ let rev = Date.now() * 1000;
 /** Call after every change. */
 export const bump = () => void rev++;
 
-interface ProjectRow {
+export interface ProjectRow {
   id: number;
   title: string;
   status: Project['status'];
@@ -43,6 +44,16 @@ function group<T extends { project_id: number }>(rows: T[]): Map<number, T[]> {
     else map.set(row.project_id, [row]);
   }
   return map;
+}
+
+/** Fields Claude may fill. */
+export const empties = (r: ProjectRow) =>
+  (['description_by', 'steps_by', 'diy_by', 'contractor_by'] as const).filter((by) => r[by] === 'empty');
+
+/** A failure stops mattering when people filled in the rest themselves, or finished the project. */
+function showWork(r: ProjectRow, work: ClaudeWork | undefined): ClaudeWork | null {
+  if (!work || r.status === 'done') return null;
+  return work.state === 'working' || work.kind === 'reestimate' || empties(r).length ? work : null;
 }
 
 export function readBoard(db: DB): Board {
@@ -74,6 +85,7 @@ export function readBoard(db: DB): Board {
         .all() as (Omit<Comment, 'edited'> & { project_id: number; edited: number })[],
     );
     const reads = group(db.prepare('SELECT project_id, person, last_read_id AS last FROM comment_reads').all() as { project_id: number; person: Person; last: number }[]);
+    const work = claudeWork(db);
     return {
       rev,
       projects: rows.map((r, i): Project => {
@@ -97,6 +109,7 @@ export function readBoard(db: DB): Board {
           targetDate: r.target_date,
           bestSeason: r.best_season,
           pictures: (pictures.get(r.id) ?? []).map(({ id, key, width, height }) => ({ id, key, width, height })),
+          claude: showWork(r, work.get(r.id)),
           comments: (comments.get(r.id) ?? []).map(({ id, author, text, at, edited }) => ({ id, author, text, at, edited: !!edited })),
           read: { boris: 0, mui: 0, ...Object.fromEntries((reads.get(r.id) ?? []).map((x) => [x.person, x.last])) },
         };

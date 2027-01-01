@@ -2,6 +2,7 @@
 import { ByPerson, MarkRead, Move, NewComment, NewProject, NewStep, ProjectPatch, StepPatch } from '@house/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
+import { askFill, queueFill, retry } from '../ai/jobs.js';
 import type { DB } from '../db/index.js';
 import { attachPictures } from '../pictures/store.js';
 import { addComment, editComment, markRead, setCommentDeleted } from './comments.js';
@@ -11,7 +12,8 @@ import { addStep, moveStep, patchStep, setStepDeleted } from './steps.js';
 const Id = z.object({ id: z.coerce.number().int().positive() });
 const idOf = (req: FastifyRequest) => Id.parse(req.params).id;
 
-export function boardRoutes(app: FastifyInstance, db: DB): void {
+/** `kick` wakes up the worker. Without it (no Claude token) nothing starts by itself. */
+export function boardRoutes(app: FastifyInstance, db: DB, kick?: () => void): void {
   app.get('/api/projects', async () => readBoard(db));
 
   app.post('/api/projects', async (req, reply) => {
@@ -19,8 +21,10 @@ export function boardRoutes(app: FastifyInstance, db: DB): void {
     const id = db.transaction(() => {
       const id = createProject(db, input);
       attachPictures(db, id, input.pictures ?? []);
+      if (kick) queueFill(db, id);
       return id;
     })();
+    kick?.();
     return reply.code(201).send({ id, board: readBoard(db) });
   });
 
@@ -38,7 +42,18 @@ export function boardRoutes(app: FastifyInstance, db: DB): void {
   change('PATCH', '/api/projects/:id', (id, body) => patchProject(db, id, ProjectPatch.parse(body)));
   change('POST', '/api/projects/:id/move', (id, body) => moveProject(db, id, Move.parse(body).number));
   change('DELETE', '/api/projects/:id', (id) => deleteProject(db, id));
-  change('POST', '/api/projects/:id/restore', (id) => restoreProject(db, id));
+  change('POST', '/api/projects/:id/restore', (id) => {
+    restoreProject(db, id);
+    kick?.();
+  });
+  change('POST', '/api/projects/:id/fill', (id) => {
+    askFill(db, id, !!kick);
+    kick?.();
+  });
+  change('POST', '/api/projects/:id/retry', (id) => {
+    if (kick) retry(db, id);
+    kick?.();
+  });
 
   change('POST', '/api/projects/:id/steps', (id, body) => addStep(db, id, NewStep.parse(body).text));
   change('PATCH', '/api/steps/:id', (id, body) => patchStep(db, id, StepPatch.parse(body)));

@@ -2,6 +2,7 @@
 import { type Project, ProjectStatus, type StagedPicture } from '@house/shared';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { attachPicture, deleteProject, markRead, moveAndSay, movePicture, patchProject, removePicture, restorePicture, setStatus, unread } from './actions';
+import { NoBudget } from './Board';
 import { Carousel, Thumbnails, useShown } from './Carousel';
 import { Comments } from './Comments';
 import { CostField, TextField } from './fields';
@@ -9,6 +10,7 @@ import { an, budget, contractor, folk, STATUS, when } from './format';
 import { DateBox, HelperChips, OwnerChips, SeasonChips } from './pickers';
 import { AddPictureSheet, sendPicture } from './pictures';
 import { blockedOffline, toast, useStore } from './store';
+import { ClaudeNote } from './Claude';
 import { Steps } from './Steps';
 import { Chip, Icon, IconButton, Page, Sheet, SheetRow, Status, useWide } from './ui';
 
@@ -119,7 +121,11 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
 
   const money = budget(p);
   const claude = p.diyBy === 'claude' || p.contractorBy === 'claude';
-  const figure = (by: Project['diyBy'], eur: number | null) => (eur === null ? '' : by === 'person' ? 'Your figure' : 'Claude’s figure');
+  const working = p.claude?.state === 'working';
+  const figure = (by: Project['diyBy'], eur: number | null) => {
+    if (by === 'person') return 'Your figure';
+    return by !== 'claude' ? '' : eur === null ? 'Claude: not realistic' : 'Claude’s figure';
+  };
   const whenSection: ReactNode = (
     <div className="sec">
       <button type="button" className="row" onClick={ask('when')}>
@@ -150,18 +156,19 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
                 <button type="button" className="pill" aria-label={`Status: ${STATUS[p.status]}. Change`} onClick={ask('status')}>
                   <Status status={p.status} />
                 </button>
-                {money ? <b>{money}</b> : <span className="wt">No budget</span>}
+                {money ? <b>{money}</b> : <NoBudget project={p} />}
               </p>
               <button type="button" className="row" onClick={ask('people')}>
                 <span>{folk(p)}</span>
               </button>
               <TextField
                 label="Description"
-                placeholder="Add a description"
+                placeholder={working && p.descriptionBy === 'empty' ? 'Claude is writing this…' : 'Add a description'}
                 value={p.description ?? ''}
                 onSave={(description) => patchProject(p.id, { description })}
               />
               {p.descriptionBy === 'claude' && <p className="by">Claude’s suggestion. Tap to change it.</p>}
+              <ClaudeNote project={p} />
               {wide && whenSection}
             </div>
           </div>
@@ -175,12 +182,14 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
                 <CostField
                   label="Doing it ourselves"
                   value={p.diyEur}
+                  empty={working && p.diyBy === 'empty' ? 'Estimating' : 'Add'}
                   note={figure(p.diyBy, p.diyEur)}
                   onSave={(diyEur) => patchProject(p.id, { diyEur })}
                 />
                 <CostField
                   label={`With ${an(contractor(p))}`}
                   value={p.contractorEur}
+                  empty={working && p.contractorBy === 'empty' ? 'Estimating' : 'Add'}
                   note={figure(p.contractorBy, p.contractorEur)}
                   onSave={(contractorEur) => patchProject(p.id, { contractorEur })}
                 />

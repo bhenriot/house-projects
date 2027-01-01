@@ -18,7 +18,7 @@ export const Assumption = z.object({
 export type Assumption = z.infer<typeof Assumption>;
 
 const Cost = z.object({
-  eur: z.number().int().positive().max(1_000_000).nullable().describe('Euros including VAT, rounded; null when unrealistic'),
+  eur: z.number().int().positive().max(1_000_000).nullable().describe('Euros including VAT, as the sum in the note gives it; null when unrealistic'),
   note: z.string().trim().min(1).max(400).describe('How the figure was worked out, or why there is none'),
 });
 

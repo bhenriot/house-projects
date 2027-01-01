@@ -24,6 +24,20 @@ export function GrowingText({ ref, ...props }: TextareaHTMLAttributes<HTMLTextAr
   return <textarea ref={box} rows={1} {...props} />;
 }
 
+/**
+ * News from the server waits until the field is left, also when nothing has been typed yet: otherwise Claude's text
+ * could appear under the cursor, in the middle of the first word.
+ */
+function useStill(value: string) {
+  const [still, setStill] = useState<string | null>(null);
+  /** Saved while still in the field, for instance because the app went to the background. */
+  const saved = (text: string) => (ok: unknown) => {
+    if (ok !== null) setStill((s) => (s === null ? null : text));
+    return ok;
+  };
+  return { value: still ?? value, focus: () => setStill(value), blur: () => setStill(null), saved };
+}
+
 /** `save` answers null when it failed. `typed` is null while nobody has changed anything. */
 function useAutosave(saved: string, save: (typed: string, leaving: boolean) => Promise<unknown> | undefined) {
   const [typed, setTyped] = useState<string | null>(null);
@@ -89,10 +103,11 @@ interface TextProps {
   required?: boolean;
   onSave: (text: string) => Promise<unknown>;
 }
-export function TextField({ value, label, className = '', placeholder, boxed, oneLine, required, onSave }: TextProps) {
+export function TextField({ value: latest, label, className = '', placeholder, boxed, oneLine, required, onSave }: TextProps) {
+  const { value, focus, blur, saved } = useStill(latest);
   const { text, setTyped, commit } = useAutosave(value, (typed) => {
     const clean = (oneLine ? typed.replace(/\s*\n\s*/g, ' ') : typed).trim();
-    return clean === value || (required && !clean) ? SAME : onSave(clean);
+    return clean === value || (required && !clean) ? SAME : onSave(clean).then(saved(clean));
   });
   return (
     <GrowingText
@@ -101,7 +116,11 @@ export function TextField({ value, label, className = '', placeholder, boxed, on
       placeholder={placeholder}
       value={text}
       onChange={(e) => setTyped(e.target.value)}
-      onBlur={() => commit()}
+      onFocus={focus}
+      onBlur={() => {
+        commit();
+        blur();
+      }}
       onKeyDown={(e) => {
         if (oneLine && e.key === 'Enter') {
           e.preventDefault();
@@ -112,16 +131,17 @@ export function TextField({ value, label, className = '', placeholder, boxed, on
   );
 }
 
-export function CostField({ value, label, note, onSave }: { value: number | null; label: string; note: string; onSave: (eur: number | null) => Promise<unknown> }) {
+/** `empty`: what it says when there is no cost. */
+export function CostField({ value, label, note, empty, onSave }: { value: number | null; label: string; note: string; empty: string; onSave: (eur: number | null) => Promise<unknown> }) {
   const [focused, setFocused] = useState(false);
-  const plain = value === null ? '' : String(value);
+  const { value: plain, focus, blur, saved } = useStill(value === null ? '' : String(value));
   const { text, typed, setTyped, commit } = useAutosave(plain, (input, leaving) => {
     const eur = readEuros(input);
     if (eur === undefined) {
       if (!leaving) toast('That didn’t save. Try again.');
       return undefined;
     }
-    return eur === value ? SAME : onSave(eur);
+    return eur === readEuros(plain) ? SAME : onSave(eur).then(saved(eur === null ? '' : String(eur)));
   });
   return (
     <label>
@@ -129,10 +149,11 @@ export function CostField({ value, label, note, onSave }: { value: number | null
       <input
         inputMode="text"
         autoComplete="off"
-        placeholder="Add"
+        placeholder={empty}
         value={focused || typed !== null ? text : value === null ? '' : euros(value)}
         onFocus={(e) => {
           setFocused(true);
+          focus();
           const input = e.currentTarget;
           requestAnimationFrame(() => input === document.activeElement && input.select()); // select() would focus it again
         }}
@@ -140,6 +161,7 @@ export function CostField({ value, label, note, onSave }: { value: number | null
         onBlur={() => {
           setFocused(false);
           commit();
+          blur();
         }}
         onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
       />

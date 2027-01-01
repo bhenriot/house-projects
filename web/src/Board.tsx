@@ -33,11 +33,23 @@ function MoveButtons({ project: p, count }: { project: Project; count: number })
   );
 }
 
+/** Where the budget goes when there is none. */
+export function NoBudget({ project: { claude } }: { project: Project }) {
+  if (claude?.state === 'working')
+    return (
+      <span className="wt run">
+        <Icon name="clock" />
+        Estimating
+      </span>
+    );
+  return <span className="wt">{claude ? 'Estimate later' : 'No budget'}</span>;
+}
+
 /** `count`: how many it can be moved among, 0 when moving is off. */
 function Card({ project: p, count = 0, hole, hit }: { project: Project; count?: number; hole?: boolean; hit?: Hit | null }) {
   const money = budget(p);
   const dot = useStore((s) => unread(p, s.me));
-  const label = `${p.number ? `${p.number}. ` : ''}${p.title}. ${STATUS[p.status]}. ${money || 'No budget'}${dot ? '. New comment' : ''}`;
+  const label = `${p.number ? `${p.number}. ` : ''}${p.title}. ${STATUS[p.status]}. ${money || (!p.claude ? 'No budget' : p.claude.state === 'working' ? 'Estimating' : 'Estimate later')}${dot ? '. New comment' : ''}`;
   return (
     <li className={`card ${p.number ? '' : 'done'} ${hole ? 'hole' : ''}`} data-id={p.id}>
       <div className="pic">
@@ -52,7 +64,7 @@ function Card({ project: p, count = 0, hole, hit }: { project: Project; count?: 
       </h2>
       <p className="meta">
         <Status status={p.status} />
-        {money ? <b>{money}</b> : <span className="wt">No budget</span>}
+        {money ? <b>{money}</b> : <NoBudget project={p} />}
       </p>
       {hit && (
         <p className="hit">

@@ -5,6 +5,8 @@ import { askClaude, type ClaudeTransport, type RunStats, type SearchHit } from '
 export interface EstimateInput {
   title: string;
   description?: string;
+  /** Written by the owners. */
+  steps?: string[];
   houseFacts?: Fact[];
   projectFacts?: Fact[];
   /**
@@ -38,7 +40,7 @@ Costs
 - Whole euros, VAT included. Say in the note which VAT rate you used for the contractor. Don't deduct grants or tax credits.
 - diy: materials, tools to hire or buy, and delivery, with the owners' own time free.
 - contractor: a professional doing it all, with materials.
-- One likely figure each, not a range, rounded to two significant digits. Show the sum in the note, such as "80 m² x €50".
+- One likely figure each, not a range, to the whole euro. Don't round it: the app rounds up. Show the sum in the note, such as "80 m² x €50 + €200 = €4,200".
 - Use null when that route is unrealistic for ordinary owners (structural work, a permit that needs a professional), and give the reason in the note. Don't use null just because you're unsure.
 - The figures must follow from your assumptions and the prices you found. A price you didn't find in a search is your own judgement: say so in the note.
 
@@ -46,7 +48,7 @@ Assumptions
 - Given facts are certain: use them exactly, and don't list them as assumptions.
 - Guess whatever else you need; never ask. List each guess that changes the cost, most important first, at most 8.
 - If a fact you were given changes a size or quantity, work it through and show it in the notes. If a fact about a size made no difference, say why in the notes.
-- If last_estimate is given, this is a re-estimate after a correction. Keep its method, scope, unit prices and assumptions, apply the facts, and redo the sums. Search only for a price it lacks; name no sources if you didn't search.
+- If last_estimate is given, this project was estimated before. Keep its method, scope, unit prices and assumptions, apply the facts, and redo the sums. Search only for a price it lacks; name no sources if you didn't search.
 - Each is a label without a number ("Roof area"), a value ("80") and a unit ("m²" or null).
 - about: "house" if it's true of the house whatever the project (roof area, wall material). "project" if it's a choice for this one (insulation thickness, room size).
 
@@ -72,6 +74,7 @@ export function estimatePrompt(input: EstimateInput): string {
     {
       project: scrub(input.title),
       description: input.description ? scrub(input.description) : null,
+      ...(input.steps?.length && { steps_the_owners_wrote: input.steps.map(scrub) }),
       place: PLACE,
       facts_about_the_house: facts(input.houseFacts),
       facts_about_this_project: facts(input.projectFacts),
@@ -87,6 +90,15 @@ export function estimatePrompt(input: EstimateInput): string {
     null,
     1,
   );
+}
+
+/**
+ * Claude's figures are rounded up: to the next €10 below €500, €100 below €5,000, €500 below €20,000, €1,000 above.
+ * A rounded figure stays what it is when rounded again.
+ */
+export function roundUp(eur: number): number {
+  const step = eur < 500 ? 10 : eur < 5000 ? 100 : eur < 20_000 ? 500 : 1000;
+  return Math.ceil(eur / step) * step;
 }
 
 const sameUrl = (u: string) => u.replace(/#.*$/, '').replace(/\/$/, '');

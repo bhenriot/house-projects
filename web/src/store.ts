@@ -67,7 +67,7 @@ function show() {
 }
 
 function accept(board: Board) {
-  if (server && board.rev < server.rev) return;
+  if (server && board.rev <= server.rev) return; // old news, or none
   server = board;
   show();
   saveBoard(board);
@@ -242,6 +242,10 @@ export function startStore(): () => void {
   };
   // Not every return of the connection is announced, for example when Tailscale comes back.
   const retry = setInterval(() => (state.offline || state.failed) && visible(), 10_000);
+  // While Claude is busy, its answer can come any moment. While it waits for its limit, now and then is enough.
+  const claude = (working: boolean) => !state.offline && state.projects?.some((p) => p.claude && (p.claude.state === 'working') === working) && visible();
+  const soon = setInterval(() => claude(true), 4000);
+  const slowly = setInterval(() => claude(false), 60_000);
   if (!navigator.onLine) showSaved();
   void refresh();
   document.addEventListener('visibilitychange', visible);
@@ -251,6 +255,8 @@ export function startStore(): () => void {
   addEventListener('offline', online);
   return () => {
     clearInterval(retry);
+    clearInterval(soon);
+    clearInterval(slowly);
     document.removeEventListener('visibilitychange', visible);
     removeEventListener('pageshow', visible);
     removeEventListener('focus', visible);

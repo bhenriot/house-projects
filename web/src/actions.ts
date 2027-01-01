@@ -116,3 +116,13 @@ export async function removeComment(project: number, c: Comment) {
   });
   if (done) toast('Comment deleted', 'Undo', () => void change('POST', `/api/comments/${c.id}/restore`, { author }));
 }
+
+/** Filling in what's empty, also what someone cleared before. */
+export const askClaude = (p: Project) =>
+  change<Answer>('POST', `/api/projects/${p.id}/fill`, undefined, {
+    now: edit(p.id, (x) => ({ ...x, claude: { kind: 'fill', state: 'working', again: true } })),
+  });
+export const tryNow = (p: Project) =>
+  change<Answer>('POST', `/api/projects/${p.id}/retry`, undefined, {
+    now: edit(p.id, (x) => ({ ...x, claude: x.claude && { ...x.claude, state: 'working' } })),
+  });

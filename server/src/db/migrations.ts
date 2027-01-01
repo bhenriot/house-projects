@@ -197,4 +197,15 @@ CREATE TABLE staged_pictures (
 );
 `,
   },
+  {
+    id: 4,
+    name: 'estimates by Claude',
+    sql: `
+-- Costs in estimates are as Claude worked them out. Only what goes into projects is rounded up, so a re-estimate
+-- never starts from a rounded figure and nothing is rounded up twice.
+ALTER TABLE estimates ADD COLUMN kind TEXT NOT NULL DEFAULT 'fill' CHECK (kind IN ('fill','reestimate'));
+-- How often a usage limit stopped this job. Not the same as failing (attempts).
+ALTER TABLE jobs ADD COLUMN waits INTEGER NOT NULL DEFAULT 0;
+`,
+  },
 ];
