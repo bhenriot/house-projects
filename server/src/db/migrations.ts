@@ -176,4 +176,12 @@ CREATE TABLE jobs (
 CREATE UNIQUE INDEX jobs_one_open ON jobs(project_id) WHERE status IN ('queued','running','waiting');
 `,
   },
+  {
+    id: 2,
+    name: 'contractor label without being involved',
+    sql: `
+-- The contractor's label also names the cost box, so it must survive when the contractor isn't involved.
+ALTER TABLE people ADD COLUMN involved INTEGER NOT NULL DEFAULT 1 CHECK (involved IN (0,1));
+`,
+  },
 ];

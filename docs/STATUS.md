@@ -3,14 +3,17 @@
 ## Done
 
 - **B1** (2027-01-01): npm workspaces, database with its first migration, `/api/health`, noindex, README. The web app is only a placeholder page.
-- **B2** (2027-01-01): estimates with web search, 8 real runs. Results in `TRIAL-estimates.md`. **Boris still has to say whether he finds the numbers believable.**
+- **B2** (2027-01-01): estimates with web search, 8 real runs. Results in `TRIAL-estimates.md`. Boris finds the numbers believable.
+- **B3** (2027-01-01): projects API, in `server/src/board/`. Every change answers with the whole board.
 
 ## Next
 
-**B3**: projects API (create, edit per field, order, delete and undo).
+**B4**: pictures (upload, link, resize, main picture).
 
 ## Surprises and things to know
 
+- Changes sent by another website open in the same browser are refused (`sec-fetch-site`), because there is no login.
+- Setting a done project to another status puts it last. With `keepPlace: true`, for Undo, it returns to its old place.
 - **Re-estimates must send the previous estimate**, or Claude may switch method and the cost jumps for the wrong reason. `estimateProject` takes it as `last`.
 - **A correction must keep the name of the guess it corrects** ("Loft floor area", not "Roof area"). For B14: store it under the guess's own label.
 - For B14: the house questions should ask whether the space under the roof is lived in. It changes the roof estimate about fourfold.

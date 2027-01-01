@@ -1,15 +1,8 @@
 // Types and zod schemas shared by server and web.
 import { z } from 'zod';
 
-export const Person = z.enum(['boris', 'mui']);
-export type Person = z.infer<typeof Person>;
-
-export const ProjectStatus = z.enum(['idea', 'planned', 'doing', 'done']);
-export type ProjectStatus = z.infer<typeof ProjectStatus>;
-
-/** Who wrote a field Claude can fill. Claude may only fill 'empty' and replace 'claude'. */
-export const WrittenBy = z.enum(['empty', 'claude', 'person', 'cleared']);
-export type WrittenBy = z.infer<typeof WrittenBy>;
+export * from './common.js';
+export * from './board.js';
 
 const Check = z.object({ ok: z.boolean(), detail: z.string() });
 export const Health = z.object({ ok: z.boolean(), version: z.string(), database: Check, claude: Check });
