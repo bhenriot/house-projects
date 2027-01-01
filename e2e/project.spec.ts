@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import type { Page } from '@playwright/test';
 import { expect, shot, test, titles } from './helpers';
+import { finger } from './touch';
 
 const card = (page: Page, name: string) => page.locator('.card').filter({ hasText: name });
 const dialog = (page: Page, name: string) => page.getByRole('dialog', { name, exact: true });
@@ -298,4 +299,22 @@ test('keeps focus inside, and gives it back', async ({ page, start, isPhone, bro
   }
   await page.keyboard.press('Escape');
   await expect(page.locator('.card h2 button').nth(1)).toBeFocused();
+});
+
+test('swiping a picture shows the next one; swiping up scrolls the page', async ({ page, start, isPhone, browserName }) => {
+  test.skip(!isPhone || browserName !== 'chromium', 'needs real touches');
+  await start({ six: true }, '/project/1');
+  await expect(position(page)).toHaveText('1 / 3');
+  const f = await finger(page);
+  await f.down(330, 150);
+  await f.move(80, 155);
+  await f.up();
+  await expect(position(page)).toHaveText('2 / 3');
+  await expect(page.locator('#live')).toHaveText('Picture 2 of 3');
+  await page.waitForTimeout(600);
+  await f.down(200, 250);
+  await f.move(205, 60);
+  await f.up();
+  await expect.poll(() => page.locator('.proj .scro').evaluate((e) => e.scrollTop)).toBeGreaterThan(80);
+  await expect(position(page)).toHaveText('2 / 3');
 });

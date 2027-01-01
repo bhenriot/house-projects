@@ -11,10 +11,20 @@
 - **B6** (2027-01-01): add project, and the project page with pictures, title, status, owner, description, costs, date and season.
 - **B7** (2027-01-01): dragging cards, in `web/src/cardDrag.ts`. Without dragging: "Move to top" and "Move to position…" on the project page, and
   hidden "Move up" and "Move down" buttons on each card for VoiceOver. **Not tried on a real iPhone yet**; that needs the first release (B9).
+- **B8** (2027-01-01): steps (add, tick, edit, who, by when, reorder, delete with undo), who's helping, and another name for the contractor, on the
+  project page and in "Add more details".
 
 ## Next
 
-**B8**: steps and people involved.
+**B9**: first release. Waits for Boris's OK, because it goes live. It needs:
+
+- `Dockerfile`, `scripts/deploy.sh` and `scripts/run.sh` adapted from Trip Planner, port 8340, data volume at `/data`. Nothing extra to install for pictures.
+  Build in `node:22-bookworm` and run in `node:22-bookworm-slim`, as tried in B4: installing directly in the slim image fails.
+- The Caddy block, without `@trips`' name. Uploads are up to 50 MB, and a link or a large photo can take up to a minute.
+- A nightly backup of both the database and `/data/pictures`, and one test restore.
+- Icons, web manifest and service worker. With it: what the app shows when opened while offline (now it can't load at all).
+- **On a real iPhone** (none of this can be tested here): long press and scrolling on the board, swiping pictures next to the back swipe from the edge,
+  the keyboard and the footer of "New project", the camera, a photo from the library, VoiceOver.
 
 ## Left out on purpose, and where it goes
 
@@ -30,6 +40,9 @@
 - "Claude's suggestion", "Claude's figure" and "Rough estimate" do show, but only on something Claude wrote, which for now is only the seed data.
 - The project being added is kept on the device (local storage), so it survives the iPhone closing the app behind the camera.
 - New words, not in the spec: "The projects didn’t load", "Check the connection to the house, then try again.", "You are Boris" in the desktop header.
+- Giving a step a person or a date counts as editing it, so Claude's list becomes yours. Ticking doesn't.
+- A step typed on the project page but not added is added when the page closes, like the spec asks for "Add".
+- A cost that can't be read ("a lot") stays on screen with "That didn’t save. Try again."
 - The menu holds only "You are Boris / Mui". On desktop the same sheet opens from "You are …" in the header.
 
 ## Surprises and things to know
@@ -37,6 +50,7 @@
 - **HEIC**: `sharp` can't decode iPhone photos, so `libheif-js` (WebAssembly, nothing to install) does it in a separate thread. About 1.3 s for a 12 megapixel photo.
 - Pictures are kept as WebP: a full size (at most 2000 px) and a card size. The original isn't kept.
 - A picture is sent first and given to a project after. Ones never used are removed after 7 days. Pictures of deleted projects stay on disk; nothing removes them yet.
+- Playwright has no real touch input for WebKit, so dragging by touch is tested in Chromium only. WebKit covers mouse, taps and keyboard.
 - Links: Pinterest and Castorama worked, IKEA and Leroy Merlin's home page gave no preview picture. Only ports 80 and 443 are allowed.
 - A link can't reach private addresses. It could reach a device at home that has its own public IPv6 address and answers on port 80 or 443; the router's firewall doesn't stop the server itself.
 

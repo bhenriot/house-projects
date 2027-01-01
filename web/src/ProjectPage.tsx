@@ -1,33 +1,15 @@
 // One project. The page itself is the editor: every field saves by itself.
-import { Person, type Project, ProjectStatus, Season, type StagedPicture } from '@house/shared';
+import { type Project, ProjectStatus, type StagedPicture } from '@house/shared';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { attachPicture, deleteProject, moveAndSay, movePicture, patchProject, removePicture, restorePicture, setStatus } from './actions';
 import { Carousel, Thumbnails, useShown } from './Carousel';
 import { CostField, TextField } from './fields';
-import { an, budget, contractor, folk, PEOPLE, STATUS, when } from './format';
+import { an, budget, contractor, folk, STATUS, when } from './format';
+import { DateBox, HelperChips, OwnerChips, SeasonChips } from './pickers';
 import { AddPictureSheet, sendPicture } from './pictures';
 import { blockedOffline, toast } from './store';
+import { Steps } from './Steps';
 import { Chip, Icon, IconButton, Page, Sheet, SheetRow, Status, useWide } from './ui';
-
-const SEASONS: Record<Season, string> = { spring: 'Spring', summer: 'Summer', autumn: 'Autumn', winter: 'Winter' };
-export const SeasonChips = ({ value, onPick }: { value: Season | null; onPick: (s: Season | null) => void }) => (
-  <div className="chs">
-    {Season.options.map((s) => (
-      <Chip key={s} on={value === s} onClick={() => onPick(value === s ? null : s)}>
-        {SEASONS[s]}
-      </Chip>
-    ))}
-  </div>
-);
-export const OwnerChips = ({ value, onPick }: { value: Person | null; onPick: (p: Person | null) => void }) => (
-  <div className="chs">
-    {[...Person.options, null].map((who) => (
-      <Chip key={who} on={value === who} onClick={() => onPick(who)}>
-        {who ? PEOPLE[who] : 'Nobody yet'}
-      </Chip>
-    ))}
-  </div>
-);
 
 function StatusSheet({ project, onClose, onPick }: { project: Project; onClose: () => void; onPick: (s: ProjectStatus) => void }) {
   return (
@@ -49,6 +31,16 @@ function PeopleSheet({ project: p, onClose }: { project: Project; onClose: () =>
         Owner
       </span>
       <OwnerChips value={p.owner} onPick={(owner) => void patchProject(p.id, { owner })} />
+      <span className="lb">Who’s helping</span>
+      <HelperChips value={p.helpers} contractor={contractor(p)} onPick={(who, on) => void patchProject(p.id, { helpers: { [who]: on } })} />
+      <span className="lb">Name for the contractor, in this project only</span>
+      <TextField
+        boxed
+        oneLine
+        label="Name for the contractor, in this project only"
+        value={contractor(p)}
+        onSave={(contractorLabel) => patchProject(p.id, { contractorLabel })}
+      />
     </Sheet>
   );
 }
@@ -63,25 +55,6 @@ function WhenSheet({ project: p, onClose }: { project: Project; onClose: () => v
       <span className="lb">Best season</span>
       <SeasonChips value={p.bestSeason} onPick={(bestSeason) => void patchProject(p.id, { bestSeason })} />
     </Sheet>
-  );
-}
-
-/** Typing a year gives half dates like 0002-01-01 on the way. Those aren't passed on. */
-export function DateBox({ id, value, onPick }: { id: string; value: string | null; onPick: (date: string | null) => void }) {
-  const [typed, setTyped] = useState(value ?? '');
-  return (
-    <input
-      className="box"
-      id={id}
-      type="date"
-      style={{ maxWidth: 220 }}
-      value={typed}
-      onChange={(e) => {
-        const date = e.target.value;
-        setTyped(date);
-        if ((!date && !e.target.validity.badInput) || date >= '2000') onPick(date || null);
-      }}
-    />
   );
 }
 
@@ -163,7 +136,7 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
             </div>
             <Thumbnails pictures={p.pictures} shown={shown} onAdd={ask('picture')} />
             <div className="body" style={{ paddingBottom: wide ? 26 : 0 }}>
-              <TextField title className="ti" label="Title" value={p.title} onSave={(title) => patchProject(p.id, { title })} />
+              <TextField oneLine required className="ti" label="Title" value={p.title} onSave={(title) => patchProject(p.id, { title })} />
               <p className="lead">
                 <button type="button" className="pill" aria-label={`Status: ${STATUS[p.status]}. Change`} onClick={ask('status')}>
                   <Status status={p.status} />
@@ -184,6 +157,7 @@ export function ProjectPage({ project: p, count, onClose }: { project: Project; 
             </div>
           </div>
           <div className="body rgt">
+            <Steps project={p} />
             <div className="sec">
               <h3>
                 Cost <small>{claude ? 'Rough estimate' : ''}</small>

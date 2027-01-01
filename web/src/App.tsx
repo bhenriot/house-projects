@@ -123,6 +123,9 @@ export function App() {
       {!me && !later && projects && <FirstVisit onClose={() => setLater(true)} />}
       {menu && <Menu onClose={() => setMenu(false)} />}
       <Toast wide={wide} aboveFooter={route.page === 'new'} />
+      <p id="grip-help" hidden>
+        Drag it, or use the up and down arrow keys.
+      </p>
       <div id="live" className="vh" aria-live="assertive" />
     </>
   );

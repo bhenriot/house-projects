@@ -1,5 +1,5 @@
 // Changes to projects, each with what it looks like before the server answers.
-import type { Board, Picture, Project, ProjectPatch } from '@house/shared';
+import type { Board, Picture, Project, ProjectPatch, StepPatch } from '@house/shared';
 import { change, getState, toast } from './store';
 
 type Answer = { board: Board };
@@ -77,3 +77,20 @@ export const removePicture = (project: number, picture: Picture) =>
     now: edit(project, (p) => ({ ...p, pictures: p.pictures.filter((x) => x.id !== picture.id) })),
   });
 export const restorePicture = (picture: number) => change<Answer>('POST', `/api/project-pictures/${picture}/restore`);
+
+// Steps. Ticking one leaves the list Claude's; any other change makes it a person's.
+export const addStep = (project: number, text: string) => change<Answer>('POST', `/api/projects/${project}/steps`, { text });
+export const patchStep = (project: number, step: number, patch: StepPatch) =>
+  change<Answer>('PATCH', `/api/steps/${step}`, patch, {
+    now: edit(project, (p) => ({ ...p, steps: p.steps.map((s) => (s.id === step ? { ...s, ...patch } : s)) })),
+  });
+export const moveStep = (project: number, step: number, number: number) =>
+  change<Answer>('POST', `/api/steps/${step}/move`, { number }, {
+    now: edit(project, (p) => ({ ...p, stepsBy: 'person', steps: place(p.steps, step, number) })),
+  });
+export async function removeStep(project: number, step: number) {
+  const done = await change<Answer>('DELETE', `/api/steps/${step}`, undefined, {
+    now: edit(project, (p) => ({ ...p, steps: p.steps.filter((s) => s.id !== step) })),
+  });
+  if (done) toast('Step deleted', 'Undo', () => void change('POST', `/api/steps/${step}/restore`));
+}

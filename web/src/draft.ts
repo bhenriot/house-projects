@@ -1,6 +1,6 @@
 // The project being added. Kept on the device until it's saved, so closing the screen, or the iPhone closing the
 // app while the camera is open, loses nothing.
-import type { Person, ProjectStatus, Season } from '@house/shared';
+import type { Helper, Person, ProjectStatus, Season } from '@house/shared';
 import { useSyncExternalStore } from 'react';
 import { pictureUrl, sendPicture } from './pictures';
 
@@ -17,13 +17,19 @@ export interface Draft {
   description: string;
   status: ProjectStatus;
   owner: Person | null;
+  helpers: Helper[];
+  contractorLabel: string;
+  steps: { id: string; text: string }[];
+  /** Typed, not added yet. */
+  nextStep: string;
   diy: string;
   contractor: string;
   targetDate: string | null;
   bestSeason: Season | null;
 }
 const blank = (): Draft => ({
-  title: '', pictures: [], more: false, description: '', status: 'idea', owner: null, diy: '', contractor: '', targetDate: null, bestSeason: null,
+  title: '', pictures: [], more: false, description: '', status: 'idea', owner: null, helpers: [], contractorLabel: 'Contractor',
+  steps: [], nextStep: '', diy: '', contractor: '', targetDate: null, bestSeason: null,
 });
 
 const KEY = 'house-projects:draft';
@@ -42,6 +48,9 @@ function load(): Draft {
 }
 
 let draft = load();
+/** Works without https too, unlike crypto.randomUUID. */
+export const newId = () => `${Date.now()}-${Math.random()}`;
+
 const sending = new Set<Promise<unknown>>();
 const listeners = new Set<() => void>();
 const subscribe = (l: () => void) => {
@@ -74,7 +83,7 @@ export const addStaged = (key: string) =>
 
 export function addFiles(files: File[]) {
   for (const file of files) {
-    const id = crypto.randomUUID?.() ?? String(Math.random());
+    const id = newId();
     setDraft((d) => ({ pictures: [...d.pictures, { id, key: null, preview: URL.createObjectURL(file) }] }));
     const job = sendPicture(file).then((sent) =>
       setDraft((d) => ({

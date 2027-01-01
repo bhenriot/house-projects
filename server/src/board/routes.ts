@@ -1,10 +1,11 @@
 // Every change answers with the whole board. It's small, and it saves the app from guessing what else moved.
-import { Move, NewProject, ProjectPatch } from '@house/shared';
+import { Move, NewProject, NewStep, ProjectPatch, StepPatch } from '@house/shared';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import type { DB } from '../db/index.js';
 import { attachPictures } from '../pictures/store.js';
 import { createProject, deleteProject, moveProject, patchProject, readBoard, restoreProject } from './projects.js';
+import { addStep, moveStep, patchStep, setStepDeleted } from './steps.js';
 
 const Id = z.object({ id: z.coerce.number().int().positive() });
 const idOf = (req: FastifyRequest) => Id.parse(req.params).id;
@@ -22,7 +23,7 @@ export function boardRoutes(app: FastifyInstance, db: DB): void {
     return reply.code(201).send({ id, board: readBoard(db) });
   });
 
-  /** A change to the project in the address, answered with the board. */
+  /** A change to the project or step in the address, answered with the board. */
   const change = (method: 'POST' | 'PATCH' | 'DELETE', url: string, run: (id: number, body: unknown) => void) =>
     app.route({
       method,
@@ -37,4 +38,10 @@ export function boardRoutes(app: FastifyInstance, db: DB): void {
   change('POST', '/api/projects/:id/move', (id, body) => moveProject(db, id, Move.parse(body).number));
   change('DELETE', '/api/projects/:id', (id) => deleteProject(db, id));
   change('POST', '/api/projects/:id/restore', (id) => restoreProject(db, id));
+
+  change('POST', '/api/projects/:id/steps', (id, body) => addStep(db, id, NewStep.parse(body).text));
+  change('PATCH', '/api/steps/:id', (id, body) => patchStep(db, id, StepPatch.parse(body)));
+  change('POST', '/api/steps/:id/move', (id, body) => moveStep(db, id, Move.parse(body).number));
+  change('DELETE', '/api/steps/:id', (id) => setStepDeleted(db, id, true));
+  change('POST', '/api/steps/:id/restore', (id) => setStepDeleted(db, id, false));
 }

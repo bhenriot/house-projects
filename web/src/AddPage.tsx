@@ -1,10 +1,11 @@
 import { type Board, type NewProject, ProjectStatus } from '@house/shared';
 import { useEffect, useRef, useState } from 'react';
-import { addFiles, addStaged, clearDraft, getDraft, picturesSent, setDraft, useDraft } from './draft';
+import { addFiles, addStaged, clearDraft, getDraft, newId, picturesSent, setDraft, useDraft } from './draft';
 import { GrowingText } from './fields';
-import { readEuros, STATUS } from './format';
+import { an, readEuros, STATUS } from './format';
 import { LinkSheet, Pickers } from './pictures';
-import { DateBox, OwnerChips, SeasonChips } from './ProjectPage';
+import { DateBox, HelperChips, OwnerChips, SeasonChips } from './pickers';
+import { StepList } from './StepList';
 import { blockedOffline, change, toast } from './store';
 import { Chip, Icon, IconButton, Page } from './ui';
 
@@ -15,6 +16,10 @@ export function AddPage({ onClose, onAdded }: { onClose: () => void; onAdded: (i
   const [saving, setSaving] = useState(false);
   const [link, setLink] = useState(false);
   useEffect(() => title.current?.focus(), []);
+
+  const addStep = () =>
+    setDraft((now) => (now.nextStep.trim() ? { steps: [...now.steps, { id: newId(), text: now.nextStep.trim() }], nextStep: '' } : {}));
+  const label = d.contractorLabel.trim() || 'Contractor';
 
   const save = async () => {
     if (saving || blockedOffline()) return;
@@ -39,6 +44,9 @@ export function AddPage({ onClose, onAdded }: { onClose: () => void; onAdded: (i
       description: now.description.trim(),
       status: now.status,
       owner: now.owner,
+      helpers: Object.fromEntries(now.helpers.map((who) => [who, true])),
+      contractorLabel: now.contractorLabel.trim(),
+      steps: [...now.steps.map((s) => s.text), now.nextStep.trim()].filter(Boolean),
       diyEur,
       contractorEur,
       targetDate: now.targetDate,
@@ -128,13 +136,74 @@ export function AddPage({ onClose, onAdded }: { onClose: () => void; onAdded: (i
                 </div>
                 <span className="lb">Owner</span>
                 <OwnerChips value={d.owner} onPick={(owner) => setDraft({ owner })} />
+                <span className="lb">Who’s helping</span>
+                <HelperChips
+                  value={d.helpers}
+                  contractor={label}
+                  onPick={(who, on) => setDraft({ helpers: on ? [...d.helpers, who] : d.helpers.filter((h) => h !== who) })}
+                />
+                {d.helpers.includes('contractor') && (
+                  <>
+                    <label className="lb" htmlFor="draft-label">
+                      What kind of contractor?
+                    </label>
+                    <input
+                      className="box"
+                      id="draft-label"
+                      maxLength={60}
+                      autoComplete="off"
+                      value={d.contractorLabel}
+                      onChange={(e) => setDraft({ contractorLabel: e.target.value })}
+                    />
+                  </>
+                )}
+                <span className="lb">Steps</span>
+                <StepList
+                  items={d.steps}
+                  onMove={(step, number) =>
+                    setDraft((now) => {
+                      const steps = now.steps.filter((s) => s.id !== step.id);
+                      steps.splice(number - 1, 0, step);
+                      return { steps };
+                    })
+                  }
+                >
+                  {(s) => (
+                    <>
+                      <span className="txt">{s.text}</span>
+                      <IconButton icon="x" label={`Remove ${s.text}`} onClick={() => setDraft({ steps: d.steps.filter((x) => x.id !== s.id) })} />
+                    </>
+                  )}
+                </StepList>
+                <form
+                  className="new"
+                  style={{ marginTop: 4 }}
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    addStep();
+                  }}
+                >
+                  <input
+                    className="box"
+                    placeholder="Add a step"
+                    aria-label="Add a step"
+                    autoComplete="off"
+                    enterKeyHint="done"
+                    maxLength={500}
+                    value={d.nextStep}
+                    onChange={(e) => setDraft({ nextStep: e.target.value })}
+                  />
+                  <button type="submit" className="ib add" aria-label="Add this step">
+                    <Icon name="add" />
+                  </button>
+                </form>
                 <div className="two" style={{ marginTop: 18 }}>
                   <label>
                     Doing it ourselves
                     <input id="draft-diy" inputMode="text" autoComplete="off" placeholder="€" value={d.diy} onChange={(e) => setDraft({ diy: e.target.value })} />
                   </label>
                   <label>
-                    With a contractor
+                    With {an(label)}
                     <input
                       id="draft-contractor"
                       inputMode="text"

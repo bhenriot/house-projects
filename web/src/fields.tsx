@@ -71,25 +71,29 @@ interface TextProps {
   label: string;
   className?: string;
   placeholder?: string;
-  /** One line: Enter leaves the field, and it can't be emptied. */
-  title?: boolean;
+  /** In a bordered box instead of plain on the page. */
+  boxed?: boolean;
+  /** Enter leaves the field. */
+  oneLine?: boolean;
+  /** Emptying it brings back what was there. */
+  required?: boolean;
   onSave: (text: string) => Promise<unknown>;
 }
-export function TextField({ value, label, className = '', placeholder, title, onSave }: TextProps) {
+export function TextField({ value, label, className = '', placeholder, boxed, oneLine, required, onSave }: TextProps) {
   const { text, setTyped, commit } = useAutosave(value, (typed) => {
-    const clean = (title ? typed.replace(/\s*\n\s*/g, ' ') : typed).trim();
-    return clean === value || (title && !clean) ? SAME : onSave(clean);
+    const clean = (oneLine ? typed.replace(/\s*\n\s*/g, ' ') : typed).trim();
+    return clean === value || (required && !clean) ? SAME : onSave(clean);
   });
   return (
     <GrowingText
-      className={`flat ${className}`}
+      className={`${boxed ? 'box' : 'flat'} ${className}`}
       aria-label={label}
       placeholder={placeholder}
       value={text}
       onChange={(e) => setTyped(e.target.value)}
       onBlur={() => commit()}
       onKeyDown={(e) => {
-        if (title && e.key === 'Enter') {
+        if (oneLine && e.key === 'Enter') {
           e.preventDefault();
           e.currentTarget.blur();
         }

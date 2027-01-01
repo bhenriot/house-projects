@@ -140,7 +140,15 @@ export function useKeyboardSpace() {
     fit();
     view.addEventListener('resize', fit);
     view.addEventListener('scroll', fit);
+    // Once the keyboard is up and the page has shrunk, the field may have ended up below it.
+    const reveal = (e: FocusEvent) => {
+      const field = e.target;
+      if (isTouch() && field instanceof HTMLElement && field.matches('input,textarea'))
+        setTimeout(() => field === document.activeElement && field.scrollIntoView({ block: 'nearest' }), 350);
+    };
+    document.addEventListener('focusin', reveal);
     return () => {
+      document.removeEventListener('focusin', reveal);
       view.removeEventListener('resize', fit);
       view.removeEventListener('scroll', fit);
     };
