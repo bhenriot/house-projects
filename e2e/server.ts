@@ -27,7 +27,11 @@ const site = http.createServer((req, res) => {
 await new Promise<void>((done) => site.listen(0, '127.0.0.1', done));
 const sitePort = (site.address() as AddressInfo).port;
 
-const config = loadConfig({ PORT: process.env.PORT, DATA_DIR: dir, LOG_LEVEL: process.env.LOG_LEVEL ?? 'silent', CLAUDE_BIN: 'true' });
+// A copy, so that a test can bring out a "new version" of the app.
+const web = path.join(dir, 'web');
+fs.cpSync(fileURLToPath(new URL('../web/dist', import.meta.url)), web, { recursive: true });
+
+const config = loadConfig({ WEB_DIST: web, PORT: process.env.PORT, DATA_DIR: dir, LOG_LEVEL: process.env.LOG_LEVEL ?? 'silent', CLAUDE_BIN: 'true' });
 const app = await buildApp(config, db, {
   isAllowed: (address) => address === '127.0.0.1',
   ports: 'any',
@@ -43,6 +47,8 @@ app.post('/test/reset', async (req) => {
   for (const project of projects) createProject(db, project);
   return { site: `http://site.test:${sitePort}` };
 });
+
+app.post('/test/new-version', async () => fs.appendFileSync(path.join(web, 'sw.js'), `\n// ${Date.now()}`));
 
 await app.listen({ port: config.PORT, host: '127.0.0.1' });
 console.log(`http://127.0.0.1:${config.PORT}`);

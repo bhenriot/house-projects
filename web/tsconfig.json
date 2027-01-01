@@ -12,7 +12,8 @@
     "declaration": true,
     "composite": true,
     "types": [
-      "vite/client"
+      "vite/client",
+      "vite-plugin-pwa/client"
     ],
     "emitDeclarationOnly": true,
     "outDir": "node_modules/.tmp/tsc"

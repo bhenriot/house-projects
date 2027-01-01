@@ -10,7 +10,11 @@ export const test = base.extend<{ start: (options?: Options, path?: string) => P
   /** An app with these projects, used by Boris. */
   start: async ({ page, request }, use) => {
     const errors: string[] = [];
-    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('pageerror', (e) => {
+      // WebKit's words for a picture still being kept for offline (offline.ts) when the page reloads. The app handles it.
+      if (/\/api\/pictures\/\w+\/card due to access control checks|^Context is stopped$/.test(e.message)) return;
+      errors.push(e.message);
+    });
     await use(async (options = { six: true }, path = '/') => {
       const res = await request.post('/test/reset', { data: options });
       expect(res.ok()).toBe(true);

@@ -1,0 +1,11 @@
+**/node_modules
+**/dist
+**/*.tsbuildinfo
+data
+backups
+design
+docs
+e2e
+.env
+*.log
+.git

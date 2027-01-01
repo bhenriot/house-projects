@@ -1,19 +1,22 @@
 // Getting pictures: from the camera, the photo library, a file or a link.
 import { PictureLink, type StagedPicture } from '@house/shared';
 import { useState } from 'react';
-import { ApiError, api, blockedOffline, toast } from './store';
+import { ApiError, api, blockedOffline, keepOpen, toast } from './store';
 import { Icon, isTouch, Sheet, SheetRow } from './ui';
 
 export const pictureUrl = (key: string, size: 'card' | 'full') => `/api/pictures/${key}/${size}`;
 
 /** Sends a file. Answers null, after saying so, when it didn't work. */
 export async function sendPicture(file: Blob): Promise<StagedPicture | null> {
+  const sent = keepOpen();
   try {
     return await api<StagedPicture>('POST', '/api/pictures', file, 120_000);
   } catch (e) {
     const unusable = e instanceof ApiError && e.status < 500;
     toast(unusable ? 'That picture didn’t work. Try another one.' : 'That didn’t save. Try again.');
     return null;
+  } finally {
+    sent();
   }
 }
 

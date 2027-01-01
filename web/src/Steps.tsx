@@ -6,7 +6,7 @@ import { TextField } from './fields';
 import { day, nameOf } from './format';
 import { DateBox } from './pickers';
 import { StepList } from './StepList';
-import { blockedOffline } from './store';
+import { blockedOffline, useUnsaved } from './store';
 import { Chip, Icon, Sheet } from './ui';
 
 /** Longer lists show this many, until asked or until a step is dragged. */
@@ -53,6 +53,7 @@ function NewStep({ onAdd }: { onAdd: (text: string) => Promise<unknown> }) {
     setText('');
     void onAdd(step).then((ok) => ok === null && setText((now) => now || step));
   };
+  useUnsaved(text !== '');
   // Typed but not added when the page closes: meant as a step all the same.
   const leave = useRef(add);
   useEffect(() => {

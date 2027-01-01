@@ -13,7 +13,8 @@ export default defineConfig({
   timeout: 30_000,
   expect: { timeout: 5000 },
   reporter: 'list',
-  use: { baseURL: process.env.E2E_URL, trace: 'retain-on-failure', screenshot: 'only-on-failure', locale: 'en-GB', timezoneId: 'Europe/Paris' },
+  // The service worker has its own tests, in offline.spec.ts.
+  use: { serviceWorkers: 'block', baseURL: process.env.E2E_URL, trace: 'retain-on-failure', screenshot: 'only-on-failure', locale: 'en-GB', timezoneId: 'Europe/Paris' },
   projects: [
     { name: 'phone', use: { browserName: 'chromium', ...phone } },
     { name: 'desktop', use: { browserName: 'chromium', ...desktop } },

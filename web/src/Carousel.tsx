@@ -105,7 +105,16 @@ export function Carousel({ pictures, shown, onAdd, onMakeMain, onRemove }: Props
       >
         {pictures.map((p, i) => (
           <div className="sl" key={p.id}>
-            <img src={pictureUrl(p.key, 'full')} alt={n > 1 ? `Picture ${i + 1} of ${n}` : 'Picture'} draggable={false} />
+            <img
+              src={pictureUrl(p.key, 'full')}
+              alt={n > 1 ? `Picture ${i + 1} of ${n}` : 'Picture'}
+              draggable={false}
+              onError={(e) => {
+                // Offline, and never opened on this device: the smaller one from the card is always kept.
+                const card = pictureUrl(p.key, 'card');
+                if (!e.currentTarget.src.endsWith(card)) e.currentTarget.src = card;
+              }}
+            />
           </div>
         ))}
       </div>

@@ -14,17 +14,12 @@
 - **B8** (2027-01-01): steps (add, tick, edit, who, by when, reorder, delete with undo), who's helping, and another name for the contractor, on the
   project page and in "Add more details".
 
+- **B9, in the repo** (2027-01-01): installable app that opens offline, `Dockerfile`, `compose.yaml`, `scripts/deploy.sh`, backup and restore.
+  Tried in a throwaway container: starts empty, HEIC and links, restart, restore over newer data and into an empty volume. Not live yet.
+
 ## Next
 
-**B9**: first release. Waits for Boris's OK, because it goes live. It needs:
-
-- `Dockerfile`, `scripts/deploy.sh` and `scripts/run.sh` adapted from Trip Planner, port 8340, data volume at `/data`. Nothing extra to install for pictures.
-  Build in `node:22-bookworm` and run in `node:22-bookworm-slim`, as tried in B4: installing directly in the slim image fails.
-- The Caddy block, without `@trips`' name. Uploads are up to 50 MB, and a link or a large photo can take up to a minute.
-- A nightly backup of both the database and `/data/pictures`, and one test restore.
-- Icons, web manifest and service worker. With it: what the app shows when opened while offline (now it can't load at all).
-- **On a real iPhone** (none of this can be tested here): long press and scrolling on the board, swiping pictures next to the back swipe from the edge,
-  the keyboard and the footer of "New project", the camera, a photo from the library, VoiceOver.
+**B9, going live**: clone, `.env`, Caddy, cron for the backup (README, "Production"). Then Boris goes through `IPHONE-CHECK.md`, because none of that can be tested here.
 
 ## Left out on purpose, and where it goes
 
@@ -49,7 +44,8 @@
 
 - **HEIC**: `sharp` can't decode iPhone photos, so `libheif-js` (WebAssembly, nothing to install) does it in a separate thread. About 1.3 s for a 12 megapixel photo.
 - Pictures are kept as WebP: a full size (at most 2000 px) and a card size. The original isn't kept.
-- A picture is sent first and given to a project after. Ones never used are removed after 7 days. Pictures of deleted projects stay on disk; nothing removes them yet.
+- A picture is sent first and given to a project after. Ones never used are removed after 7 days. Pictures of a deleted project go after 30 days (at start and daily).
+  A picture deleted from a project that still exists stays on disk; nothing removes those yet.
 - Playwright has no real touch input for WebKit, so dragging by touch is tested in Chromium only. WebKit covers mouse, taps and keyboard.
 - Links: Pinterest and Castorama worked, IKEA and Leroy Merlin's home page gave no preview picture. Only ports 80 and 443 are allowed.
 - A link can't reach private addresses. It could reach a device at home that has its own public IPv6 address and answers on port 80 or 443; the router's firewall doesn't stop the server itself.
@@ -66,5 +62,11 @@
 - Added to the plan's tables: `project_facts`, for corrections that stay with one project.
 - `/api/health` answers 200 with `ok: false` when Claude is missing, and 503 only when the database is broken. Kuma (B10) should decide which of the two it watches.
 - `npm audit` reports 2 moderate issues in `glob`, which `@fastify/static` uses. There's no fix yet except an old major version. Trip Planner has the same dependency.
-- The installable-app parts (service worker, icons) wait for B9. Vite runs on port 5174, so it can run beside Trip Planner's.
+- Vite runs on port 5174, so it can run beside Trip Planner's.
+- **Offline**: the service worker keeps the app and pictures, never the board. The board's last copy is in local storage, and shows only when the server
+  doesn't answer, always with the offline message. All card pictures are kept on the device, and the last 60 full-size ones.
+- "Offline" also means: connected, but the server can't be reached. The app tries again every 10 seconds.
+- **Memory**: the container uses 50 to 330 MB. Converting a 48 megapixel HEIC peaks near 600 MB, and the largest allowed (100 megapixels) near 1.05 GB.
+  The limit is 1.5 GB, which leaves room for the Claude CLI beside a normal photo.
+- After changing `web/public/icon.svg`, run `node scripts/icons.mjs`.
 - The Claude CLI must not be older than what the flags in `claude.ts` need. Tested with 2.1.356. Repeat the trial's tool check after a major CLI update.

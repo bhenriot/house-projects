@@ -2,7 +2,7 @@
 // stays on screen if saving fails.
 import { type RefObject, type TextareaHTMLAttributes, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { euros, readEuros } from './format';
-import { toast } from './store';
+import { toast, useStore, useUnsaved } from './store';
 import { useFontsReady } from './ui';
 
 /** A text box as tall as its text. */
@@ -55,12 +55,22 @@ function useAutosave(saved: string, save: (typed: string, leaving: boolean) => P
   });
   useEffect(() => {
     const hidden = () => document.visibilityState === 'hidden' && latest.current(true);
+    const gone = () => latest.current(true);
     document.addEventListener('visibilitychange', hidden);
+    addEventListener('pagehide', gone);
     return () => {
       document.removeEventListener('visibilitychange', hidden);
+      removeEventListener('pagehide', gone);
       latest.current(true);
     };
   }, []);
+  useUnsaved(typed !== null);
+  // Typed just before the connection went: save it now that it's back.
+  const offline = useStore((s) => s.offline);
+  useEffect(() => {
+    if (!offline && failed) latest.current(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [offline]);
   return { text: typed ?? saved, typed, setTyped, commit };
 }
 

@@ -10,30 +10,38 @@ import { convert } from './convert.js';
 
 export const SIZES = ['card', 'full'] as const;
 const KEEP_STAGED_DAYS = 7;
+const KEEP_DELETED_DAYS = 30;
 
 export interface PictureStore {
   add(input: Buffer, sourceUrl: string | null): Promise<{ key: string; width: number; height: number }>;
   file(key: string, size: (typeof SIZES)[number]): string;
 }
 
-export function pictureStore(db: DB, dataDir: string): PictureStore {
-  const dir = path.join(dataDir, 'pictures');
-  const file: PictureStore['file'] = (key, size) => path.join(dir, `${key}-${size}.webp`);
+export const picturesDir = (dataDir: string) => path.join(dataDir, 'pictures');
+export const pictureFile = (key: string, size: (typeof SIZES)[number]) => `${key}-${size}.webp`;
 
-  /** Pictures sent for a project that was never saved. */
-  async function clean() {
-    const old = db.prepare("SELECT file_key FROM staged_pictures WHERE created_at < datetime('now', ?)").pluck().all(`-${KEEP_STAGED_DAYS} days`) as string[];
-    for (const key of old) {
-      // Only if nobody used it in the meantime.
-      if (!db.prepare('DELETE FROM staged_pictures WHERE file_key = ?').run(key).changes) continue;
-      await Promise.all(SIZES.map((size) => fs.rm(file(key, size), { force: true })));
-    }
-  }
+/** Removes pictures nobody can see any more: sent for a project that was never saved, or of a project deleted long ago. */
+export async function cleanPictures(db: DB, dataDir: string): Promise<number> {
+  // In one go, so a picture put to use or a project put back in the meantime is safe.
+  const keys = db.transaction(() => [
+    ...db.prepare("DELETE FROM staged_pictures WHERE created_at < datetime('now', ?) RETURNING file_key").pluck().all(`-${KEEP_STAGED_DAYS} days`),
+    ...db
+      .prepare("DELETE FROM pictures WHERE project_id IN (SELECT id FROM projects WHERE deleted_at < datetime('now', ?)) RETURNING file_key")
+      .pluck()
+      .all(`-${KEEP_DELETED_DAYS} days`),
+  ])() as string[];
+  for (const key of keys) for (const size of SIZES) await fs.rm(path.join(picturesDir(dataDir), pictureFile(key, size)), { force: true });
+  return keys.length;
+}
+
+export function pictureStore(db: DB, dataDir: string): PictureStore {
+  const dir = picturesDir(dataDir);
+  const file: PictureStore['file'] = (key, size) => path.join(dir, pictureFile(key, size));
 
   return {
     file,
     async add(input, sourceUrl) {
-      await clean();
+      await cleanPictures(db, dataDir);
       const { card, full, width, height } = await convert(input);
       const key = randomBytes(12).toString('hex');
       await fs.mkdir(dir, { recursive: true });

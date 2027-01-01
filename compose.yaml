@@ -1,0 +1,28 @@
+# Production. Runs from the clone in /home/boris/core/house-projects through scripts/deploy.sh, never from a dev checkout.
+# Caddy serves projects.meandfrenchie.com from 127.0.0.1:8340, at home and over Tailscale only.
+name: house-projects
+services:
+  house-projects:
+    build:
+      context: .
+      args:
+        GIT_SHA: ${GIT_SHA:-dev}
+    container_name: house-projects
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8340:8340"
+    volumes:
+      - data:/data # database and pictures
+      - ./backups:/backups # nightly, 14 kept
+    environment:
+      TZ: Europe/Paris
+      # These win over .env, which may come from a dev checkout.
+      HOST: 0.0.0.0
+      PORT: "8340"
+      DATA_DIR: /data
+    env_file:
+      - path: .env # CLAUDE_CODE_OAUTH_TOKEN, see .env.example
+        required: true
+    mem_limit: 1536m
+volumes:
+  data:
