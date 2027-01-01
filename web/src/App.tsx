@@ -1,19 +1,89 @@
-import type { Health } from '@house/shared';
+import { Person } from '@house/shared';
 import { useEffect, useState } from 'react';
+import { Board } from './Board';
+import { PEOPLE } from './format';
+import { refresh, setMe, startStore, useStore } from './store';
+import { Chip, IconButton, Sheet, Toast, useKeyboardSpace, usePageOpen, useSheetOpen, useWide } from './ui';
 
-/** Placeholder until the board (B5): shows that the web app and the server can talk to each other. */
-export function App() {
-  const [status, setStatus] = useState('Checking the server…');
-  useEffect(() => {
-    fetch('/api/health')
-      .then((r) => r.json() as Promise<Health>)
-      .then((h) => setStatus(h.database.ok ? 'The server is running.' : 'The server has a database problem.'))
-      .catch(() => setStatus('The server isn’t answering.'));
-  }, []);
+function FirstVisit({ onClose }: { onClose: () => void }) {
   return (
-    <main>
-      <h1>House Projects</h1>
-      <p>{status}</p>
-    </main>
+    <Sheet title="Who are you?" onClose={onClose}>
+      <p className="by" style={{ margin: '0 0 12px', fontSize: 17 }}>
+        You choose once on each phone or computer. It’s for comments and the red dot.
+      </p>
+      <div className="who2">
+        {Person.options.map((who) => (
+          <Chip key={who} on={false} onClick={() => setMe(who)}>
+            {PEOPLE[who]}
+          </Chip>
+        ))}
+      </div>
+    </Sheet>
+  );
+}
+
+function Menu({ onClose }: { onClose: () => void }) {
+  const me = useStore((s) => s.me);
+  return (
+    <Sheet title="Menu" onClose={onClose}>
+      <div className="opt" style={{ cursor: 'default' }}>
+        <span>You are</span>
+        <span className="chs" style={{ marginLeft: 'auto' }}>
+          {Person.options.map((who) => (
+            <Chip key={who} on={me === who} onClick={() => setMe(who)}>
+              {PEOPLE[who]}
+            </Chip>
+          ))}
+        </span>
+      </div>
+    </Sheet>
+  );
+}
+
+export function App() {
+  const { projects, failed, offline, me } = useStore((s) => s);
+  const wide = useWide();
+  const page = usePageOpen();
+  const sheet = useSheetOpen();
+  const [menu, setMenu] = useState(false);
+  const [later, setLater] = useState(false);
+  useKeyboardSpace();
+  useEffect(startStore, []);
+
+  return (
+    <>
+      <div id="app" inert={page || sheet}>
+        <header className="hd">
+          <h1>House Projects</h1>
+          <IconButton icon="menu" label="Menu" className="nar" onClick={() => setMenu(true)} />
+          <button type="button" className="lk wide" onClick={() => setMenu(true)}>
+            {me ? `You are ${PEOPLE[me]}` : 'Who are you?'}
+          </button>
+        </header>
+        <main>
+          {offline && (
+            <div id="off">
+              <div className="say" style={{ paddingRight: 14 }}>
+                <span>You’re offline. You can look, but not change anything.</span>
+              </div>
+            </div>
+          )}
+          {projects && <Board projects={projects} />}
+          {!projects && failed && (
+            <div className="none">
+              <h2>The projects didn’t load</h2>
+              <p>Check the connection to the house, then try again.</p>
+              <button type="button" className="go" onClick={() => void refresh()}>
+                Try again
+              </button>
+            </div>
+          )}
+        </main>
+      </div>
+      {!me && !later && projects && <FirstVisit onClose={() => setLater(true)} />}
+      {menu && <Menu onClose={() => setMenu(false)} />}
+      <Toast wide={wide} aboveFooter={false} />
+      <div id="live" className="vh" aria-live="assertive" />
+    </>
   );
 }

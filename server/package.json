@@ -8,6 +8,7 @@
     "build": "tsc -b",
     "start": "node --env-file-if-exists=../.env dist/index.js",
     "migrate": "node --env-file-if-exists=../.env dist/db/migrate-cli.js",
+    "seed": "tsx --env-file-if-exists=../.env dev/seed-cli.ts",
     "trial": "tsx --env-file-if-exists=../.env src/ai/trial-cli.ts"
   },
   "dependencies": {

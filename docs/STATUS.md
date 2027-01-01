@@ -7,10 +7,22 @@
 - **B3** (2027-01-01): projects API, in `server/src/board/`. Every change answers with the whole board.
 - **B4** (2027-01-01): pictures, in `server/src/pictures/`. Checked with real iPhone 7 and 13 Pro Max HEIC photos and real links, also in
   `node:22-bookworm-slim`, the container production will use.
+- **B5** (2027-01-01): colours, type, sheets, messages, name picker, board. Browser tests in `e2e/`, with Chromium and WebKit, on phone and desktop sizes.
 
 ## Next
 
-**B5**: design foundations, name picker, board (view only).
+**B6**: add project, and the project screen with basic fields.
+
+## Left out on purpose, and where it goes
+
+| What | Task | Where |
+|---|---|---|
+| Red dot, comments | B11 | Dot on the card (`Board.tsx`), section on the project page after Cost |
+| Search, filters, sort, Done view | B12 | Magnifying glass in the phone header; search field, "Filter and sort" and "Done" in the desktop header; "Done projects" in the menu |
+| Settings, house questions | B14 | "Settings" in the menu and the desktop header |
+
+- **Done projects** sit at the end of the board, with a tick and no number, until B12 gives them their own view. They can't be dragged.
+- The menu holds only "You are Boris / Mui". On desktop the same sheet opens from "You are …" in the header.
 
 ## Surprises and things to know
 

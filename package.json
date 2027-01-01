@@ -14,13 +14,16 @@
     "dev": "npm run dev -w server & npm run dev -w web",
     "build": "npm run build -w shared && npm run build -w web && npm run build -w server",
     "test": "vitest run",
+    "e2e": "scripts/e2e.sh",
     "lint": "eslint .",
     "typecheck": "tsc -b",
+    "seed": "npm run seed -w server",
     "migrate": "npm run migrate -w server",
     "trial": "npm run trial -w server --"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.0",
+    "@playwright/test": "^1.49.1",
     "eslint": "^10.0.0",
     "eslint-plugin-react-hooks": "^7.0.0",
     "globals": "^16.0.0",

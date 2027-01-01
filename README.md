@@ -9,6 +9,7 @@ A private picture board of house projects for Boris and Mui. What it does and wh
 shared/   zod schemas and types used by both sides
 server/   Fastify API, SQLite (data/house-projects.db), Claude
 web/      React + Vite
+e2e/      browser tests (Playwright)
 design/   design rounds and the clickable prototype
 docs/     plan, design, status
 ```
@@ -22,7 +23,9 @@ cp .env.example .env && chmod 600 .env   # the app runs without the Claude token
 npm install
 npm run build -w shared                  # server and web import the built shared package
 npm run dev                              # API on 127.0.0.1:8340, web on localhost:5174
+npm run seed                             # optional: the six projects with stand-in photos, only into an empty database
 npm test
+npm run e2e                              # browser tests, needs Docker; npm run e2e -- --project=phone -g "board"
 npm run lint && npm run typecheck
 npm run build && npm start -w server     # the built app, all on 127.0.0.1:8340
 ```
