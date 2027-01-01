@@ -34,14 +34,6 @@ export async function setStatus(p: Project, status: Project['status']) {
   else if (p.status === 'done') toast(`Back on the board as number ${projectNow(p.id)?.number}`);
 }
 
-export async function deleteProject(p: Project) {
-  const done = await change<Answer>('DELETE', `/api/projects/${p.id}`, undefined, { now: (projects) => projects.filter((x) => x.id !== p.id) });
-  const title = p.title.length > 28 ? `${p.title.slice(0, 26)}…` : p.title;
-  if (done) toast(`“${title}” deleted`, 'Undo', () => void change('POST', `/api/projects/${p.id}/restore`), 10_000);
-}
-
-export const attachPicture = (id: number, key: string) => change<Answer>('POST', `/api/projects/${id}/pictures`, { key });
-
 const place = <T extends { id: number }>(list: T[], id: number, number: number): T[] => {
   const item = list.find((x) => x.id === id);
   if (!item) return list;
@@ -49,6 +41,32 @@ const place = <T extends { id: number }>(list: T[], id: number, number: number):
   rest.splice(number - 1, 0, item);
   return rest;
 };
+
+/** Answers the number it got, or null when it didn't work. */
+export async function moveProject(id: number, number: number): Promise<number | null> {
+  const now = (projects: Project[]) => {
+    const numbered = projects.filter((p) => p.status !== 'done');
+    return [...place(numbered, id, number), ...projects.filter((p) => p.status === 'done')];
+  };
+  const answer = await change<Answer>('POST', `/api/projects/${id}/move`, { number }, { now });
+  return answer?.board.projects.find((p) => p.id === id)?.number ?? null;
+}
+
+/** Without dragging, so it says what happened and offers to undo it. */
+export async function moveAndSay(p: Project, number: number) {
+  const old = p.number;
+  if (old === null || old === number) return;
+  const now = await moveProject(p.id, number);
+  if (now) toast(`${p.title} is now number ${now}`, 'Undo', () => void moveProject(p.id, old));
+}
+
+export async function deleteProject(p: Project) {
+  const done = await change<Answer>('DELETE', `/api/projects/${p.id}`, undefined, { now: (projects) => projects.filter((x) => x.id !== p.id) });
+  const title = p.title.length > 28 ? `${p.title.slice(0, 26)}…` : p.title;
+  if (done) toast(`“${title}” deleted`, 'Undo', () => void change('POST', `/api/projects/${p.id}/restore`), 10_000);
+}
+
+export const attachPicture = (id: number, key: string) => change<Answer>('POST', `/api/projects/${id}/pictures`, { key });
 
 export const movePicture = (project: number, picture: number, number: number) =>
   change<Answer>('POST', `/api/project-pictures/${picture}/move`, { number }, {

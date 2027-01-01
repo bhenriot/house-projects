@@ -1,6 +1,6 @@
 import { Person } from '@house/shared';
 import { useEffect, useState } from 'react';
-import { projectNow } from './actions';
+import { moveAndSay, projectNow } from './actions';
 import { AddPage } from './AddPage';
 import { Board } from './Board';
 import { PEOPLE } from './format';
@@ -47,8 +47,11 @@ function Menu({ onClose }: { onClose: () => void }) {
 /** Shows where the new project ended up. */
 function added(id: number) {
   close();
-  const number = projectNow(id)?.number;
-  toast(number ? `Added as number ${number}` : 'Added to Done');
+  const project = projectNow(id);
+  const number = project?.number;
+  if (!number) toast('Added to Done');
+  else if (number === 1) toast('Added as number 1');
+  else toast(`Added as number ${number}`, 'Move to top', () => void moveAndSay(project, 1));
   setTimeout(() => document.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }), 50);
 }
 
@@ -115,7 +118,7 @@ export function App() {
           )}
         </main>
       </div>
-      {project && <ProjectPage key={project.id} project={project} onClose={close} />}
+      {project && <ProjectPage key={project.id} project={project} count={projects?.filter((p) => p.number !== null).length ?? 0} onClose={close} />}
       {route.page === 'new' && <AddPage onClose={close} onAdded={added} />}
       {!me && !later && projects && <FirstVisit onClose={() => setLater(true)} />}
       {menu && <Menu onClose={() => setMenu(false)} />}

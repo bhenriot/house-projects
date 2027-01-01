@@ -287,7 +287,7 @@ test('offline: opens, but changes nothing', async ({ page, start, context }) => 
 test('keeps focus inside, and gives it back', async ({ page, start, isPhone, browserName }) => {
   test.skip(isPhone || browserName === 'webkit', 'keyboard, and Safari skips buttons with Tab by default');
   await start();
-  await page.locator('.card button').nth(1).focus();
+  await page.locator('.card h2 button').nth(1).focus();
   await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: 'Close' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
@@ -297,5 +297,5 @@ test('keeps focus inside, and gives it back', async ({ page, start, isPhone, bro
     expect(await page.evaluate(() => !!document.activeElement?.closest('.page'))).toBe(true);
   }
   await page.keyboard.press('Escape');
-  await expect(page.locator('.card button').nth(1)).toBeFocused();
+  await expect(page.locator('.card h2 button').nth(1)).toBeFocused();
 });

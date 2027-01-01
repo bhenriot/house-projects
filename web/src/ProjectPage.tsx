@@ -1,7 +1,7 @@
 // One project. The page itself is the editor: every field saves by itself.
 import { Person, type Project, ProjectStatus, Season, type StagedPicture } from '@house/shared';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
-import { attachPicture, deleteProject, movePicture, patchProject, removePicture, restorePicture, setStatus } from './actions';
+import { attachPicture, deleteProject, moveAndSay, movePicture, patchProject, removePicture, restorePicture, setStatus } from './actions';
 import { Carousel, Thumbnails, useShown } from './Carousel';
 import { CostField, TextField } from './fields';
 import { an, budget, contractor, folk, PEOPLE, STATUS, when } from './format';
@@ -85,9 +85,9 @@ export function DateBox({ id, value, onPick }: { id: string; value: string | nul
   );
 }
 
-type SheetName = 'status' | 'people' | 'when' | 'more' | 'picture';
+type SheetName = 'status' | 'people' | 'when' | 'more' | 'position' | 'picture';
 
-export function ProjectPage({ project: p, onClose }: { project: Project; onClose: () => void }) {
+export function ProjectPage({ project: p, count, onClose }: { project: Project; /** of numbered projects */ count: number; onClose: () => void }) {
   const wide = useWide();
   const [sheet, setSheet] = useState<SheetName | null>(null);
   const closeSheet = () => setSheet(null);
@@ -130,6 +130,11 @@ export function ProjectPage({ project: p, onClose }: { project: Project; onClose
     toast('Picture removed', 'Undo', () => void restorePicture(picture.id).then(() => shown.show(picture.id)));
   };
 
+  const move = (number: number) => {
+    closeSheet();
+    void moveAndSay(p, number);
+  };
+
   const money = budget(p);
   const claude = p.diyBy === 'claude' || p.contractorBy === 'claude';
   const figure = (by: Project['diyBy'], eur: number | null) => (eur === null ? '' : by === 'person' ? 'Your figure' : 'Claude’s figure');
@@ -148,7 +153,7 @@ export function ProjectPage({ project: p, onClose }: { project: Project; onClose
         <div ref={close} className={`nav ${solid ? 'solid' : ''}`}>
           <IconButton icon={wide ? 'x' : 'back'} label={wide ? 'Close' : 'Back to the board'} onClick={onClose} />
           <b aria-hidden="true">{p.title}</b>
-          <IconButton icon="dots" label="Delete" onClick={ask('more')} />
+          <IconButton icon="dots" label={p.number === null ? 'Delete' : 'Move or delete'} onClick={ask('more')} />
         </div>
         <div className="scro" tabIndex={-1} onScroll={(e) => setSolid(e.currentTarget.scrollTop > (hero.current?.offsetHeight ?? 0) - 64)}>
           <div className="lft">
@@ -225,8 +230,29 @@ export function ProjectPage({ project: p, onClose }: { project: Project; onClose
           }}
         />
       )}
+      {sheet === 'position' && (
+        <Sheet title="Move to position" onClose={closeSheet}>
+          <div className="chs">
+            {Array.from({ length: count }, (_, i) => (
+              <Chip key={i} on={p.number === i + 1} onClick={() => move(i + 1)}>
+                {i + 1}
+              </Chip>
+            ))}
+          </div>
+        </Sheet>
+      )}
       {sheet === 'more' && (
         <Sheet title={p.title} onClose={closeSheet}>
+          {p.number !== null && p.number > 1 && (
+            <SheetRow icon="top" onClick={() => move(1)}>
+              Move to top
+            </SheetRow>
+          )}
+          {p.number !== null && count > 1 && (
+            <SheetRow icon="position" note={`Now ${p.number}`} onClick={() => setSheet('position')}>
+              Move to position…
+            </SheetRow>
+          )}
           <SheetRow
             icon="bin"
             red

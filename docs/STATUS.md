@@ -9,17 +9,19 @@
   `node:22-bookworm-slim`, the container production will use.
 - **B5** (2027-01-01): colours, type, sheets, messages, name picker, board. Browser tests in `e2e/`, with Chromium and WebKit, on phone and desktop sizes.
 - **B6** (2027-01-01): add project, and the project page with pictures, title, status, owner, description, costs, date and season.
+- **B7** (2027-01-01): dragging cards, in `web/src/cardDrag.ts`. Without dragging: "Move to top" and "Move to position…" on the project page, and
+  hidden "Move up" and "Move down" buttons on each card for VoiceOver. **Not tried on a real iPhone yet**; that needs the first release (B9).
 
 ## Next
 
-**B7**: dragging cards and the non-drag move.
+**B8**: steps and people involved.
 
 ## Left out on purpose, and where it goes
 
 | What | Task | Where |
 |---|---|---|
 | Red dot, comments | B11 | Dot on the card (`Board.tsx`), section on the project page after Cost |
-| Search, filters, sort, Done view | B12 | Magnifying glass in the phone header; search field, "Filter and sort" and "Done" in the desktop header; "Done projects" in the menu |
+| Search, filters, sort, Done view (and turning off dragging, with the reason) | B12 | Magnifying glass in the phone header; search field, "Filter and sort" and "Done" in the desktop header; "Done projects" in the menu |
 | "Claude fills in only what you leave empty.", "Fill in with Claude", "Estimating", "Estimate later" | B13 | Under "Add more details" (`AddPage.tsx`), under the description (`ProjectPage.tsx`), on the card |
 | Guesses, price sources, Re-estimate | B14 | Under the costs on the project page |
 | Settings, house questions | B14 | "Settings" in the menu and the desktop header |
