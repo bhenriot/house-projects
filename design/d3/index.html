@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>House Projects prototype</title>
-<meta name="claude:search" content="A clickable prototype of House Projects, a private picture board of jobs to do on a house. You can drag cards, open and edit a project, add one, search, and change settings, in light or dark mode. A separate black bar at the top lists states to try and four decisions to make. Nothing is saved.">
+<meta name="claude:search" content="A clickable prototype of House Projects, a private picture board of jobs to do on a house. You can drag cards, open and edit a project, add one, search, and change settings, in light or dark mode. A separate black bar at the top lists the two newest changes and other states to try. Nothing is saved.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -76,10 +76,12 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .scro{overflow-y:auto;overscroll-behavior:contain;flex:1;-webkit-overflow-scrolling:touch}
 .nav{position:absolute;z-index:3;left:calc(12px + var(--sl));right:calc(12px + var(--sr));top:12px;display:flex;justify-content:space-between;pointer-events:none}.nav .ib{pointer-events:auto;background:var(--card);border-radius:6px;width:46px;height:46px;box-shadow:0 1px 5px rgb(0 0 0/.35)}
 .nav b{display:none;font-size:18px;font-weight:600;align-self:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 10px;flex:1;text-align:center}.nav.solid{left:0;right:0;top:0;padding:5px calc(12px + var(--sr)) 5px calc(12px + var(--sl));background:var(--card);box-shadow:0 1px var(--line);pointer-events:auto}.nav.solid .ib{box-shadow:none}.nav.solid b{display:block}
-.hero{position:relative;height:min(84vw,330px);background:var(--tint)}.hero .im{width:100%;height:100%;display:block}.hero img,.hero svg.ph{width:100%;height:100%;object-fit:cover}
+.hero{position:relative;height:min(84vw,330px);background:var(--tint)}.hero .im{width:100%;height:100%;display:block}.car{display:flex;height:100%;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;outline-offset:-3px}.car::-webkit-scrollbar{display:none}.sl{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.ctl{position:absolute;z-index:2;right:calc(12px + var(--sr));bottom:10px;display:flex;gap:6px}.ctl>*{height:44px;min-width:44px;border-radius:6px;background:var(--card);box-shadow:0 1px 5px rgb(0 0 0/.35);display:grid;place-items:center;font-size:16px;font-weight:600}.ctl span,.ctl button:first-of-type:not(:last-child){padding:0 12px}.ctl span{background:var(--bar);color:var(--onbar);font-variant-numeric:tabular-nums}
+.arr{display:none;position:absolute;z-index:2;top:calc(50% - 23px);width:46px;height:46px;border-radius:6px;background:var(--card);box-shadow:0 1px 5px rgb(0 0 0/.35);place-items:center}.arr.r{right:12px}.arr.r .ic{transform:scaleX(-1)}.arr.l{left:12px}.hero img,.hero svg.ph{width:100%;height:100%;object-fit:cover}
 .hero .plate{top:auto;bottom:-20px;left:16px;min-width:62px;height:62px;font-size:38px}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 -1px var(--line)}
-.ths{display:flex;flex-wrap:wrap;gap:8px;justify-content:end;padding:10px 16px 0 92px}.ths button{width:58px;height:48px;border-radius:5px;background:var(--tint);color:var(--link);display:grid;place-items:center;overflow:clip}.ths img{width:58px;height:48px;object-fit:cover}
+.ths{display:flex;flex-wrap:wrap;gap:8px;justify-content:end;padding:10px 16px 0 86px}.ths button{width:58px;height:48px;border-radius:5px;background:var(--tint);color:var(--link);display:grid;place-items:center;overflow:clip}.ths img{width:58px;height:48px;object-fit:cover}.ths button[aria-current=true]{box-shadow:0 0 0 2px var(--card),0 0 0 5px var(--link)}
 .body{padding:12px calc(16px + var(--sr)) calc(34px + var(--sb)) calc(16px + var(--sl))}
 .flat{border:0;background:none;padding:0;border-radius:4px;outline-offset:5px}
 .ti{font-size:31px;line-height:1.1;font-weight:700;letter-spacing:-.01em}
@@ -92,7 +94,9 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .step{display:flex;gap:12px;align-items:center;min-height:50px;border-bottom:1px solid var(--line)}
 .step label{width:38px;height:48px;display:grid;place-items:center start;flex:none;margin-right:-12px;cursor:pointer}
 .step input{appearance:none;-webkit-appearance:none;width:26px;height:26px;margin:0;border:2px solid var(--field);border-radius:5px;display:grid;place-items:center;cursor:pointer}.step input:checked{background:var(--blue);border-color:var(--blue)}.step input:checked::after{content:"";width:6px;height:12px;border:solid var(--onblue);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
-.step button{flex:1;text-align:start;min-height:48px;padding:5px 0;line-height:1.25;overflow-wrap:anywhere}.step small{display:block;font-size:15px;color:var(--soft)}.step.ok button>span{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px}
+.step .txt{flex:1;text-align:start;min-height:48px;padding:5px 0;line-height:1.25;overflow-wrap:anywhere}.step small{display:block;font-size:15px;color:var(--soft)}.step span.txt{min-height:48px;display:flex;align-items:center}.step.ok .txt>span{color:var(--soft);text-decoration:line-through;text-decoration-thickness:1px}
+.step .ib{margin-right:-10px;color:var(--soft)}.step .ib+.ib{margin-left:-12px}.step .grip{width:44px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.grip .ic{stroke-width:3.5}
+.stl.mv .step{transition:transform .18s ease-out;cursor:grabbing}.stl .step.up{position:relative;z-index:2;background:var(--card);border-radius:8px;border-color:transparent;box-shadow:var(--lift);transition:none}
 .new{display:flex;gap:8px;align-items:center;margin-top:8px}.new .box{flex:1}.new button{flex:none}
 .box{border:1.5px solid var(--field);border-radius:8px;background:var(--card);padding:11px 13px;width:100%;min-height:50px;font-size:17px;line-height:1.4}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 4px}
@@ -138,7 +142,7 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 .proj .scro{display:grid;grid-template-columns:1fr 1fr;align-items:start}.proj .lft{border-right:1px solid var(--line);min-height:100%}.proj .hero{height:400px}.proj .rgt .sec:first-child{margin-top:8px;border-top:0;padding-top:12px}.proj .nav:not(.solid){right:auto;gap:8px}.proj .body{padding-inline:26px}.proj .hero .plate{left:26px}.proj .ths{padding-right:26px}
 .add1 .ph2{padding:8px 24px 0 12px}.add1 .body{padding-inline:24px}.add1 .ft{padding-inline:24px}.add1 .ft .go{width:auto}.ways>*,.ways .got img{height:110px}}
 @media(min-width:1000px) and (max-width:1120px){.hd .field{flex-basis:200px}}
-@media(hover:hover) and (pointer:fine){.cam{display:none!important}.card{cursor:grab}.go:hover,.ch:hover,.pill:hover{filter:brightness(1.08)}.lk:hover,.opt:hover span{text-decoration:underline}}
+@media(hover:hover) and (pointer:fine){.arr:not([hidden]){display:grid}.cam{display:none!important}.card{cursor:grab}.go:hover,.ch:hover,.pill:hover{filter:brightness(1.08)}.lk:hover,.opt:hover span{text-decoration:underline}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{animation:none!important;transition:none!important}}
 
 /* ---------- prototype control, not part of the app ---------- */
@@ -152,9 +156,12 @@ input[type=search]{-webkit-appearance:none;appearance:none}
 </style>
 </head>
 <body>
-<div id="strip"><span>Prototype, nothing is saved</span><button id="labB" aria-expanded="false" aria-controls="lab">Things to try, 4 decisions</button></div>
+<div id="strip"><span>Prototype, nothing is saved</span><button id="labB" aria-expanded="false" aria-controls="lab">Things to try</button></div>
 <aside id="lab" hidden aria-label="Prototype control">
-  <h2>Try it like the real app</h2>
+  <h2>Two new things to try</h2>
+  <ol><li><b>Pictures</b>Open a project and swipe its pictures. Tap a small one to jump to it.</li><li><b>Steps</b>Drag a step by its dots to move it.</li></ol>
+  <div class="r"><button data-s="roof">Open the roof project</button></div>
+  <h2>Everything else</h2>
   <p>Hold a card for a moment, then move it. Tap a card to open it. Everything resets when you reload. Statuses, costs, comments and sources are made up, and the pictures are stand-ins.</p>
   <h2>Look</h2>
   <div class="r" data-set="theme"><button data-v="">Same as the phone</button><button data-v="light">Light</button><button data-v="dark">Dark</button></div>
@@ -170,15 +177,13 @@ input[type=search]{-webkit-appearance:none;appearance:none}
   <h2>People</h2>
   <div class="r" data-set="me"><button data-v="Boris">I am Boris</button><button data-v="Mui">I am Mui</button></div>
   <div class="r"><button data-s="first">First visit on a phone</button></div>
-  <h2>Four decisions for Boris</h2>
-  <ol><li><b>Dark mode?</b>Default: yes, it follows the phone.</li><li><b>Does dragging feel right?</b>Default: yes. You hold for a third of a second.</li><li><b>Offline: look only, no changes?</b>Default: yes. It avoids lost or clashing edits.</li><li><b>Ready to build?</b>Default: yes, as shown here.</li></ol>
   <small>Photos from Wikimedia Commons, resized, some cropped. Attic: Richard Needham, CC BY-SA 3.0. Roof tiles: Paul.schrepfer, CC BY-SA 4.0. Insulation: FMI Fachverband Mineralwolleindustrie, CC BY-SA 3.0 DE. Drawer: Jarosław Ceborski, CC0. Compost bin: daryl_mitchell, CC BY-SA 2.0. Kitchen shelf: Katrin Gilger, CC BY-SA 2.0. Blue door: @ S@ndrine, CC BY 2.0. Links are in CREDITS.md, beside this page.</small>
 </aside>
 
 <div id="app"><div class="hd" id="hd"></div><main id="main"></main></div>
 <div id="veil" class="veil" hidden></div><div id="page" class="page" role="dialog" aria-modal="true" hidden></div>
 <div id="veil2" class="veil" hidden></div><div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh" hidden></div>
-<div id="toast" role="status" aria-live="polite"></div><div id="live" class="vh" aria-live="assertive"></div>
+<div id="toast" role="status" aria-live="polite"></div><p id="gh" hidden>Drag it, or use the up and down arrow keys.</p><div id="live" class="vh" aria-live="assertive"></div>
 
 <script>
 {
@@ -186,7 +191,7 @@ const $=i=>document.getElementById(i),$$=(q,r=document)=>[...r.querySelectorAll(
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const wide=()=>innerWidth>=1000,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const svg=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const I={find:svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'),add:svg('<path d="M12 4v16M4 12h16"/>'),back:svg('<path d="m14.5 5-7 7 7 7"/>'),dots:svg('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>'),menu:svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),x:svg('<path d="m6 6 12 12M18 6 6 18"/>'),cam:svg('<path d="M4 8h4l1.5-2.500h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),pho:svg('<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="m4 16 5-5 4 4 2.5-2.500L20 17"/>'),lnk:svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300L12 6.300M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>'),ok:svg('<path d="m5 12.5 5 5L19 7"/>'),gear:svg('<circle cx="12" cy="12" r="3.2"/><path d="M12 3.500v3M12 17.500v3M3.5 12h3M17.5 12h3M6 6l2.1 2.100M15.9 15.9 18 18M18 6l-2.1 2.100M8.1 15.9 6 18"/>'),top:svg('<path d="M12 19V6M6 11.5 12 5.500l6 6M5 2.500h14"/>'),pos:svg('<path d="M8 20V5M4.5 8.5 8 5l3.5 3.500M16 4v15M12.5 15.5 16 19l3.5-3.5"/>'),bin:svg('<path d="M5 7h14M9 7V4.500h6V7M7 7l1 13h8l1-13"/>'),clk:svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>'),pen:svg('<path d="m5 19 1-4L16 5l3 3L9 18z"/>'),dn:svg('<path d="m5 9 7 7 7-7"/>'),star:svg('<path d="m12 4 2.4 5.2 5.6.600-4.2 3.8 1.2 5.6-5-2.9-5 2.9 1.2-5.600L4 9.800l5.6-.600z"/>')};
+const I={find:svg('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>'),add:svg('<path d="M12 4v16M4 12h16"/>'),back:svg('<path d="m14.5 5-7 7 7 7"/>'),dots:svg('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>'),menu:svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),x:svg('<path d="m6 6 12 12M18 6 6 18"/>'),cam:svg('<path d="M4 8h4l1.5-2.500h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),pho:svg('<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="m4 16 5-5 4 4 2.5-2.500L20 17"/>'),lnk:svg('<path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.300L12 6.300M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>'),ok:svg('<path d="m5 12.5 5 5L19 7"/>'),gear:svg('<circle cx="12" cy="12" r="3.2"/><path d="M12 3.500v3M12 17.500v3M3.5 12h3M17.5 12h3M6 6l2.1 2.100M15.9 15.9 18 18M18 6l-2.1 2.100M8.1 15.9 6 18"/>'),top:svg('<path d="M12 19V6M6 11.5 12 5.500l6 6M5 2.500h14"/>'),pos:svg('<path d="M8 20V5M4.5 8.5 8 5l3.5 3.500M16 4v15M12.5 15.5 16 19l3.5-3.5"/>'),grip:svg('<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>'),bin:svg('<path d="M5 7h14M9 7V4.500h6V7M7 7l1 13h8l1-13"/>'),clk:svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>'),pen:svg('<path d="m5 19 1-4L16 5l3 3L9 18z"/>'),dn:svg('<path d="m5 9 7 7 7-7"/>'),star:svg('<path d="m12 4 2.4 5.2 5.6.600-4.2 3.8 1.2 5.6-5-2.9-5 2.9 1.2-5.600L4 9.800l5.6-.600z"/>')};
 const ST=['Idea','Planned','Doing','Done'],mk={Idea:'',Planned:'<path d="M8 1.500a6.5 6.5 0 0 1 0 13z" fill="currentColor"/>',Doing:'<circle cx="8" cy="8" r="6.5" fill="currentColor"/>',Done:'<circle cx="8" cy="8" r="6.5" fill="currentColor"/><path d="m5 8.2 2.2 2.200L11 6.2" stroke="var(--card)"/>'};
 const st=s=>`<span class="st"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/>${mk[s]}</svg>${s}</span>`;
 const win=(x,y)=>`<path d="M${x} ${y}h20v32h-20z" fill="#fff"/><path d="M${x-12} ${y}h10v32h-10zM${x+22} ${y}h10v32h-10z" fill="var(--roof)"/><path d="M${x+10} ${y}v32M${x} ${y+16}h20" stroke="var(--roof)" stroke-width="2"/>`;
@@ -276,11 +281,11 @@ const opt=(i,t,a,v='',r='',c='')=>`<button class="opt ${c}" data-a="${a}" data-v
 
 /* ---------- project ---------- */
 const sec={
- hero:p=>`<button class="im" data-a="pic" data-v="0" aria-label="${p.pics[0]?'Main picture, change or remove':'Add a picture'}">${p.pics[0]?img(p.pics[0],'Main picture'):house}</button><span class="plate">${p.s=='Done'?I.ok.replace('class="ic"','class="ic" style="width:38px;height:38px"'):num(p)}</span>`,
- ths:p=>p.pics.slice(1).map((x,i)=>`<button data-a="pic" data-v="${i+1}" aria-label="Picture ${i+2}, make main or remove">${img(x,'')}</button>`).join('')+`<button data-a="addpic" aria-label="Add a picture">${I.add}</button>`,
+ hero:p=>{const n=p.pics.length;return(n?`<div class="car" id="car" ${n>1?'tabindex="0" role="region" aria-roledescription="carousel" aria-label="Pictures"':''}>${p.pics.map((x,i)=>`<div class="sl">${img(x,n>1?`Picture ${i+1} of ${n}`:'Picture')}</div>`).join('')}</div>${n>1?`<button class="arr l" data-a="pprev" aria-label="Previous picture">${I.back}</button><button class="arr r" data-a="pnext" aria-label="Next picture">${I.back}</button>`:''}<div class="ctl" id="ctl"></div>`:`<button class="im" data-a="addpic" aria-label="Add a picture">${house}</button>`)+`<span class="plate"></span>`},
+ ths:p=>(p.pics.length>1?p.pics.map((x,i)=>`<button data-a="goto" data-v="${i}" aria-label="Show picture ${i+1}">${img(x,'')}</button>`).join(''):'')+`<button data-a="addpic" aria-label="Add a picture">${I.add}</button>`,
  head:p=>`<textarea class="flat ti" rows="1" data-f="t" aria-label="Title">${esc(p.t)}</textarea><p class="lead"><button class="pill" data-a="status" aria-label="Status: ${p.s}. Change">${st(p.s)}</button>${price(p)}</p><button class="row" data-a="people"><span>${folk(p)}</span></button>`,
  desc:p=>`<textarea class="flat" rows="1" data-f="d" aria-label="Description" placeholder="${p.est=='run'&&!p.dBy?'Claude is writing this…':'Add a description'}">${esc(p.d)}</textarea>${p.dBy=='c'?'<p class="by">Claude’s suggestion. Tap to change it.</p>':''}${note(p)}`,
- steps:p=>{const n=p.steps.length,o=p.steps.filter(s=>s.ok).length,m=n>5&&!p.all?4:n;return`<h3>Steps <small>${n?`${o} of ${n} done`:''}</small></h3>${p.steps.slice(0,m).map(s=>`<div class="step ${s.ok?'ok':''}"><label><input type="checkbox" data-tick="${s.id}" aria-label="${esc(s.t)}"${s.ok?' checked':''}></label><button data-a="step" data-v="${s.id}"><span>${esc(s.t)}</span>${s.who||s.due?`<small>${[s.who=='C'?p.cn:s.who,s.due&&'by '+day(s.due)].filter(Boolean).join(', ')}</small>`:''}</button></div>`).join('')}${m<n?`<button class="in" data-a="allst">Show ${n-m} more steps</button>`:''}${!n&&p.est=='run'&&!p.sBy?'<p class="by">Claude is writing these…</p>':''}${p.sBy=='c'&&n?'<p class="by">Claude’s suggestion. Tap a step to change it.</p>':''}<form class="new" data-form="step"><input class="box" name="t" placeholder="Add a step" aria-label="Add a step" autocomplete="off" enterkeyhint="done"><button class="ib add" aria-label="Add this step">${I.add}</button></form>`},
+ steps:p=>{const n=p.steps.length,o=p.steps.filter(s=>s.ok).length,m=n>5&&!p.all?4:n;return`<h3>Steps <small>${n?`${o} of ${n} done`:''}</small></h3><div class="stl">${p.steps.slice(0,m).map((s,i)=>stepRow(p,s,i)).join('')}</div>${m<n?`<button class="in" data-a="allst">Show ${n-m} more steps</button>`:''}${!n&&p.est=='run'&&!p.sBy?'<p class="by">Claude is writing these…</p>':''}${p.sBy=='c'&&n?'<p class="by">Claude’s suggestion. Tap a step to change it.</p>':''}<form class="new" data-form="step"><input class="box" name="t" placeholder="Add a step" aria-label="Add a step" autocomplete="off" enterkeyhint="done"><button class="ib add" aria-label="Add this step">${I.add}</button></form>`},
  cost:p=>{const c=p.diyBy=='c'||p.conBy=='c',f=(x,l)=>{const v=p[x],b=p[x+'By'];return`<label>${esc(l)}<input data-c="${x}" inputmode="text" autocomplete="off" value="${v?'€'+k(v):''}" placeholder="${p.est=='run'&&!b?'Estimating':'Add'}"><small>${v&&b=='p'?'Your figure':v&&b=='c'?'Claude’s figure':''}</small></label>`};
   return`<h3>Cost <small>${c?rough()?'Rough estimate':'Estimate':''}</small></h3><div class="two">${f('diy','Doing it ourselves')}${f('con','With '+an(p.cn))}</div>${['diy','con'].filter(x=>p.offer[x]).map(x=>`<div class="ask"><b>Claude now says €${k(p.offer[x])}</b> for ${x=='diy'?'doing it ourselves':an(p.cn)}. Yours is €${k(p[x])}.<div class="bts"><button class="go" data-a="use" data-v="${x}">Use €${k(p.offer[x])}</button><button class="ch" style="min-height:50px" data-a="keep" data-v="${x}">Keep mine</button></div></div>`).join('')}${p.as&&c||p.as&&p.as.me?`<div class="btw"><span>${p.as.me?`${esc(p.as.k)}: ${p.as.v} ${p.as.u}, from you`:`Claude assumed ${p.as.v} ${p.as.u} ${p.as.of}`}</span><button class="in" data-a="as">Change</button></div>`:''}${p.as&&p.as.v!=p.as.b&&p.est!='run'?`<div class="ask">The costs still use ${p.as.b} ${p.as.u}.<div class="bts"><button class="go" data-a="re">Re-estimate</button></div></div>`:''}${p.est=='run'&&p.re?`<p class="by wt run">${I.clk}Estimating again with ${p.as.v} ${p.as.u}</p>`:''}${c?'<button class="in" data-a="src">See the 3 price sources</button>':''}`},
  com:p=>`<h3>Comments</h3>${[...p.com].sort((a,b)=>a.o-b.o).map(c=>`<div class="com"><b>${c.by}</b><small>${c.at}${c.ed?', edited':''}</small><p>${esc(c.t)}</p>${c.by==S.me?`<button class="ib" data-a="com" data-v="${c.id}" aria-label="Edit or delete your comment">${I.dots}</button>`:''}</div>`).join('')}<form class="new" data-form="com"><textarea class="box" name="t" rows="1" placeholder="Add a comment" aria-label="Add a comment"></textarea><button class="go">Send</button></form>`,
@@ -288,8 +293,16 @@ const sec={
 const folk=p=>{const h=p.help.filter(x=>x!=p.owner).map(x=>x=='C'?an(esc(p.cn)):x);return(p.owner?`${p.owner}’s project`:'No owner yet')+(h.length?', with '+h.join(h.length>2?', ':' and '):'')};
 const empties=p=>(!p.d&&p.dBy=='x')||(!p.steps.length&&p.sBy=='x')||(!p.diy&&!p.con);
 const note=p=>p.est=='run'?(p.re?'':'<p class="by wt run" style="margin-top:8px">'+I.clk+'Claude is filling in what’s empty. You can carry on.</p>'):p.est=='fail'?`<div class="ask"><b>Estimate later.</b> ${p.why=='limit'?'Claude has reached its limit for now.':'Claude couldn’t finish this one.'} It tries again by itself.<div class="bts"><button class="go" data-a="try">Try now</button></div></div>`:empties(p)&&p.s!='Done'?`<button class="in" data-a="fillin">Fill in with Claude</button>`:'';
-const late=new Set(),rs=(...n)=>{const p=by(cur);if(!p||kind!='proj')return;for(const x of n.length?n:Object.keys(sec)){const e=$('s-'+x);if(e.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!='checkbox'){late.add(x);continue}e.innerHTML=sec[x](p)}grow()};
-const open=id=>{const p=by(id);cur=p.id;p.all=0;page('proj',`<div class="nav">${ib(wide()?'x':'back',wide()?'Close':'Back to the board','shut')}<b aria-hidden="true">${esc(p.t)}</b>${ib('dots','Move or delete','more')}</div><div class="scro" tabindex="-1"><div class="lft"><div class="hero" id="s-hero"></div><div class="ths" id="s-ths"></div><div class="body" style="padding-bottom:0"><div id="s-head"></div><div id="s-desc"></div></div><div class="body" style="padding-block:0 0" id="w1"></div></div><div class="body rgt"><div class="sec" id="s-steps"></div><div class="sec" id="s-cost"></div><div class="sec" id="s-com"></div><div class="sec" id="s-when"></div></div></div>`,p.t);if(wide()){$('w1').append($('s-when'));$('w1').style.paddingBottom='26px'}rs();p.read[S.me]=n0;{const c=$('page').querySelector('.scro'),n=$('page').querySelector('.nav');c.onscroll=()=>n.classList.toggle('solid',c.scrollTop>$('s-hero').offsetHeight-64)}$('page').querySelector('.nav button').focus({preventScroll:true})};
+/* pictures: pi is the one being shown */
+let pi=0;const slide=(i,now)=>{const c=$('car');if(c)c.scrollTo({left:i*c.clientWidth,behavior:now||calm()?'instant':'smooth'})};
+const shown=()=>{const p=by(cur),n=p.pics.length,c=$('ctl');if(!c)return;c.innerHTML=(n>1?`<span aria-label="Picture ${pi+1} of ${n}">${pi+1} / ${n}</span>`:'')+(pi?'<button data-a="main">Make main</button>':'')+`<button data-a="rmpic" aria-label="Remove this picture">${I.bin}</button>`;
+ $$('#s-ths [data-a=goto]').forEach((b,i)=>b.setAttribute('aria-current',i==pi));const a=$$('#s-hero .arr');if(a.length){a[0].hidden=!pi;a[1].hidden=pi==n-1}};
+const heroed=p=>{const e=$('s-hero'),key=p.pics.map(x=>x.src).join();if(e.dataset.key!==key){e.dataset.key=key;e.innerHTML=sec.hero(p);pi=Math.max(0,Math.min(pi,p.pics.length-1));slide(pi,1);const c=$('car');if(c)c.onscroll=()=>{const i=Math.round(c.scrollLeft/c.clientWidth);if(i!=pi&&i<p.pics.length&&c.isConnected){pi=i;shown();say(`Picture ${i+1} of ${p.pics.length}`)}}}
+ e.querySelector('.plate').innerHTML=p.s=='Done'?I.ok.replace('class="ic"','class="ic" style="width:38px;height:38px"'):num(p)};
+const grip=(t,i,n)=>n>1?`<button type="button" class="ib grip" data-grip aria-label="${esc(`Move “${t}”, step ${i+1} of ${n}`)}" aria-describedby="gh">${I.grip}</button>`:'';
+const stepRow=(p,s,i)=>`<div class="step ${s.ok?'ok':''}"><label><input type="checkbox" data-tick="${s.id}" aria-label="${esc(s.t)}"${s.ok?' checked':''}></label><button class="txt" data-a="step" data-v="${s.id}"><span>${esc(s.t)}</span>${s.who||s.due?`<small>${[s.who=='C'?p.cn:s.who,s.due&&'by '+day(s.due)].filter(Boolean).join(', ')}</small>`:''}</button>${grip(s.t,i,p.steps.length)}</div>`;
+const late=new Set(),rs=(...n)=>{const p=by(cur);if(!p||kind!='proj')return;for(const x of n.length?n:Object.keys(sec)){const e=$('s-'+x);if(x=='hero'){heroed(p);shown();continue}if(x=='steps'&&sd){late.add(x);continue}if(e.contains(document.activeElement)&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&document.activeElement.type!='checkbox'){late.add(x);continue}const was=e.querySelector('.new [name=t]')?.value;e.innerHTML=sec[x](p);if(was)e.querySelector('.new [name=t]').value=was;if(x=='ths')shown()}grow()};
+const open=id=>{const p=by(id);cur=p.id;p.all=0;pi=0;page('proj',`<div class="nav">${ib(wide()?'x':'back',wide()?'Close':'Back to the board','shut')}<b aria-hidden="true">${esc(p.t)}</b>${ib('dots','Move or delete','more')}</div><div class="scro" tabindex="-1"><div class="lft"><div class="hero" id="s-hero"></div><div class="ths" id="s-ths"></div><div class="body" style="padding-bottom:0"><div id="s-head"></div><div id="s-desc"></div></div><div class="body" style="padding-block:0 0" id="w1"></div></div><div class="body rgt"><div class="sec" id="s-steps"></div><div class="sec" id="s-cost"></div><div class="sec" id="s-com"></div><div class="sec" id="s-when"></div></div></div>`,p.t);if(wide()){$('w1').append($('s-when'));$('w1').style.paddingBottom='26px'}rs();p.read[S.me]=n0;{const c=$('page').querySelector('.scro'),n=$('page').querySelector('.nav');c.onscroll=()=>n.classList.toggle('solid',c.scrollTop>$('s-hero').offsetHeight-64)}$('page').querySelector('.nav button').focus({preventScroll:true})};
 
 /* ---------- Claude, simulated ---------- */
 const later=(f,ms)=>tmr.push(setTimeout(f,ms));
@@ -304,23 +317,23 @@ const redo=()=>{if(S.cl=='ok')for(const p of S.P)if(p.est=='fail')run(p,p.re)};
 
 /* ---------- pictures ---------- */
 let target=null;// 'draft' or a project
-const gotPic=x=>{if(target=='draft'){draft.pics.push(x);drawAdd()}else{target.pics.push(x);rs('hero','ths');fresh();toast('Picture added')}};
+const gotPic=x=>{if(target=='draft'){draft.pics.push(x);drawAdd()}else{target.pics.push(x);rs('hero','ths');slide(target.pics.length-1);fresh();toast('Picture added')}};
 const fromFile=f=>gotPic({src:URL.createObjectURL(f)});
 const picker=(c,i,l)=>`<label class="${c}">${I[i]}<span>${l}</span><input class="vh" type="file" accept="image/*" ${i=='cam'?'capture="environment"':'multiple'} data-file></label>`;
 const linkSheet=()=>sheet('Paste a link',()=>`<form data-form="link"><label class="lb" for="url" style="margin-top:4px">Link to a picture or a web page</label><input class="box" id="url" name="t" type="url" inputmode="url" placeholder="https://" autocomplete="off"><p class="err" id="lerr" role="alert"></p><button class="go" style="width:100%;margin-top:14px">Add picture</button></form>`);
 
 /* ---------- add ---------- */
 const blank=()=>({t:'',pics:[],d:'',s:'Idea',owner:'',help:[],cn:'Contractor',steps:[],diy:'',con:'',date:'',sea:'',more:0});draft=blank();
-const drawAdd=()=>{const d=draft,keep=$('page').querySelector('.scro')?.scrollTop||0;$('page').innerHTML=`<div class="ph2">${ib('x','Close','shut')}<h2>New project</h2></div><div class="scro"><div class="body"><textarea class="ttl" id="dt" rows="1" placeholder="What do you want to do?" aria-label="Title" enterkeyhint="done">${esc(d.t)}</textarea><p class="err" id="derr" role="alert"></p><span class="lb">Picture, if you have one</span><div class="ways">${d.pics.map((x,i)=>`<button class="got" data-a="dpic" data-v="${i}" aria-label="Remove this picture">${img(x,'')}${I.x}</button>`).join('')}${picker('cam','cam','Camera')}${picker('','pho',wide()?'Upload':'Photos')}<button data-a="dlink">${I.lnk}Link</button></div>
+const drawAdd=()=>{const d=draft,keep=$('page').querySelector('.scro')?.scrollTop||0,was=$('page').querySelector('[data-form=dstep] input')?.value;$('page').innerHTML=`<div class="ph2">${ib('x','Close','shut')}<h2>New project</h2></div><div class="scro"><div class="body"><textarea class="ttl" id="dt" rows="1" placeholder="What do you want to do?" aria-label="Title" enterkeyhint="done">${esc(d.t)}</textarea><p class="err" id="derr" role="alert"></p><span class="lb">Picture, if you have one</span><div class="ways">${d.pics.map((x,i)=>`<button class="got" data-a="dpic" data-v="${i}" aria-label="Remove this picture">${img(x,'')}${I.x}</button>`).join('')}${picker('cam','cam','Camera')}${picker('','pho',wide()?'Upload':'Photos')}<button data-a="dlink">${I.lnk}Link</button></div>
  <button class="more" data-a="dmore" aria-expanded="${!!d.more}">${I.dn}${d.more?'Fewer details':'Add more details'}</button><p class="by" style="margin-top:0">Claude fills in only what you leave empty.</p>
  ${d.more?`<label class="lb" for="dd">Description</label><textarea class="box" id="dd" data-d="d" rows="2">${esc(d.d)}</textarea>
  <span class="lb">Status</span><div class="chs">${ST.map(s=>ch(s,d.s==s,'dset','s|'+s)).join('')}</div>
  <span class="lb">Owner</span><div class="chs">${[['Boris','Boris'],['Mui','Mui'],['Nobody yet','']].map(o=>ch(o[0],d.owner==o[1],'dset','owner|'+o[1])).join('')}</div>
  <span class="lb">Who’s helping</span><div class="chs">${[['Boris','Boris'],['Mui','Mui'],[d.cn,'C']].map(o=>ch(o[0],d.help.includes(o[1]),'dhelp',o[1])).join('')}</div>${d.help.includes('C')?`<label class="lb" for="dcn">What kind of contractor?</label><input class="box" id="dcn" data-d="cn" value="${esc(d.cn)}">`:''}
- <span class="lb">Steps</span>${d.steps.map((s,i)=>`<div class="fact"><span style="color:var(--ink)">${esc(s)}</span><button class="ib" data-a="dstep" data-v="${i}" aria-label="Remove ${esc(s)}">${I.x}</button></div>`).join('')}<form class="new" data-form="dstep" style="margin-top:4px"><input class="box" name="t" placeholder="Add a step" aria-label="Add a step" autocomplete="off"><button class="ib add" aria-label="Add this step">${I.add}</button></form>
+ <span class="lb">Steps</span><div class="stl">${d.steps.map((s,i)=>`<div class="step"><span class="txt">${esc(s)}</span><button class="ib" data-a="dstep" data-v="${i}" aria-label="Remove ${esc(s)}">${I.x}</button>${grip(s,i,d.steps.length)}</div>`).join('')}</div><form class="new" data-form="dstep" style="margin-top:4px"><input class="box" name="t" placeholder="Add a step" aria-label="Add a step" autocomplete="off"><button class="ib add" aria-label="Add this step">${I.add}</button></form>
  <div class="two" style="margin-top:18px"><label>Doing it ourselves<input data-d="diy" inputmode="decimal" placeholder="€" value="${esc(d.diy)}"></label><label>With ${an(esc(d.cn))}<input data-d="con" inputmode="decimal" placeholder="€" value="${esc(d.con)}"></label></div>
  <label class="lb" for="dda">Target date</label><input class="box" id="dda" type="date" data-d="date" value="${d.date}" style="max-width:220px">
- <span class="lb">Best season</span><div class="chs">${['Spring','Summer','Autumn','Winter'].map(s=>ch(s,d.sea==s,'dset','sea|'+s)).join('')}</div>`:''}</div></div><div class="ft"><button class="go" data-a="save">Add project</button></div>`;$('page').querySelector('.scro').scrollTop=keep;grow()};
+ <span class="lb">Best season</span><div class="chs">${['Spring','Summer','Autumn','Winter'].map(s=>ch(s,d.sea==s,'dset','sea|'+s)).join('')}</div>`:''}</div></div><div class="ft"><button class="go" data-a="save">Add project</button></div>`;if(was&&d.more)$('page').querySelector('[data-form=dstep] input').value=was;$('page').querySelector('.scro').scrollTop=keep;grow()};
 const save=()=>{if(offline())return;const d=draft;if(!d.t.trim()){$('derr').textContent='Give it a title first.';$('dt').focus();return}
  const pend=$('page').querySelector('[data-form=dstep] input')?.value.trim();if(pend)d.steps.push(pend);
  const a=read(d.diy),b=read(d.con),p=mkP({t:d.t.trim(),pics:d.pics,d:d.d.trim(),dBy:d.d.trim()?'p':'',s:d.s,owner:d.owner,help:d.help,cn:d.cn.trim()||'Contractor',steps:sts(...d.steps),sBy:d.steps.length?'p':'',diy:a,diyBy:a?'p':'',con:b,conBy:b?'p':'',date:d.date,sea:d.sea,est:'ok'});
@@ -334,7 +347,8 @@ const move=(p,i)=>{if(offline())return;const o=S.P.indexOf(p);S.P.splice(o,1);S.
 const place=s=>{S.view=s;S.qo=null;draw();scrollTo(0,0)};
 const nextQ=i=>{const n=[...S.a.keys()].map(x=>(i+1+x)%10).find(x=>!dealt(S.a[x]));if(n===undefined){S.qo=null;if(kind=='ques')shut();setts();toast('All 10 done. Thank you.')}else goQ(n)};
 const goQ=i=>{S.qo=i;if(wide()){setts();$$('.openq .big')[0].focus({preventScroll:true});$$('.openq')[0].scrollIntoView({block:'nearest'})}else{page('ques',`<div class="ph2">${ib('x','Close','shutQ')}<h2>Question ${i+1} of 10</h2></div><div class="segs">${S.a.map(a=>`<i class="${dealt(a)?'y':''}"></i>`).join('')}</div><div class="scro"><div class="body">${qForm(i)}</div></div>${qFoot}`,'Question '+(i+1));$$('.ques .big')[0].focus({preventScroll:true})}};
-const free=new Set('open shut shutQ closeS home find filt fst fow fso clr menu done set more people status when addpic pic step src com fact q me allst as add'.split(' '));
+const free=new Set('open shut shutQ closeS home find filt fst fow fso clr menu done set more people status when addpic goto pprev pnext step src com fact q me allst as add'.split(' '));
+const refocus=()=>($('car')||$('s-hero').querySelector('.im'))?.focus({preventScroll:true});
 const A={
  open:e=>open(e.closest('.card').dataset.id),shut:()=>{shut()},closeS:shutS,
  shutQ:()=>{S.qo=null;shut();setts()},
@@ -365,13 +379,12 @@ const A={
  del:()=>{const p=by(cur),l=p.s=='Done'?S.D:S.P,i=l.indexOf(p);shutS();l.splice(i,1);shut();toast(`“${p.t.length>28?p.t.slice(0,26)+'…':p.t}” deleted`,'Undo',()=>{l.splice(i,0,p);fresh()},10000)},
  addpic:()=>{target=by(cur);sheet('Add a picture',()=>picker('opt cam','cam','Take a photo')+picker('opt','pho',wide()?'Choose a file':'Choose from your photos')+opt('lnk','Paste a link','plink'))},
  plink:()=>{const t=target;linkSheet();target=t;$('url').focus()},
- pic:(e,v)=>{const p=by(cur),i=+v;if(!p.pics.length)return A.addpic();sheet(i?'Picture '+(i+1):'Main picture',()=>img(p.pics[i],'').replace('<img','<img class="shot"')+(i?opt('star','Make this the main picture','main',i):opt('add','Add another picture','addpic'))+opt('bin','Remove','rmpic',i,'','red'))},
- main:(e,v)=>{const p=by(cur);p.pics.unshift(...p.pics.splice(v,1));shutS();rs('hero','ths');fresh()},
- rmpic:(e,v)=>{const p=by(cur),x=p.pics.splice(v,1)[0];shutS();rs('hero','ths');fresh();toast('Picture removed','Undo',()=>{p.pics.splice(v,0,x);rs('hero','ths');fresh()})},
+ goto:(e,v)=>slide(+v),pprev:()=>slide(pi-1),pnext:()=>slide(pi+1),
+ main:()=>{const p=by(cur),o=pi;const put=(a,b)=>{p.pics.splice(b,0,...p.pics.splice(a,1));if(by(cur)==p){pi=b;rs('hero','ths');slide(b,1)}fresh()};put(o,0);refocus();toast('Now the main picture','Undo',()=>put(0,o))},
+ rmpic:()=>{const p=by(cur),i=pi,x=p.pics.splice(i,1)[0];rs('hero','ths');fresh();refocus();toast('Picture removed','Undo',()=>{p.pics.splice(i,0,x);if(by(cur)==p){pi=i;rs('hero','ths')}fresh()})},
  allst:()=>{by(cur).all=1;rs('steps')},
- step:(e,v)=>{const p=by(cur),s=p.steps.find(x=>x.id==v);A.sid=s.id;sheet('Step',()=>{const i=p.steps.indexOf(s);return`<textarea class="box" id="stx" rows="1" aria-label="Step">${esc(s.t)}</textarea><span class="lb">Who</span><div class="chs">${[['Boris','Boris'],['Mui','Mui'],[p.cn,'C']].map(o=>ch(o[0],s.who==o[1],'swho',o[1])).join('')}</div><label class="lb" for="sdu">By</label><input class="box" id="sdu" type="date" value="${s.due}" style="max-width:220px"><span class="lb">Move or remove</span><div class="chs"><button class="ch" data-a="sup" ${i?'':'disabled style="opacity:.45"'}>Up</button><button class="ch" data-a="sdn" ${i<p.steps.length-1?'':'disabled style="opacity:.45"'}>Down</button><button class="ch" data-a="sdel" style="color:var(--red)">Delete</button></div>`})},
+ step:(e,v)=>{const p=by(cur),s=p.steps.find(x=>x.id==v);A.sid=s.id;sheet('Step',()=>`<textarea class="box" id="stx" rows="1" aria-label="Step">${esc(s.t)}</textarea><span class="lb">Who</span><div class="chs">${[['Boris','Boris'],['Mui','Mui'],[p.cn,'C']].map(o=>ch(o[0],s.who==o[1],'swho',o[1])).join('')}</div><label class="lb" for="sdu">By</label><input class="box" id="sdu" type="date" value="${s.due}" style="max-width:220px"><div class="chs" style="margin-top:18px"><button class="ch" data-a="sdel" style="color:var(--red)">Delete step</button></div>`)},
  swho:(e,v)=>{const s=by(cur).steps.find(x=>x.id==A.sid);s.who=s.who==v?'':v;shF();rs('steps')},
- sup:()=>shift(-1),sdn:()=>shift(1),
  sdel:()=>{const p=by(cur),i=p.steps.findIndex(x=>x.id==A.sid),s=p.steps.splice(i,1)[0];p.sBy=p.steps.length?'p':'x';shutS();rs('steps','desc');toast('Step deleted','Undo',()=>{p.steps.splice(i,0,s);p.sBy='p';rs('steps','desc')})},
  as:()=>{const p=by(cur);sheet(p.as.k,()=>`<form data-form="as"><div class="num" style="margin-top:4px"><input class="box" name="t" inputmode="decimal" aria-label="${esc(p.as.k)}" value="${p.as.v}">${p.as.u}</div><p class="by" style="margin:10px 0 14px">${p.as.home?'This is about the house, so it’s saved for future projects too.':'This stays with this project.'}</p><button class="go" style="width:100%">Save</button></form>`)},
  re:()=>run(by(cur),1),try:()=>{const p=by(cur);run(p,p.re)},fillin:()=>{const p=by(cur);if(!p.d)p.dBy='';if(!p.steps.length)p.sBy='';if(!p.diy)p.diyBy='';if(!p.con)p.conBy='';run(p)},
@@ -385,10 +398,10 @@ const A={
  ans:(e,v)=>{const a=S.a[S.qo],[j,o]=v.split('|'),m=Q[S.qo][2][j][2];if(m){const l=a.p[j]||[];a.p[j]=l.includes(o)?l.filter(x=>x!=o):[...l,o]}else a.p[j]=a.p[j]==o?'':o;a.sk=0;$$(`[data-a=ans]`).forEach(b=>{const[x,y]=b.dataset.v.split('|');b.setAttribute('aria-pressed',[].concat(a.p[x]||[]).includes(y))})},
  skip:()=>{const i=S.qo;S.a[i].sk=1;nextQ(i)},next:()=>{const i=S.qo;if(!said(S.a[i]))S.a[i].sk=1;nextQ(i)}
 };
-const shift=d=>{const p=by(cur),i=p.steps.findIndex(x=>x.id==A.sid),s=p.steps.splice(i,1)[0];p.steps.splice(i+d,0,s);p.sBy='p';p.all=1;shF();rs('steps');say(`Step moved to ${i+d+1}`)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.closest('#lab'))return;if(!free.has(b.dataset.a)&&b.dataset.a[0]!='d'&&offline())return;if(['del','dcom'].includes(b.dataset.a)&&offline())return;A[b.dataset.a](b,b.dataset.v)});
 $('veil').onclick=()=>kind=='ques'?A.shutQ():shut();$('veil2').onclick=shutS;
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('lab').hidden)lab(0);else if(!$('sheet').hidden)shutS();else if(!$('page').hidden)$('veil').onclick()}
+ if(kind=='proj'&&$('sheet').hidden&&by(cur).pics.length>1&&/^Arrow(Left|Right)$/.test(e.key)&&!e.target.matches('input:not([type=checkbox]),textarea')){e.preventDefault();slide(Math.max(0,Math.min(by(cur).pics.length-1,pi+(e.key=='ArrowLeft'?-1:1))))}
  if(e.key=='Enter'&&e.target.id=='dt'){e.preventDefault();save()}if(e.key=='Enter'&&e.target.dataset?.f=='t'){e.preventDefault();e.target.blur()}if(e.key=='Enter'&&e.target.dataset?.c)e.target.blur();
  if(e.key=='Tab'){const l=!$('sheet').hidden?$('sheet'):!$('page').hidden?$('page'):null;if(l&&$('lab').hidden){const f=$$('button:not([disabled]),input,textarea',l).filter(x=>x.offsetParent),a=document.activeElement;if(e.shiftKey&&(a==f[0]||!l.contains(a))){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a==f.at(-1)){e.preventDefault();f[0].focus()}}}});
 document.addEventListener('beforeinput',e=>{if(S.off&&e.target.id!='q'){e.preventDefault();offline()}});
@@ -403,11 +416,12 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(t.tagName=
 document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-file]')){if(!offline()){const fs=[...t.files];if(t.closest('#page')&&kind=='add1')target='draft';shutS();fs.forEach(fromFile)}t.value='';return}
  if(t.dataset.tick){const p=by(cur);if(offline()){t.checked=!t.checked;return}p.steps.find(x=>x.id==t.dataset.tick).ok=t.checked;rs('steps');$$(`[data-tick="${t.dataset.tick}"]`)[0]?.focus({preventScroll:true})}});
 document.addEventListener('focusin',e=>{const t=e.target;if(t.dataset?.c){const v=by(cur)[t.dataset.c];t.value=v||'';t.select()}if(/INPUT|TEXTAREA/.test(t.tagName)&&matchMedia('(pointer:coarse)').matches)setTimeout(()=>t.isConnected&&t.scrollIntoView({block:'nearest'}),350)});
-document.addEventListener('focusout',e=>{if(e.target.dataset?.c)late.add('cost');setTimeout(()=>{const l=[...late];late.clear();if(l.length&&kind=='proj'){rs(...l);fresh()}},60)});
+const flush=()=>{if(sd)return;const l=[...late];late.clear();if(l.length&&kind=='proj'){rs(...l);fresh()}};
+document.addEventListener('focusout',e=>{if(e.target.dataset?.c)late.add('cost');setTimeout(flush,60)});
 document.addEventListener('submit',e=>{e.preventDefault();if(offline())return;const f=e.target,v=f.elements.t.value.trim(),p=by(cur);switch(f.dataset.form){
- case'step':if(v){p.steps.push(...sts(v));p.sBy='p';p.all=1;f.elements.t.blur();rs('steps');$$('#s-steps [name=t]')[0].focus()}break;
- case'dstep':if(v){draft.steps.push(v);drawAdd();$$('[data-form=dstep] input')[0].focus()}break;
- case'com':if(v){p.com.push({...cm(S.me,'Today',v)});f.elements.t.blur();rs('com')}break;
+ case'step':if(v){f.elements.t.value='';p.steps.push(...sts(v));p.sBy='p';p.all=1;f.elements.t.blur();rs('steps');$$('#s-steps [name=t]')[0].focus()}break;
+ case'dstep':if(v){f.elements.t.value='';draft.steps.push(v);drawAdd();$$('[data-form=dstep] input')[0].focus()}break;
+ case'com':if(v){f.elements.t.value='';p.com.push({...cm(S.me,'Today',v)});f.elements.t.blur();rs('com')}break;
  case'ecom':{const c=p.com.find(x=>x.id==f.dataset.id);if(v&&v!=c.t){c.t=v;c.ed=1}shutS();rs('com')}break;
  case'as':{const n=parseFloat(v.replace(',','.'));if(n>0&&n!=p.as.v){p.as.v=n;p.as.me=1;if(p.as.home){const o=S.facts.find(x=>x.k==p.as.k),t=`${n} ${p.as.u}`;o?o.v=t:S.facts.push({k:p.as.k,v:t});}shutS();rs('cost');toast(p.as.home?`${p.as.k} saved for future projects`:'Saved for this project')}else shutS()}break;
  case'fact':if(v)S.facts[f.dataset.id].v=v;shutS();facts();break;
@@ -435,16 +449,34 @@ addEventListener('mouseup',()=>{if(dr&&ms)drop();else if(ms?.no)skip=Date.now();
 addEventListener('keydown',e=>{if(e.key=='Escape'&&dr)drop(1)});
 M.addEventListener('click',e=>{if(Date.now()-skip<400){e.stopPropagation();e.preventDefault()}},true);
 
+/* ---------- dragging steps: rows only slide with transforms, the order changes on drop ---------- */
+const SEDGE=70,SVMAX=900;let sd=null;
+const stepsOf=()=>kind=='add1'?draft.steps:by(cur).steps;
+const putStep=(a,b)=>{const l=stepsOf();l.splice(b,0,...l.splice(a,1));if(kind=='add1')drawAdd();else{const p=by(cur);p.sBy='p';if(b>3)p.all=1;rs('steps')}say(`Step moved to ${b+1} of ${l.length}`);return $$('.stl .step',$('page'))[b]};
+const sPos=()=>sd.y-sd.box.getBoundingClientRect().top+sd.box.scrollTop;
+const sStart=()=>{const p=by(cur);if(kind=='proj'&&!p.all&&p.steps.length>5){p.all=1;sd.l.insertAdjacentHTML('beforeend',p.steps.slice(4).map((s,i)=>stepRow(p,s,i+4)).join(''));$$('#s-steps [data-a=allst]')[0]?.remove()}
+ sd.rows=$$('.step',sd.l);sd.from=sd.to=sd.rows.indexOf(sd.row);sd.m=sd.rows.map(e=>[e.offsetTop,e.offsetHeight]);sd.l.classList.add('mv');sd.t=performance.now();sd.f=requestAnimationFrame(sTick)};
+const sTick=now=>{if(!sd)return;const{box,m,from}=sd,r=box.getBoundingClientRect(),dt=Math.min(50,now-sd.t)/1000;sd.t=now;const lo=m[0][0]-m[from][0],z=m.at(-1),hi=z[0]+z[1]-m[from][0]-m[from][1];
+ const t=r.top+(kind=='proj'?56:0)+SEDGE,b=r.bottom-SEDGE;let v=0;const L=sd.l.getBoundingClientRect();if(sd.y<t&&(sd.dy>lo||L.top<t-SEDGE+8))v=-Math.min(1,(t-sd.y)/SEDGE);if(sd.y>b&&(sd.dy<hi||L.bottom>r.bottom-8))v=Math.min(1,(sd.y-b)/SEDGE);sd.s=v?(sd.s||0)+v*SVMAX*dt:0;const px=Math.trunc(sd.s);if(px){box.scrollTop+=px;sd.s-=px}
+ sd.dy=Math.max(lo,Math.min(hi,sPos()-sd.p0));sd.row.style.transform=`translateY(${sd.dy}px)`;const top=m[from][0]+sd.dy,bot=top+m[from][1];let to=from;
+ sd.rows.forEach((e,i)=>{if(i==from)return;const c=m[i][0]+m[i][1]/2,s=i<from&&top<c?1:i>from&&bot>c?-1:0;to-=s;e.style.transform=s?`translateY(${s*m[from][1]}px)`:''});sd.to=to;sd.f=requestAnimationFrame(sTick)};
+const sEnd=cancel=>{if(!sd)return;const d=sd;if(d.f&&!cancel){cancelAnimationFrame(d.f);d.t=performance.now();sTick(d.t)}cancelAnimationFrame(d.f);sd=null;d.row.classList.remove('up');d.l.classList.remove('mv');if(!d.f)return flush();skip=Date.now();const y=d.row.getBoundingClientRect().top;d.rows.forEach(e=>e.style.transform='');
+ let row=d.row;if(!cancel&&d.to!=d.from)row=putStep(d.from,d.to);flush();if(!row.isConnected)row=$$('.stl .step',$('page'))[cancel?d.from:d.to];row.querySelector('.grip').focus({preventScroll:true});if(!calm()){const g=y-row.getBoundingClientRect().top;row.animate([{transform:`translateY(${g}px)`},{transform:'none'}],{duration:160,easing:'ease-out'})}};
+document.addEventListener('pointerdown',e=>{if(sd)return sEnd(1);const g=e.target.closest('[data-grip]');if(!g||e.button)return;e.preventDefault();g.focus({preventScroll:true});if(offline())return;const row=g.closest('.step');g.setPointerCapture?.(e.pointerId);sd={id:e.pointerId,row,l:row.parentNode,box:g.closest('.scro'),y:e.clientY,y0:e.clientY,dy:0,f:0};sd.p0=sPos();row.classList.add('up')});
+document.addEventListener('pointermove',e=>{if(!sd||e.pointerId!=sd.id)return;sd.y=e.clientY;if(!sd.f&&Math.abs(sd.y-sd.y0)>3)sStart()});
+document.addEventListener('pointerup',e=>{if(sd&&e.pointerId==sd.id)sEnd()});document.addEventListener('pointercancel',e=>{if(sd&&e.pointerId==sd.id)sEnd(1)});
+addEventListener('keydown',e=>{if(sd&&e.key=='Escape'){e.stopImmediatePropagation();e.preventDefault();return sEnd(1)}const g=e.target.closest?.('[data-grip]'),d={ArrowUp:-1,ArrowDown:1}[e.key];if(!g||!d||sd)return;e.preventDefault();if(offline())return;const i=$$('.step',g.closest('.stl')).indexOf(g.closest('.step'));if(i+d<0||i+d>=stepsOf().length)return;const n=putStep(i,i+d).querySelector('.grip');n.focus();n.scrollIntoView({block:'nearest'})},true);
+
 /* ---------- screen size, keyboard ---------- */
 const vv=window.visualViewport,fitV=()=>{if(!vv||vv.scale>1.01)return;root.style.setProperty('--vt',vv.offsetTop+'px');root.style.setProperty('--vh',vv.height+'px');root.classList.toggle('kb',innerHeight-vv.height>150)};vv?.addEventListener('resize',fitV);vv?.addEventListener('scroll',fitV);fitV();
-let w0=wide();addEventListener('resize',()=>{grow();if(wide()!=w0){w0=wide();if(kind=='proj'){const c=cur;open(c)}else if(kind=='ques'){A.shutQ()}else if(S.qo!==null){S.qo=null;setts()}}});
+let w0=wide();addEventListener('resize',()=>{grow();if(kind=='proj')slide(pi,1);if(wide()!=w0){w0=wide();if(kind=='proj'){const c=cur;open(c)}else if(kind=='ques'){A.shutQ()}else if(S.qo!==null){S.qo=null;setts()}}});
 
 /* ---------- prototype control ---------- */
-const lab=o=>{$('lab').hidden=!o;$('labB').setAttribute('aria-expanded',!!o);$('labB').textContent=o?'Close':'Things to try, 4 decisions'};
+const lab=o=>{$('lab').hidden=!o;$('labB').setAttribute('aria-expanded',!!o);$('labB').textContent=o?'Close':'Things to try'};
 const labs=()=>$$('#lab [data-set]').forEach(g=>$$('button',g).forEach(b=>b.setAttribute('aria-pressed',(g.dataset.set=='theme'?root.dataset.theme||'':S[g.dataset.set])==b.dataset.v)));
 $('labB').onclick=()=>lab($('lab').hidden);
 const reset=()=>{tmr.forEach(clearTimeout);tmr=[];shutS();if(!$('page').hidden)shut();$('toast').innerHTML='';seed();draft=blank();draw();scrollTo(0,0)};
-const X={six(){},empty(){S.P=[];draw()},
+const X={six(){},roof(){open(S.P[0].id)},empty(){S.P=[];draw()},
  twenty(){const T=['Repaint the shutters','Sand the stairs','Put up bookshelves','Fix the bathroom tap','Plant a fig tree','Replace the kitchen light','Lay a stone path','Insulate the cellar door','Hang the big mirror','Build a wood shelter','Tile the shower','Clean the gutters','Paint the spare room','Make a bench for the hall'];const V=['','pantry','','drawers','compost','','tiles','','door','compost','','tiles','','wool'];T.forEach((t,i)=>S.P.push(mkP({t,s:ST[i%3],owner:['Boris','Mui',''][i%3],pics:V[i]?[ph(V[i])]:[],diy:40*(i+1),diyBy:'c',con:i%2?180*(i+2):0,conBy:i%2?'c':'',est:'ok'})));draw()},
  long(){S.P.splice(1,0,mkP({t:'Replace the old wooden shutters on the street side, repaint the ones facing the garden, and fix the hinge that squeaks',s:'Planned',owner:'Mui',pics:[ph('door')],diy:600,diyBy:'c',con:2400,conBy:'c',est:'ok'}));draw()},
  pale(){S.P[1].pics=[ph('wool')];draw();open(S.P[1].id)},

@@ -1,7 +1,7 @@
 # Design spec
 
 For whoever builds the app. The reference is `design/d3/index.html`: if this page and the prototype disagree, the prototype wins.
-Reasons and decisions are in `DESIGN.md`. Decisions from D3 (dark mode, drag feel, offline, ready to build) are still waiting on Boris.
+Reasons and decisions are in `DESIGN.md`. Dark mode, dragging cards and offline are decided. The picture carousel and dragging steps are waiting for Boris to try them.
 
 Don't copy the black "Prototype" strip, its drawer, the `--st` variable (44px, set it to 0) or the simulated Claude code.
 
@@ -92,11 +92,27 @@ Fields are never under 16px, or iOS zooms in.
 **Project page.** Order on the phone: picture, strip of other pictures and "+", title, status and budget, people, description, steps, cost, comments, when.
 On desktop the left column has picture to description plus when, the right column has steps, cost and comments.
 
+- Pictures and steps have their own parts below.
 - Back and "…" float over the picture. Once the picture has scrolled away they sit in a solid bar with the title.
 - Title, description and costs are edited in place and saved when you leave the field. An empty title is not saved.
-- Status, people, a step, a picture, when, and "…" open a sheet. Changes there save at once.
-- More than 5 steps: show 4, then "Show N more steps".
+- Status, people, a step, adding a picture, when, and "…" open a sheet. Looking at pictures never does. Changes there save at once.
+- More than 5 steps: show 4, then "Show N more steps". Dragging a step unfolds the list.
 - If Claude answers while someone is typing, don't redraw the field they are in. Update it after they leave it.
+
+**Picture carousel.** One row of full-width slides in the main picture area. Use native scrolling, no library.
+
+- `scroll-snap-type: x mandatory`, `scroll-snap-stop: always`, `overscroll-behavior-x: contain`. The browser then keeps sideways swipes and page scrolling apart.
+- It opens on the main picture, which is always the first one.
+- Plate, back, "…" and the controls sit outside the scrolling row, so they stay put.
+- Bottom right, 44px high, 6 apart: position ("2 / 3", in `bar` colours), "Make main" (not on the main picture), and a bin.
+- "Make main" moves the shown picture to the front and stays on it. The bin removes the shown picture at once. Both offer Undo, which shows that picture again.
+- Small pictures, 58x48: all of them, including the main one. The shown one has a 3px `link` ring with a 2px gap. Tapping one slides to it.
+- "+" opens the add sheet. After adding, the carousel slides to the new picture.
+- With a mouse: 46px previous and next buttons, halfway up the sides, hidden at the ends. Left and right arrow keys work anywhere on the project page except in a text field.
+- One picture: only the picture and the bin. None: the drawn house, and tapping it adds a picture.
+- If Claude answers during a swipe, don't redraw the carousel.
+
+**Step row.** Checkbox, text, then a grip of six dots, 44 wide, in `soft`. No grip when there's only one step. When adding a project, a "×" sits before the grip.
 
 **Cost box.** "Claude's figure" or "Your figure" under each amount. An empty one says "Add". Accept `1200`, `1,200`, `1.2k`, `€1200`.
 
@@ -116,7 +132,9 @@ On the phone: one question per screen with a 10-part progress line. On desktop: 
 **Message (toast).** 7 seconds with a button, 10 after deleting a project, 4 without a button. Only one at a time.
 On the phone it's under the header on the board, and at the bottom on a page or sheet, above the footer if there is one. On desktop it's at the bottom.
 
-## Dragging
+## Dragging cards
+
+Boris tried these timings on 2027-01-01 and wants them kept.
 
 | | Value |
 |---|---|
@@ -141,6 +159,29 @@ On the phone it's under the header on the board, and at the bottom on a page or 
 - No dragging in Done, offline, or while searching, filtering or sorting. In that last case, the bar explaining why pulses twice.
 - Without dragging: "…", then "Move to top" or "Move to position…".
 
+## Dragging steps
+
+Same on the project page and in "Add more details".
+
+| | Value |
+|---|---|
+| Start | At once on the grip, no hold. The row lifts on touch and moves after 3px |
+| Lifted row | `card` background, corner 8, `lift` shadow |
+| Other rows moving aside | 180ms, ease-out |
+| Dropping | 160ms, ease-out |
+| Auto-scroll zone | 70px from the bottom, 70px below the title bar |
+| Auto-scroll speed | up to 900px per second, faster nearer the edge |
+
+- Only the grip has `touch-action: none`. Swiping anywhere else on a step scrolls, tapping the text edits it, and the checkbox ticks it.
+- A shortened list unfolds when the drag starts. The hidden steps appear below, so nothing under the finger moves. The list stays unfolded until the project is closed.
+- A row changes place when its edge passes the middle of the next one. It can't leave the list, and scrolling stops at the list's end.
+- Rows slide with `transform` during the drag. Change the order and save once, on drop. Moving rows in the page mid-drag breaks pointer capture.
+- Add up fractions of a pixel when auto-scrolling. Safari rounds `scrollTop` down, so slow scrolling would never start.
+- Escape, a second finger or an interrupted touch puts the row back. Escape must not also close the page.
+- Keyboard: up and down arrows on the focused grip move the step one place. Focus stays on that grip.
+- Grip label: "Move “Clear out the attic”, step 1 of 7", described by "Drag it, or use the up and down arrow keys." After a move: "Step moved to 3 of 7".
+- Reordering counts as an edit: Claude's steps become yours.
+
 ## Words
 
 `X` is a title and `N` a number.
@@ -156,6 +197,7 @@ On the phone it's under the header on the board, and at the bottom on a page or 
 | Marked Done | Moved to Done | Undo |
 | Brought back | Back on the board as number N | |
 | Picture | Picture added / Picture removed | Undo after removing |
+| Main picture changed | Now the main picture | Undo |
 | Step or comment deleted | Step deleted / Comment deleted | Undo |
 | House fact corrected | Roof area saved for future projects | |
 | Project-only guess corrected | Saved for this project | |
@@ -221,13 +263,16 @@ On the phone it's under the header on the board, and at the bottom on a page or 
 - Focus ring: 3px `link`, 2px away. On a card it goes round the whole card.
 - Card label: "1. House Roof Insulation. Planned. €4k–9k. New comment". Every icon button has a label that says what it does.
 - A page or sheet is a dialog with a name. What’s behind it is `inert`, Tab stays inside, Escape closes it, and focus goes back to where it was.
+- The carousel is a named region. Moving to another picture announces "Picture 2 of 3".
 - Messages are announced politely. Drag results and "Estimate ready for X" are announced too.
 - Status is never shown by colour alone.
-- With reduced motion: no pulsing, cards jump into place, scrolling isn’t smooth.
+- With reduced motion: no pulsing, cards, steps and pictures jump into place, scrolling isn’t smooth.
 - Nothing scrolls sideways at 360px. Pinch zoom stays on.
 
 ## Left to the developer
 
 - Give every project its own address, so the iPhone back gesture closes a project instead of leaving the app. The prototype doesn’t do this.
 - Use `visualViewport` to keep footers above the iOS keyboard, then check it on a real iPhone.
+- Check on a real iPhone that swiping back from the left edge doesn't clash with the carousel.
+- VoiceOver on iPhone has no arrow keys. Add "Move up" and "Move down" there as hidden buttons beside the grip, shown only to screen readers.
 - Prototype photos are stand-ins. Don’t ship them.

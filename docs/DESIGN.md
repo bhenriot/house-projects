@@ -53,19 +53,29 @@ Designer default he hasn't commented on: one house question at a time on the pho
 
 ## D3. Prototype and spec
 
-Status: **waiting on Boris**. Prototype: `design/d3/index.html`. Developer spec: `docs/DESIGN-SPEC.md`. Picture credits: `design/d3/CREDITS.md`.
+Status: **two things waiting on Boris**, the picture carousel and dragging steps. Final approval comes after he has tried them.
+Prototype: `design/d3/index.html`. Developer spec: `docs/DESIGN-SPEC.md`. Picture credits: `design/d3/CREDITS.md`.
 
-| Open decision, waiting on Boris | Default |
+### Decided by Boris, 2027-01-01
+
+- **Dark mode:** yes, it follows the phone.
+- **Dragging cards:** feels right, keep the timings (hold for a third of a second).
+- **Offline:** look only, no changes.
+- **Pictures, changed:** "I would rather have a picture carroussel instead of a popup."
+  The main picture area is now a carousel you swipe. "Make main" and a bin act on the picture being shown.
+- **Steps, changed:** "Moving steps isn't intuitive. I'd rather be able to drag them."
+  Each step has a grip that drags at once. Up and Down are gone. Arrow keys on the grip do the same.
+
+| To try, waiting on Boris | Default |
 |---|---|
-| Dark mode | Yes, it follows the phone |
-| How dragging feels | Hold for a third of a second, then move |
-| Offline | Look only, no changes |
-| Ready to build | Yes, as shown in the prototype |
+| The picture carousel | As in the prototype |
+| Dragging steps | As in the prototype |
 
 Smaller choices made in D3:
 
 - Comments read oldest first, with the box at the bottom. The D2 page had it the other way round.
-- Steps move with Up and Down, not by dragging.
+- A shortened list of steps unfolds as soon as you drag one, so you can drop it anywhere. Showing all steps all the time would make long projects long to scroll.
+- The bin removes the shown picture at once, with Undo instead of a question.
 - Sort by cost puts the cheapest first, and projects without a budget last.
 - Clearing a text or cost Claude wrote leaves it empty. "Fill in with Claude" asks again.
 - Long titles stop after three lines on the card. The project page shows them in full.
