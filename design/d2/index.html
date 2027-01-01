@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>House Projects screens</title>
+<meta name="claude:search" content="The main screens of House Projects, a private picture board of jobs to do on a house. It shows the board, a project, adding a project, search and filters, finished projects and settings, each on a phone and on a computer. The page ends with five short decisions to make.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161b);--band:light-dark(#eef1f6,#1d2027);--ink:light-dark(#181b22,#f0f1f4);--soft:light-dark(#525866,#b3b8c4);--line:light-dark(#cdd3de,#3b404c);--act:light-dark(#1f3f96,#a9c0ff);--on:light-dark(#fff,#10182c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #ff7a1a;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- the page around the mockups ---------- */
+.in{max-width:1180px;margin:auto;padding-inline:16px}
+.top{padding-block:36px 32px}
+.top h1{font-size:clamp(34px,6.5vw,52px);line-height:1.05;letter-spacing:-.02em;font-weight:700;max-width:15ch;text-wrap:balance}
+.note{margin-top:14px;color:var(--soft);max-width:60ch}
+.rec{margin-top:24px;background:var(--act);color:var(--on);border-radius:14px;padding:20px 22px}
+.rec h2{font-size:22px;line-height:1.25;margin-bottom:6px;text-wrap:balance}.rec p{max-width:68ch}
+.dir{padding-block:44px 48px;border-top:1px solid var(--line)}
+.dir h2{font-size:clamp(30px,5vw,42px);line-height:1.1;letter-spacing:-.015em}
+.idea{font-size:19px;margin-top:10px;max-width:60ch}
+.phones{display:grid;gap:36px 20px;margin-top:30px;justify-items:center;margin-inline:-8px}
+@media(min-width:600px){.phones{grid-template-columns:1fr 1fr;align-items:start;margin-inline:0}}
+.phones figure{width:100%;max-width:402px}
+figcaption{font-size:16px;margin-bottom:12px;color:var(--soft)}figcaption b{color:var(--ink)}
+.phones figcaption{padding-inline:8px}@media(min-width:600px){.phones figcaption{min-height:3em}}
+.desk-fig{margin-top:40px}
+.hint{display:none}@media(max-width:599px){.hint{display:inline}}
+.ask{padding-block:44px}
+.ask h2{font-size:clamp(28px,5vw,38px);line-height:1.1;letter-spacing:-.015em}
+.ask ol{margin-top:22px;display:grid;gap:0;counter-reset:q}
+.ask li{counter-increment:q;padding:16px 0 16px 44px;position:relative;border-top:1px solid var(--line)}
+.ask li::before{content:counter(q);position:absolute;left:0;top:14px;font-weight:700;font-size:22px;color:var(--act)}
+.ask b{display:block;font-size:18px;line-height:1.35}.ask span{color:var(--soft)}
+.cred{font-size:14px;color:var(--soft);padding-block:20px 48px;border-top:1px solid var(--line);overflow-wrap:anywhere}
+
+/* ---------- device frames ---------- */
+.ph{width:402px;border:6px solid #0d0e11;border-radius:50px;background:#0d0e11;position:relative;zoom:var(--z,1)}
+.ph>.scr{width:390px;min-height:844px;border-radius:44px;overflow:clip;position:relative;text-align:start}
+.ph:not(.x)::before,.ph:not(.x)::after{content:"";position:absolute;top:843px;width:6px;height:3px;background:#ffb02e}
+.ph::before{left:-6px}.ph::after{right:-6px}
+.bar{height:50px;display:flex;align-items:end;justify-content:space-between;padding:0 30px 6px;font:600 16px/1 system-ui,sans-serif}
+.bar svg{height:13px;width:auto}
+.deskbox{overflow-x:auto;border-radius:12px;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.pc-win{width:1280px;zoom:var(--z,.6);background:#fff}
+.pc-win>.scr{min-height:760px;overflow:clip;position:relative}
+.chrome{height:40px;background:#dfe2e8;display:flex;align-items:center;gap:8px;padding:0 16px;color:#3b404c;font:500 14px system-ui,sans-serif}
+.chrome i{width:12px;height:12px;border-radius:50%;background:#a7adb9}.chrome span{margin:auto;background:#fff;border-radius:7px;padding:4px 120px;transform:translateX(-26px)}
+.ib{width:50px;height:50px;display:grid;place-items:center;flex:none}.ib svg{width:25px;height:25px}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scr h3,.scr h4{margin:0;text-wrap:balance}
+.scr summary{list-style:none;cursor:pointer;min-height:50px;display:flex;align-items:center}
+.scr summary::-webkit-details-marker{display:none}
+.st{display:inline-flex;align-items:center;gap:6px}
+.st svg{width:13px;height:13px;flex:none}
+.step{display:flex;gap:12px;align-items:center;min-height:50px;cursor:pointer}
+.step input{appearance:none;color:inherit;background:none;width:26px;height:26px;flex:none;margin:0;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.step input:checked{background:var(--tick);border-color:var(--tick)}
+.step input:checked::after{content:"";width:6px;height:12px;border:solid var(--tickon,#fff);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}
+.step input:checked+span{opacity:.72;text-decoration:line-through;text-decoration-thickness:1px}
+
+/* ---------- A. House numbers ---------- */
+.a{background:#fff;color:#14203a;font:400 16px/1.4 Barlow,"Arial Narrow",Arial,sans-serif;--blue:#1f3f96;--tick:#1f3f96}
+.a .hd{display:flex;align-items:center;padding:0 6px 6px 16px}
+.a .hd h3{font-size:25px;font-weight:700;margin-right:auto;letter-spacing:-.01em}
+.a .hd .add{color:#fff}.a .hd .add svg{background:var(--blue);border-radius:6px;width:38px;height:38px;padding:7px}
+.a .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;padding:2px 16px 26px}
+.a .card{position:relative}
+.a .pic{aspect-ratio:173/156;position:relative;border-radius:5px;overflow:clip;background:#dfe7f7}
+.a .pic img,.a .pic>svg{width:100%;height:100%;object-fit:cover;display:block}
+.plate{position:absolute;z-index:1;left:8px;top:8px;min-width:42px;height:42px;padding:0 6px;background:#1f3f96;color:#fff;border-radius:6px;display:grid;place-items:center;font:700 25px/1 Barlow,Arial,sans-serif;box-shadow:inset 0 0 0 2px #1f3f96,inset 0 0 0 3.5px #fff,0 2px 5px rgb(0 0 0/.4)}
+.dot{position:absolute;z-index:1;right:10px;top:10px;width:16px;height:16px;border-radius:50%;background:#e3262e;box-shadow:0 0 0 3px #fff,0 1px 7px 3px rgb(0 0 0/.35)}
+.a .card h4{font-size:17px;font-weight:600;line-height:1.18;margin-top:8px;min-height:40px}
+.a .meta{display:flex;justify-content:space-between;gap:6px;font-size:15px;color:#46526b;white-space:nowrap}
+.a .meta b{color:#14203a;font-weight:600}
+.a .st svg{color:var(--blue)}
+.pc-win .a .hd{padding:18px 34px 14px 40px}.pc-win .a .hd h3{font-size:32px}
+.pc-win .a .grid{grid-template-columns:repeat(3,1fr);gap:28px 24px;padding:4px 40px 40px}
+.pc-win .a .pic{aspect-ratio:8/5.1}
+.pc-win .a .card h4{font-size:23px;min-height:0;margin-top:12px}
+.pc-win .a .meta{font-size:20px;justify-content:start;gap:18px;margin-top:4px}
+.pc-win .a .plate{min-width:58px;height:58px;font-size:36px;left:12px;top:12px}
+.a .hero{position:relative;height:330px}.a .hero>img{width:100%;height:100%;object-fit:cover}
+.a .hero .bar{position:absolute;inset:0 0 auto;color:#fff;z-index:1}
+.a .hero::before{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(#000a,#0000)}
+.a .nav{position:absolute;left:12px;right:12px;top:54px;display:flex;justify-content:space-between}
+.a .nav .ib{background:#fff;border-radius:6px;width:46px;height:46px}
+.a .hero .plate{top:auto;bottom:-20px;left:16px;min-width:62px;height:62px;font-size:38px}
+.a .thumbs{display:flex;gap:8px;justify-content:end;padding:10px 16px 0}.a .thumbs img{width:58px;height:48px;object-fit:cover;border-radius:4px}
+.a .thumbs button{width:58px;height:48px;border-radius:4px;background:#e6ecf9;color:var(--blue);display:grid;place-items:center}
+.a .body{padding:12px 16px 30px}
+.a .body h3{font-size:31px;line-height:1.08;font-weight:700;letter-spacing:-.01em}
+.a .body .lead{display:flex;gap:16px;font-size:18px;margin:8px 0 4px}.a .lead b{font-weight:700}
+.a .who{color:#46526b}
+.a .desc{margin-top:12px;font-size:17px}
+.a .by{font-size:14px;color:#46526b}
+.a .sec{margin-top:22px;border-top:2px solid #14203a;padding-top:12px}
+.a .sec h4{font-size:20px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.a .sec h4 small{font-size:15px;font-weight:500;color:#46526b}
+.a .step{font-size:17px;border-bottom:1px solid #dbe1ec}.a .step input{border-radius:5px}
+.a summary{color:var(--blue);font-weight:600}
+.a .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.a .two div{background:#eaf0fb;border-radius:5px;padding:12px 14px}.a .two b{display:block;font-size:30px;line-height:1.1;font-weight:700}
+.a .ass{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#46526b}.a .ass button{color:var(--blue);font-weight:600;min-height:48px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.a .com{margin-top:12px}.a .com b{font-weight:700}.a .com small{color:#46526b;font-size:14px;margin-left:6px}
+.a .say{width:100%;text-align:start;min-height:48px;border:1.5px solid #8d99b0;border-radius:5px;color:#46526b;padding:0 14px;margin-top:16px}
+
+
+
+/* ---------- board ---------- */
+.a{background:#dfe7f5}.a.w{background:#fff}
+.a .grid{gap:12px;padding:2px 12px 20px}
+.a .card{background:#fff;border-radius:10px;overflow:clip;padding-bottom:10px;box-shadow:0 1px 3px rgb(20 32 58/.28)}
+.a .pic{aspect-ratio:auto;height:148px;border-radius:0}
+.a .card h4{min-height:0;text-wrap:wrap;padding-inline:10px}.a .meta{margin-top:3px;padding-inline:10px}
+.a .hit{font-size:15px;line-height:1.3;color:#46526b;padding:6px 10px 0}.a .hit mark{background:#ffe48a;color:#14203a}
+.a .wait{color:#46526b;font-weight:500;display:inline-flex;gap:6px;align-items:center}.a .wait svg{width:15px;height:15px;color:var(--blue)}
+.pc-win .a .grid{gap:24px;padding:4px 40px 40px}.pc-win .a .pic{aspect-ratio:auto;height:246px}.pc-win .a .card{padding-bottom:16px;border-radius:12px}
+.pc-win .a .card h4,.pc-win .a .meta{padding-inline:18px}
+.pc-win .a .hd{gap:10px;padding:16px 40px 16px}.pc-win .a .hd h3{font-size:30px;margin-right:24px}
+.field{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #8d99b0;border-radius:8px;min-height:48px;padding:0 14px;font-size:18px;color:#46526b;text-align:start}.field svg{width:22px;height:22px;flex:none}.field b{font-weight:500;color:#14203a}
+.pc-win .hd .field{width:330px;margin-right:auto}
+.lk{min-height:48px;padding:0 14px;font-weight:600;font-size:18px;color:var(--blue);border-radius:8px;display:inline-flex;align-items:center;gap:8px}
+.lk.on{background:#fff}
+.go{background:var(--blue);color:#fff;border-radius:8px;min-height:50px;padding:0 20px;font-weight:600;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}.go svg{width:20px;height:20px}
+/* ---------- chips, rows, sheets ---------- */
+.chs{display:flex;flex-wrap:wrap;gap:6px}
+.ch{min-height:44px;min-width:44px;padding:0 13px;border-radius:8px;background:#fff;border:1.5px solid #8d99b0;font-size:16px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:#14203a}
+.ch.on{background:var(--blue);border-color:var(--blue);color:#fff}.ch svg{width:13px;height:13px}.ch.on .st svg{color:#fff}
+.fr{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:6px;padding:4px 12px;font-size:16px;color:#46526b}
+.say2{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 12px 12px;background:#14203a;color:#fff;border-radius:8px;padding:6px 6px 6px 14px;font-size:16px;line-height:1.3}.say2 button{min-height:44px;padding:0 14px;font-weight:600;background:#fff;color:#14203a;border-radius:6px;white-space:nowrap}
+.sh{position:absolute;inset:auto 0 0;background:#fff;border-radius:18px 18px 0 0;padding:18px 16px 24px;z-index:4}
+.sh h4{font-size:21px;font-weight:700;margin-bottom:10px}.sh h5{font-size:16px;font-weight:500;color:#46526b;margin:14px 0 6px}
+.dim{position:absolute;inset:0;background:rgb(12 22 48/.55);z-index:3}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;font-size:18px;font-weight:500;text-align:start;border-top:1px solid #dbe1ec}.opt:first-of-type{border-top:0}
+.opt svg{width:22px;height:22px;flex:none;color:var(--blue)}.opt .st svg{width:18px;height:18px}.opt .st{gap:12px}.opt>small,.opt>.tk{margin-left:auto}.opt.red,.opt.red svg{color:#b3151c}.opt small{font-size:16px;color:#46526b;font-weight:400}
+.opt i.tk{width:8px;height:15px;border:solid var(--blue);border-width:0 3px 3px 0;transform:rotate(45deg);margin-right:8px}
+.bit{width:390px;border-radius:22px;overflow:clip;position:relative;background:#7b8397;zoom:var(--z,1);padding-top:34px;box-shadow:0 0 0 1px var(--line)}.bit .sh{position:static}
+/* ---------- project page ---------- */
+.a .pill{min-height:46px;padding:0 14px;border-radius:8px;background:#e6ecf9;color:#14203a;font-size:18px;font-weight:600;display:inline-flex;align-items:center;gap:9px}.pill::after,.row::after{content:"";width:8px;height:8px;border:solid var(--blue);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-4px 2px 0 4px;flex:none}
+.a .lead{align-items:center}.a .lead b{font-size:22px}
+.a .row{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;text-align:start;font-size:17px}.a .row span{margin-right:auto}.a .row small{font-size:16px;color:#46526b}.row::after{transform:rotate(-45deg);margin:0 4px 0 0}
+.a .addl{display:flex;align-items:center;gap:12px;min-height:50px;width:100%;color:var(--blue);font-weight:600;font-size:17px;text-align:start}.addl svg{width:26px;height:26px}
+.step small{display:block;font-size:15px;color:#46526b}
+.a .com{position:relative;padding-right:46px}.a .com .ib{position:absolute;right:-10px;top:-12px;color:#46526b}
+.a .src{font-size:15px;color:#46526b}.a .src a{display:inline-flex;align-items:center;min-height:44px;color:var(--blue);font-weight:600}
+/* ---------- add, settings, questions ---------- */
+.a .sub{display:flex;align-items:center;min-height:56px;padding:0 6px}.a .sub h3{font-size:22px;font-weight:700}
+.ttl{font-size:30px;font-weight:700;line-height:1.15;padding:10px 16px 14px;margin:0 16px;border-bottom:2.5px solid var(--blue);padding-inline:0}.ttl i{display:inline-block;width:2.5px;height:30px;background:var(--blue);vertical-align:-5px;margin-left:3px}
+.ways{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ways>*{height:86px;border-radius:8px;border:1.5px solid #8d99b0;display:grid;place-content:center;justify-items:center;gap:5px;font-size:16px;font-weight:500;color:#14203a}.ways svg{width:26px;height:26px;color:var(--blue)}.ways img{width:100%;height:86px;object-fit:cover;border:0}
+.kb{position:absolute;inset:auto 0 0;background:#d3d7df;padding:9px 4px 30px;display:grid;gap:10px;font:400 22px/42px system-ui,sans-serif;color:#111}.kb div{display:flex;gap:6px;justify-content:center}.kb span{background:#fff;border-radius:5px;height:42px;flex:0 1 33px;text-align:center;box-shadow:0 1px 0 #8b8f98}.kb .g{background:#b3b9c6;flex-basis:44px;font-size:16px}.kb .sp{flex:1;font-size:16px}
+.bx{background:#fff;border-radius:12px;padding:16px;margin:0 12px 12px;box-shadow:0 1px 3px rgb(20 32 58/.28)}.bx h4{font-size:20px;font-weight:700}.bx p{color:#46526b;margin:2px 0 10px}
+.who2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.who2 .ch{min-height:54px;font-size:19px;font-weight:600}
+.q{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;width:100%;border-top:1px solid #dbe1ec;text-align:start;font-size:17px;line-height:1.25}.q span{color:#46526b}.q b{font-weight:600;text-align:end}.q b.no{color:var(--blue)}
+.segs{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:4px 16px 0}.segs i{height:6px;border-radius:3px;background:#c9d2e3}.segs i.y{background:var(--blue)}
+.ques{padding:20px 16px}.ques h3{font-size:31px;line-height:1.1;font-weight:700}.ques h5{font-size:17px;font-weight:500;margin:22px 0 8px;color:#46526b}.ques .ch{min-height:52px;font-size:18px;padding:0 17px}
+.num{display:inline-flex;align-items:center;gap:10px;font-size:18px}.num .field{width:110px;min-height:52px;font-size:20px}
+.foot{position:absolute;inset:auto 16px 34px;display:grid;grid-template-columns:1fr 1.6fr;gap:10px}.foot .ch{min-height:54px;font-size:18px;font-weight:600}.foot .go{min-height:54px}
+/* ---------- desktop ---------- */
+.ways.w3{grid-template-columns:repeat(3,1fr)}
+.over{position:absolute;z-index:4;background:#fff;border-radius:14px;box-shadow:0 20px 60px rgb(12 22 48/.5)}
+.panel{left:60px;right:60px;top:34px;display:grid;grid-template-columns:1fr 1fr;overflow:clip}
+.pc-win .panel .hero{height:400px}.pc-win .panel .hero::before{display:none}.pc-win .panel .nav{top:14px;justify-content:start;gap:8px}
+.pc-win .panel .hero .plate{top:auto;bottom:-22px;left:26px}
+.pc-win .panel .thumbs{padding:12px 26px 0}.pc-win .panel .thumbs>*{width:74px;height:58px}
+.panel .lft{padding-bottom:26px;border-right:1px solid #dbe1ec}.panel .lft .body,.panel .rgt{padding:16px 26px 26px}.panel .rgt{padding-top:22px}.panel .sec:first-child{margin-top:0;border-top:0;padding-top:0}
+.pc-win .tall{min-height:950px}
+.dlg{left:330px;right:330px;top:130px;padding:16px 24px 26px}.dlg .ttl{margin:0 0 18px}.dlg .sub{padding:0}.dlg .sub .ib{margin-right:-12px}.dlg .ways>*,.dlg .ways img{height:110px}
+.pc-win .fbar{display:flex;gap:32px;padding:0 40px}.pc-win .fr{display:flex;padding:0;gap:10px;font-size:18px}.pc-win .say2{margin:16px 40px 18px;font-size:18px;justify-content:start;gap:20px;width:max-content}
+.set{display:grid;grid-template-columns:1fr 1.5fr;gap:24px;padding:4px 40px 40px;align-items:start}.set .bx{margin:0 0 24px;padding:22px}
+.open{background:#eaf0fb;border-radius:8px;padding:14px 16px 16px;margin:4px 0 10px}.open h5{font-size:17px;font-weight:500;color:#46526b;margin:12px 0 6px}.open h4{font-size:20px}
+/* ---------- page around ---------- */
+@media(min-width:600px){.bits.wide{grid-column:1/-1;max-width:none;grid-template-columns:1fr 1fr;gap:20px;justify-items:center}.bits.wide figure{max-width:402px}}
+.up{display:inline-flex;align-items:center;min-height:44px;margin-top:20px;font-weight:600;color:var(--act)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.links a{display:flex;align-items:center;min-height:46px;padding:0 16px;border-radius:10px;background:var(--band);font-weight:600;text-decoration:none}.links a:hover{text-decoration:underline}
+.sec-h{font-size:clamp(28px,5vw,38px);line-height:1.1;letter-spacing:-.015em}
+.dir:nth-of-type(odd){background:var(--band)}
+@media(min-width:600px){.phones figcaption{min-height:3.1em}.one{grid-template-columns:minmax(0,1fr)}}
+.bits{display:grid;gap:22px;width:100%;max-width:402px}.bits figcaption{min-height:0!important;margin-bottom:8px}
+@media(max-width:599px){.bits{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:0 8px 10px;gap:14px;align-items:start}.bits figure{flex:0 0 86%;scroll-snap-align:center}.bits figcaption{padding-inline:2px}}
+</style>
+</head>
+<body>
+<header class="in top" id="top">
+  <h1>The six main screens</h1>
+  <p class="note">Statuses, costs, comments, house answers and finished projects are made up, and the pictures are stand-ins. You can tick steps; the other buttons do nothing yet.</p>
+  <nav class="links" aria-label="Screens"><a href="#board">1. Board</a><a href="#project">2. Project</a><a href="#add">3. Add</a><a href="#search">4. Search</a><a href="#done">5. Done</a><a href="#settings">6. Settings</a><a href="#decide">Decisions</a></nav>
+</header>
+<main><section class="dir" id="board"><div class="in"><h2 class="sec-h">1. Board</h2><p class="idea">Search, filters and sort are behind the magnifying glass. Done and Settings are in the menu.</p><div class="phones"><figure data-t="ph"><figcaption><b>Board.</b> All six on the first screen.</figcaption><div class="ph x"><div class="scr a " id="p1"></div></div></figure><figure data-t="ph"><figcaption><b>Menu open.</b> Everything else lives here.</figcaption><div class="ph x"><div class="scr a " id="p1b"></div></div></figure></div><figure class="desk-fig" data-t="pc"><figcaption><b>Board on a computer.</b> No menu needed, there is room. <span class="hint">Swipe sideways to see it all.</span></figcaption><div class="deskbox" tabindex="0" role="group" aria-label="Board on a computer."><div class="pc-win"><div class="chrome"><i></i><i></i><i></i><span>House Projects</span></div><div class="scr a " id="d1"></div></div></div></figure><a class="up" href="#top">Back to the list of screens</a></div></section><section class="dir" id="project"><div class="in"><h2 class="sec-h">2. Project</h2><p class="idea">Everything saves by itself when you change it. There is no edit mode.</p><div class="phones"><figure data-t="ph"><figcaption><b>Project page.</b> Tap anything to change it.</figcaption><div class="ph "><div class="scr a w" id="p2"></div></div></figure><div class="bits" tabindex="0" role="group" aria-label="What opens when you tap"><figure data-t="bit"><figcaption><b>Status.</b> One tap to change it.</figcaption><div class="bit a"><div class="sh" id="s-st"></div></div></figure><figure data-t="bit"><figcaption><b>People.</b> “Contractor” can be renamed for each project.</figcaption><div class="bit a"><div class="sh" id="s-who"></div></div></figure><figure data-t="bit"><figcaption><b>Pictures.</b> Tap + to add one. Tap a small one to make it the main picture.</figcaption><div class="bit a"><div class="sh" id="s-pic"></div></div></figure><figure data-t="bit"><figcaption><b>A step.</b> Who and when stay hidden until you want them.</figcaption><div class="bit a"><div class="sh" id="s-step"></div></div></figure></div><div class="bits wide" tabindex="0" role="group" aria-label="More of what opens"><figure data-t="bit"><figcaption><b>When.</b> Optional, and out of the way.</figcaption><div class="bit a"><div class="sh" id="s-when"></div></div></figure><figure data-t="bit"><figcaption><b>The … button.</b> Moving without dragging.</figcaption><div class="bit a"><div class="sh" id="s-more"></div></div></figure></div></div><figure class="desk-fig" data-t="pc"><figcaption><b>Project on a computer.</b> A panel over the board, so you never lose your place. <span class="hint">Swipe sideways to see it all.</span></figcaption><div class="deskbox" tabindex="0" role="group" aria-label="Project on a computer."><div class="pc-win"><div class="chrome"><i></i><i></i><i></i><span>House Projects</span></div><div class="scr a tall" id="d2"></div></div></div></figure><a class="up" href="#top">Back to the list of screens</a></div></section><section class="dir" id="add"><div class="in"><h2 class="sec-h">3. Add a project</h2><p class="idea">Type a title and tap once. A picture is optional, and Claude fills in the rest afterwards.</p><div class="phones"><figure data-t="ph"><figcaption><b>New project.</b> The title is the only thing you must type.</figcaption><div class="ph x"><div class="scr a w" id="p3"></div></div></figure><figure data-t="ph"><figcaption><b>Just after saving.</b> Number 6 is there at once and waits for its budget.</figcaption><div class="ph x"><div class="scr a " id="p3b"></div></div></figure></div><figure class="desk-fig" data-t="pc"><figcaption><b>New project on a computer.</b> The same, over the board. <span class="hint">Swipe sideways to see it all.</span></figcaption><div class="deskbox" tabindex="0" role="group" aria-label="New project on a computer."><div class="pc-win"><div class="chrome"><i></i><i></i><i></i><span>House Projects</span></div><div class="scr a " id="d3"></div></div></div></figure><figure class="desk-fig" data-t="pc"><figcaption><b>Just after saving.</b>  <span class="hint">Swipe sideways to see it all.</span></figcaption><div class="deskbox" tabindex="0" role="group" aria-label="Just after saving."><div class="pc-win"><div class="chrome"><i></i><i></i><i></i><span>House Projects</span></div><div class="scr a " id="d3b"></div></div></div></figure><a class="up" href="#top">Back to the list of screens</a></div></section><section class="dir" id="search"><div class="in"><h2 class="sec-h">4. Search, filter and sort</h2><p class="idea">Projects keep their own number, even when some are hidden.</p><div class="phones"><figure data-t="ph"><figcaption><b>One filter on.</b> A line says why dragging is off.</figcaption><div class="ph x"><div class="scr a " id="p4"></div></div></figure><figure data-t="ph"><figcaption><b>Searching a word.</b> It looks in titles, descriptions, steps and comments.</figcaption><div class="ph x"><div class="scr a " id="p4b"></div></div></figure></div><figure class="desk-fig" data-t="pc"><figcaption><b>One filter on, on a computer.</b>  <span class="hint">Swipe sideways to see it all.</span></figcaption><div class="deskbox" tabindex="0" role="group" aria-label="One filter on, on a computer."><div class="pc-win"><div class="chrome"><i></i><i></i><i></i><span>House Projects</span></div><div class="scr a " id="d4"></div></div></div></figure><a class="up" href="#top">Back to the list of screens</a></div></section><section class="dir" id="done"><div class="in"><h2 class="sec-h">5. Done</h2><p class="idea">Finished projects leave the board and stay here.</p><div class="phones one"><figure data-t="ph"><figcaption><b>Done projects.</b> These two are invented.</figcaption><div class="ph x"><div class="scr a " id="p5"></div></div></figure></div><figure class="desk-fig" data-t="pc"><figcaption><b>Done on a computer.</b>  <span class="hint">Swipe sideways to see it all.</span></figcaption><div class="deskbox" tabindex="0" role="group" aria-label="Done on a computer."><div class="pc-win"><div class="chrome"><i></i><i></i><i></i><span>House Projects</span></div><div class="scr a " id="d5"></div></div></div></figure><a class="up" href="#top">Back to the list of screens</a></div></section><section class="dir" id="settings"><div class="in"><h2 class="sec-h">6. Settings</h2><p class="idea">Ten quick questions about the house, and you can skip any of them.</p><div class="phones"><figure data-t="ph"><figcaption><b>Settings.</b> Answers stay visible and can be changed.</figcaption><div class="ph "><div class="scr a " id="p6"></div></div></figure><figure data-t="ph"><figcaption><b>Answering.</b> One question at a time, mostly taps.</figcaption><div class="ph x"><div class="scr a " id="p6b"></div></div></figure></div><figure class="desk-fig" data-t="pc"><figcaption><b>Settings on a computer.</b> A question opens in place. <span class="hint">Swipe sideways to see it all.</span></figcaption><div class="deskbox" tabindex="0" role="group" aria-label="Settings on a computer."><div class="pc-win"><div class="chrome"><i></i><i></i><i></i><span>House Projects</span></div><div class="scr a " id="d6"></div></div></div></figure><a class="up" href="#top">Back to the list of screens</a></div></section></main>
+<section class="ask" id="decide"><div class="in">
+  <h2>Five things to decide</h2>
+  <p class="note">“All defaults” is a fine answer.</p>
+  <ol>
+    <li><b>On the card: is anything missing or too much?</b><span>Default: picture, number, title, status, budget and the red dot. No owner.</span></li>
+    <li><b>On a computer, does a project open as a panel over the board, or as its own page?</b><span>Default: panel.</span></li>
+    <li><b>Adding: one small screen with a title and an optional picture?</b><span>Default: yes.</span></li>
+    <li><b>Does a new project go last or first?</b><span>Default: last, with a “Move to top” button right after saving.</span></li>
+    <li><b>House questions: one at a time, or all on one screen?</b><span>Default: one at a time on the phone.</span></li>
+  </ol>
+</div></section>
+<footer class="in cred"><p>Photos from Wikimedia Commons, resized, some cropped. Attic: Richard Needham, CC BY-SA 3.0. Roof tiles: Paul.schrepfer, CC BY-SA 4.0. Insulation: FMI Fachverband Mineralwolleindustrie, CC BY-SA 3.0 DE. Drawer: Jarosław Ceborski, CC0. Compost bin: daryl_mitchell, CC BY-SA 2.0. Kitchen shelf: Katrin Gilger, CC BY-SA 2.0. Blue door: @ S@ndrine, CC BY 2.0. Links are in CREDITS.md, beside this page.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const P=[
+ {t:'House Roof Insulation',s:'Planned',c:'€4k–9k',i:'roof',alt:'Attic with old wooden beams',u:1,p:'50% 50%'},
+ {t:'Extend house for Laundry room',s:'Idea',c:'~€35k'},
+ {t:'Fix Kitchen drawers',s:'Doing',c:'€80–300',i:'drawers',alt:'Open kitchen drawer with cutlery',p:'78% 50%'},
+ {t:'Create a Compost system',s:'Planned',c:'~€120',i:'compost',alt:'Wooden compost bin among plants',p:'45% 50%'},
+ {t:'Reorganize the Kitchen Pantry',s:'Idea',c:'~€150',i:'pantry',alt:'Kitchen shelf with glass jars',u:1,p:'62% 60%'},
+ {t:'Design the front door',s:'Idea',c:'€1k–3k',i:'door',alt:'Blue front door in a stone wall',p:'60% 42%'}];
+const ic=d=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const I={s:ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.500 15.500 5 5"/>'),a:ic('<path d="M12 4v16M4 12h16"/>'),b:ic('<path d="m14.500 5-7 7 7 7"/>'),m:ic('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/>')};
+const mark={Idea:'<circle cx="8" cy="8" r="6.5"/>',Planned:'<circle cx="8" cy="8" r="6.5"/><path d="M8 1.500a6.500 6.500 0 0 1 0 13z" fill="currentColor"/>',Doing:'<circle cx="8" cy="8" r="6.5" fill="currentColor"/>'};
+const st=s=>`<span class="st"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">${mark[s]}</svg>${s}</span>`;
+const bar=`<div class="bar" aria-hidden="true"><span>9:41</span><svg viewBox="0 0 64 13" fill="currentColor"><path d="M0 8h3v5H0zM5 5.500h3V13H5zM10 3h3v10h-3zM15 0h3v13h-3z"/><path d="M31 2.500c2.700 0 5.100 1 7 2.700l1.300-1.400A12 12 0 0 0 31 .6a12 12 0 0 0-8.300 3.200L24 5.200a10 10 0 0 1 7-2.700zM31 7c1.500 0 2.800.5 3.900 1.500l1.400-1.500A7.700 7.700 0 0 0 31 5a7.700 7.700 0 0 0-5.300 2L27 8.500A5.700 5.700 0 0 1 31 7zM31 9.400l-2.300 1.100L31 13l2.300-2.500z"/><rect x="44" y="1" width="17" height="11" rx="3" opacity=".45"/><rect x="45.5" y="2.5" width="12" height="8" rx="1.5"/></svg></div>`;
+const btn=(k,l,c='')=>`<button class="ib ${c}" aria-label="${l}">${I[k]}</button>`;
+const head=`<div class="hd"><h3>House Projects</h3>${btn('s','Search')}${btn('a','Add a project','add')}</div>`;
+const img=p=>`<img src="${p.i}.jpg" alt="${p.alt}" style="object-position:${p.p}">`;
+// Pictures for a project that has none yet, one per direction
+const win=(x,y)=>`<path d="M${x} ${y}h20v32h-20z" fill="#fff"/><path d="M${x-12} ${y}h10v32h-10zM${x+22} ${y}h10v32h-10z" fill="#1f3f96"/><path d="M${x+10} ${y}v32M${x} ${y+16}h20" stroke="#1f3f96" stroke-width="2"/>`;
+const phA=`<svg viewBox="0 0 240 190" preserveAspectRatio="xMidYMax slice" role="img" aria-label="No picture yet"><path fill="#b9cdf3" d="M0 0h240v190H0z"/><path d="M0 150q60-28 120-10t120-14v64H0z" fill="#8fade6"/><path d="M62 74h122v116H62z" fill="#f4f7fe"/><path d="m48 78 75-44 75 44z" fill="#1f3f96"/><path d="M160 34h14v34h-14z" fill="#1f3f96"/>${win(86,90)}${win(140,90)}<path d="M112 190v-34a11 11 0 0 1 22 0v34z" fill="#1f3f96"/><path d="M0 184h240v6H0z" fill="#14203a"/></svg>`;
+const dot='<span class="dot" role="img" aria-label="Unread comment"></span>';
+const S=[['Clear out the attic',1],['Check the beams for damp and woodworm',1],['Measure the space between the rafters',0],['Choose wood fibre or glass wool',0],['Lay the insulation between the rafters',0],['Fit the vapour barrier and tape the joints',0],['Close it all in with plasterboard',0]];
+const step=(x)=>`<label class="step"><input type="checkbox"${x[1]?' checked':''}><span>${x[0]}</span></label>`;
+const D='The bedrooms under the roof are too hot in July and cold in January. Insulate between the rafters, then close it in so the attic can be used for storage.';
+const M=['I’d rather have wood fibre, it keeps the heat out better in summer.','The beams are dry. I can do the clearing and measuring myself.'];
+const Ad='<button aria-label="Add a picture" class="ad">'+I.a.replace('class="ic"','class="ic" width="24" height="24"')+'</button>';
+
+
+Object.assign(I,{n:ic('<path d="M4 7h16M4 12h16M4 17h16"/>'),x:ic('<path d="m6 6 12 12M18 6 6 18"/>'),c:ic('<path d="M4 8h4l1.500-2.500h5L16 8h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>'),p:ic('<rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="m4 16 5-5 4 4 2.500-2.500L20 17"/>'),l:ic('<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300L12 6.300M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>'),d:ic('<path d="m5 12.500 5 5L19 7"/>'),g:ic('<circle cx="12" cy="12" r="3.200"/><path d="M12 3.500v3M12 17.500v3M3.500 12h3M17.500 12h3M6 6l2.100 2.100M15.900 15.900 18 18M18 6l-2.100 2.100M8.100 15.900 6 18"/>'),u:ic('<path d="M12 19V6M6 11.500 12 5.500l6 6M5 2.500h14"/>'),o:ic('<path d="M8 20V5M4.500 8.500 8 5l3.500 3.500M16 4v15M12.500 15.500 16 19l3.500-3.5"/>'),t:ic('<path d="M5 7h14M9 7V4.500h6V7M7 7l1 13h8l1-13"/>'),w:ic('<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.500 2"/>')});
+mark.Done='<circle cx="8" cy="8" r="6.5" fill="currentColor"/><path d="m5 8.200 2.200 2.200L11 6.200" stroke="#fff"/>';
+const card=(p,k,o={})=>`<li class="card"><div class="pic">${p.i?img(p):phA}<span class="plate"${p.s=='Done'?' aria-label="Done"':''}>${p.s=='Done'?I.d.replace('class="ic"','class="ic" width="26" height="26" stroke-width="3"'):k}</span>${p.u&&!o.nu?dot:''}</div><h4>${p.t}</h4><p class="meta">${st(p.s)}${o.w?`<span class="wait">${I.w}Estimating</span>`:`<b>${p.c}</b>`}</p>${o.h?`<p class="hit">${o.h}</p>`:''}</li>`;
+const grid=l=>`<ol class="grid">${l.join('')}</ol>`;
+const all=P.map((p,k)=>card(p,k+1)),saved=P.map((p,k)=>card(p,k+1,{w:k==5})),five=all.slice(0,5);
+const top=(t='House Projects')=>`${bar}<div class="hd"><h3>${t}</h3>${btn('s','Search, filter and sort')}${btn('n','Menu')}${btn('a','Add a project','add')}</div>`;
+const dtop=(on='',q='Search')=>`<div class="hd"><h3>House Projects</h3><button class="field">${I.s}<span>${q}</span></button><button class="lk ${on=='f'?'on':''}">Filter and sort</button><button class="lk ${on=='d'?'on':''}">Done</button><button class="lk ${on=='s'?'on':''}">Settings</button><button class="go">${I.a}Add project</button></div>`;
+const opt=(i,t,r='',c='')=>`<button class="opt ${c}">${i?I[i]:''}<span>${t}</span>${r}</button>`;
+const ch=(t,on)=>`<button class="ch${on?' on':''}" aria-pressed="${!!on}">${t}</button>`;
+const chs=(l,on=[])=>`<div class="chs">${l.map(t=>ch(t,[].concat(on).includes(t))).join('')}</div>`;
+const tick='<i class="tk"></i>',back=t=>`${bar}<div class="sub">${btn('b','Back to the board')}<h3>${t}</h3></div>`;
+
+// 1. Board
+$('p1').innerHTML=top()+grid(all);
+$('p1b').innerHTML=top()+grid(all)+`<div class="dim"></div><div class="sh">${opt('d','Done projects','<small>2</small>')}${opt('g','Settings')}${opt('','You are Boris on this phone','<small>Change</small>')}</div>`;
+$('d1').innerHTML=dtop()+grid(all);
+
+// 2. Project
+const ps=S.map((x,k)=>k==2?[x[0]+'<small>Boris, by 15 January</small>',0]:x);
+const steps7=n=>`<div class="sec"><h4>Steps <small>2 of 7 done</small></h4>${ps.slice(0,n).map(step).join('')}${n<7?`<details><summary>Show ${7-n} more steps</summary>${ps.slice(n).map(step).join('')}</details>`:''}<button class="addl">${I.a}Add a step</button></div>`;
+const cost=`<div class="sec"><h4>Cost <small>Claude’s rough estimate</small></h4><div class="two"><div>Doing it ourselves<b>€4k</b></div><div>With a roofer<b>€9k</b></div></div><p class="ass"><span>Claude assumed 80 m² of roof</span><button>Change</button></p><p class="src"><a href="#project">See the 3 price sources</a></p></div>`;
+const comm=`<div class="sec"><h4>Comments</h4><div class="com"><b>Mui</b><small>30 December</small><p>${M[0]}</p></div><div class="com"><b>Boris</b><small>28 December</small><p>${M[1]}</p>${btn('m','Edit or delete your comment')}</div><button class="say">Add a comment</button></div>`;
+const ttl=`<h3>House Roof Insulation</h3><p class="lead"><button class="pill">${st('Planned')}</button><b>€4k–9k</b></p>`;
+const rows=`<button class="row"><span>Boris’s project, with Mui and a roofer</span></button>`;
+const desc=`<p class="desc">${D}</p><p class="by">Written by Claude. Tap to change.</p>`;
+const when='<div class="sec"><button class="row"><span>When</span><small>No date, best in autumn</small></button></div>';
+const hero=n=>`<div class="hero">${n?'':bar}<img src="roof.jpg" alt="Attic with old wooden beams"><div class="nav">${n?btn('x','Close')+btn('m','More'):btn('b','Back to the board')+btn('m','More')}</div><span class="plate">1</span></div><div class="thumbs"><img src="tiles.jpg" alt="Roof tiles with a hole"><img src="wool.jpg" alt="Types of insulation">${Ad}</div>`;
+$('p2').innerHTML=`${hero()}<div class="body">${ttl}${rows}${desc}${steps7(4)}${cost}${comm}${when}</div>`;
+$('d2').innerHTML=dtop()+grid(all)+`<div class="dim"></div><div class="over panel"><div class="lft">${hero(1)}<div class="body">${ttl}${rows}${desc}${when}</div></div><div class="rgt">${steps7(4)}${cost}${comm}</div></div>`;
+const stt=(s,on)=>`<button class="opt">${st(s)}${on?tick:''}</button>`;
+$('s-st').innerHTML=`<h4>Status</h4>${stt('Idea')}${stt('Planned',1)}${stt('Doing')}${stt('Done')}`;
+$('s-who').innerHTML=`<h4>People</h4><h5>Owner</h5>${chs(['Boris','Mui','Nobody yet'],'Boris')}<h5>Helping</h5>${chs(['Boris','Mui','Roofer'],['Mui','Roofer'])}${opt('','Contractor is called “Roofer”','<small>Rename</small>')}`;
+$('s-pic').innerHTML=`<h4>Add a picture</h4>${opt('c','Take a photo')}${opt('p','Choose from your photos')}${opt('l','Paste a link')}`;
+$('s-step').innerHTML=`<h4>Measure the space between the rafters</h4><h5>Who</h5>${chs(['Boris','Mui','Roofer'],'Boris')}<h5>By</h5>${chs(['15 January','No date'],'15 January')}<h5>Move or remove</h5>${chs(['Up','Down','Delete'])}`;
+$('s-when').innerHTML=`<h4>When</h4><h5>Target date</h5>${chs(['Pick a date'])}<h5>Best season</h5>${chs(['Spring','Summer','Autumn','Winter'],'Autumn')}`;
+$('s-more').innerHTML=`<h4>House Roof Insulation</h4>${opt('u','Move to top')}${opt('o','Move to position…','<small>Now 1</small>')}${opt('t','Delete','<small>You can undo this</small>','red')}`;
+
+// 3. Add
+const add=`<p class="ttl">Design the front door<i></i></p>`,ways=`<div class="ways"><img src="door.jpg" alt="Blue front door, picked" style="object-position:60% 42%"><button>${I.c}Camera</button><button>${I.p}Photos</button><button>${I.l}Link</button></div>`;
+const told='<p style="margin:12px 0 14px;color:#46526b;line-height:1.35">Claude adds a description, steps and a budget after you save.</p>';
+const keys=['qwertyuiop','asdfghjkl'].map(r=>`<div>${[...r].map(c=>`<span>${c}</span>`).join('')}</div>`).join('');
+$('p3').innerHTML=`${bar}<div class="sub">${btn('x','Close')}<h3>New project</h3></div>${add}<div style="padding:18px 16px 0"><p style="margin-bottom:8px;color:#46526b">Picture, if you have one</p>${ways}${told}<button class="go" style="width:100%">Add project</button></div><div class="kb" aria-hidden="true">${keys}<div><span class="g">⇧</span>${[...'zxcvbnm'].map(c=>`<span>${c}</span>`).join('')}<span class="g">⌫</span></div><div><span class="g">123</span><span class="sp">space</span><span class="g" style="flex-basis:84px">return</span></div></div>`;
+const toast='<div class="say2" role="status" style="padding-block:4px"><span>Added as number 6</span><button>Move to top</button></div>';
+$('p3b').innerHTML=top()+grid(saved)+`<div style="position:absolute;left:0;right:0;top:42px;z-index:2">${toast}</div>`;
+$('d3').innerHTML=dtop()+grid(five)+`<div class="dim"></div><div class="over dlg"><div class="sub"><h3 style="margin-right:auto">New project</h3>${btn('x','Close')}</div>${add}<p style="margin-bottom:8px;color:#46526b;font-size:17px">Picture, if you have one</p>${ways.replace(/<button>[^]*?<.button>/,'').replace('Photos','Upload').replace('"ways"','"ways w3"')}<div style="font-size:17px">${told}</div><button class="go">Add project</button></div>`;
+$('d3b').innerHTML=dtop()+toast+grid(saved);
+
+// 4. Search, filter, sort
+const fl=(s,o,r)=>`<div class="fbar"><div class="fr"><span>Status</span><div class="chs">${['Idea','Planned','Doing'].map(t=>ch(t+(t==s?I.x.replace('class="ic"','class="ic" width="14" height="14"'):''),t==s)).join('')}</div></div><div class="fr"><span>Owner</span>${chs(['Anyone','Boris','Mui','Nobody'],o)}</div><div class="fr"><span>Sort</span>${chs(['My order','Cost','Newest'],r)}</div></div>`;
+const find=q=>`${bar}<div style="display:flex;align-items:center;padding:0 12px 6px 0">${btn('b','Back to the board')}<button class="field" style="flex:1">${I.s}<span>${q}</span></button></div>`;
+const ideas=[1,4,5].map(k=>all[k]);
+$('p4').innerHTML=find('Search')+fl('Idea','Anyone','My order')+`<div class="say2"><span>3 of 6 shown. Dragging is off while a filter is on.</span><button>Clear</button></div>`+grid(ideas);
+$('p4b').innerHTML=find('<b>wood</b>')+fl('','Anyone','My order')+`<div class="say2"><span>2 found. Dragging is off while you search.</span><button>Clear</button></div>`+grid([card(P[0],1,{h:'Step: “Choose <mark>wood</mark> fibre or glass wool”'}),card(P[3],4,{h:'Description: “A <mark>wood</mark>en bin near the kitchen door”'})]);
+$('d4').innerHTML=dtop('f')+fl('Idea','Anyone','My order')+`<div class="say2"><span>3 of 6 shown. Dragging is off while a filter is on.</span><button>Clear</button></div>`+grid(ideas);
+
+// 5. Done
+const F=[{t:'Paint the hallway',s:'Done',c:'~€180'},{t:'Repair the garden gate',s:'Done',c:'€40–200'}].map(p=>card(p));
+const dn='<p style="padding:0 16px 14px;font-size:17px;color:#46526b">To bring one back, open it and change its status.</p>';
+$('p5').innerHTML=back('Done projects')+dn+grid(F);
+$('d5').innerHTML=dtop('d')+dn.replace('0 16px','0 40px').replace('17px','19px')+grid(F);
+
+// 6. Settings
+const Q=[['Year built','Around 1900'],['Type','Townhouse, attached'],['Living area','140 m², 3 floors'],['Walls','Stone'],['Roof',''],['Heating and hot water',''],['Garden or land',''],['Deliveries','Van'],['Protected area','Don’t know'],['What you do yourselves','']];
+const qr=q=>`<button class="q"><span>${q[0]}</span><b class="${q[1]?'':'no'}">${q[1]||'Add'}</b></button>`;
+const who=w=>`<div class="bx"><h4>Who are you?</h4><p>For comments and the red dot, on this ${w} only.</p><div class="who2">${ch('Boris',1)}${ch('Mui')}</div></div>`;
+const facts=`<div class="bx"><h4>Learned from your corrections</h4><p>Claude uses these in every new estimate.</p>${[['Kitchen floor','12 m²'],['Ceiling height','2.6 m']].map(f=>`<div class="q"><span>${f[0]}</span><b style="margin-left:auto">${f[1]}</b>${btn('m','Change or remove '+f[0])}</div>`).join('')}</div>`;
+const roof=`<h5>Covering</h5>${chs(['Tiles','Slate','Flat','Not sure'],'Tiles')}<h5>Area, roughly</h5><div class="num"><button class="field"><span>–</span></button>m²</div><h5>Insulation today</h5>${chs(['None','Some','Good','Not sure'],'None')}`;
+const abt=`<h4>About the house</h4><p>6 of 10 answered. Estimates say “rough” until this is filled in.</p>`;
+$('p6').innerHTML=back('Settings')+who('phone')+`<div class="bx">${abt}<button class="go" style="width:100%;margin-bottom:14px">Answer the other 4</button>${Q.map(qr).join('')}</div>`+facts+'<div style="height:14px"></div>';
+$('p6b').innerHTML=`${bar}<div class="sub">${btn('x','Close')}<h3>Question 5 of 10</h3></div><div class="segs">${Q.map((q,k)=>`<i class="${q[1]?'y':''}"></i>`).join('')}</div><div class="ques"><h3>What is the roof like?</h3>${roof}</div><div class="foot">${ch('Skip')}<button class="go">Next</button></div>`;
+$('d6').innerHTML=dtop('s')+`<div class="set"><div>${who('computer')}${facts}</div><div class="bx">${abt}${Q.map((q,k)=>k==4?`<div class="open"><h4>What is the roof like?</h4>${roof}</div>`:qr(q)).join('')}</div></div>`;
+
+// Scale each mockup to the space it has
+const fit=()=>{for(const f of document.querySelectorAll('figure')){const t=f.dataset.t,w=(t=='pc'?f.querySelector('.deskbox').clientWidth:f.clientWidth);
+ f.style.setProperty('--z',t=='pc'?(w<560?.6:Math.min(1,w/1280)):Math.min(1,w/(t=='bit'?390:402)))}};
+fit();addEventListener('resize',fit);
+}
+</script>
+</body>
+</html>

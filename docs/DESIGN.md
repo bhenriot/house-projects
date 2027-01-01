@@ -14,23 +14,37 @@ Status: **board A chosen by Boris on 2027-01-01**, with one fix. The card fix an
 one iPhone screen, and it still works with twenty projects. Opening a project with a full-screen picture makes up
 for the smaller pictures on the board.
 
-### Outcome
+### Decided by Boris, 2027-01-01
 
-- **Chosen by Boris, 2027-01-01:** board A, House numbers. His condition: make clear which project a status belongs to.
-- **Designer defaults.** Boris didn't comment on these, so they are not his decisions:
-  - Number 1 is the same size as the others.
-  - Numbers are shown as blue enamel plates.
-  - A project without a picture gets the drawn house.
+- **Board:** A, House numbers, with card fix 2: one white card per project on pale blue, holding picture, title, status and budget.
+- **Project page:** A. Medium picture, title below it, plain open sections. He chose it over the Designer's pick, B's layout.
+
+Designer defaults he hasn't commented on, so not his decisions: number 1 is the same size as the others, numbers are
+blue enamel plates, and a project without a picture gets the drawn house.
 
 ## D1b. Card fix and project page
 
-Status: **waiting on Boris**. Page: `design/d1b/index.html`.
+Status: **decided**, see above. Page: `design/d1b/index.html`. It compared two card fixes and two project pages.
 
-The problem: one-line titles kept room for a second line, which pushed the status away from its title and close to
-the next picture. In both fixes, status and budget now follow the title directly, and all six projects still fit
-on the first iPhone screen (390 × 844).
+## D2. Main screens
 
-| Open decision | Options | Default |
-|---|---|---|
-| Card fix | 1: no card, wide space between rows. 2: one white card per project on pale blue | 2 |
-| Project page | A as before. B's layout in A's look: large picture with the title on it, folding sections, cost scale | B's layout |
+Status: **waiting on Boris**. Page: `design/d2/index.html`.
+
+What the page proposes:
+
+- **Board:** search, filters and sort are behind the magnifying glass; Done, Settings and the name picker are in the menu. On desktop they are all in the top bar.
+- **Project:** the page itself is the editor. Tapping status, people, a step, a picture or "When" opens a small sheet. The "…" button has Move to top, Move to position and Delete.
+- **Add:** title, optional picture, one button. The new card appears at once and says "Estimating" where the budget will be.
+- **Search, filter, sort:** all choices visible, no second level. Hidden projects don't change the numbers. A bar says why dragging is off and clears the filter.
+- **Done:** same cards, with a tick on the plate. Changing the status brings a project back.
+- **Settings:** name, ten house questions, facts learned from corrections.
+
+| Open decision, waiting on Boris | Default |
+|---|---|
+| What's on the card | Picture, number, title, status, budget, red dot. No owner |
+| How a project opens on desktop | Panel over the board |
+| How adding works | One small screen: title, optional picture |
+| Where a new project goes | Last, with "Move to top" right after saving |
+| House questions on the phone | One at a time |
+
+Left for D3: drag feel, Claude failing or being late, the re-estimate flow, empty board, offline message, dark mode.
