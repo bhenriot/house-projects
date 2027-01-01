@@ -28,7 +28,7 @@ Status: **decided**, see above. Page: `design/d1b/index.html`. It compared two c
 
 ## D2. Main screens
 
-Status: **waiting on Boris**. Page: `design/d2/index.html`.
+Status: **decided by Boris on 2027-01-01**, with two changes. Page: `design/d2/index.html`.
 
 What the page proposes:
 
@@ -39,12 +39,35 @@ What the page proposes:
 - **Done:** same cards, with a tick on the plate. Changing the status brings a project back.
 - **Settings:** name, ten house questions, facts learned from corrections.
 
+### Decided by Boris, 2027-01-01
+
+- **Card:** picture, number, title, status, budget, red dot. No owner.
+- **Opening on desktop:** a panel over the board.
+- **New project:** goes last, with "Move to top" right after saving.
+- **House questions, changed:** "for house questions, I need to be able to input text to be more specific. Default answers but also freetext."
+  Every question has tap answers and a text field. Either one is enough. Skip is one tap, and a skipped question counts as dealt with, so "rough" can go away without answering everything.
+- **Adding, changed:** "For new projects, I want to be able to add all the details from the popup. Maybe add a link to expand optional fields?"
+  The screen keeps title, optional picture and one button. "Add more details" opens every other field. It's closed by default, and Claude fills in only what's left empty.
+
+Designer default he hasn't commented on: one house question at a time on the phone.
+
+## D3. Prototype and spec
+
+Status: **waiting on Boris**. Prototype: `design/d3/index.html`. Developer spec: `docs/DESIGN-SPEC.md`. Picture credits: `design/d3/CREDITS.md`.
+
 | Open decision, waiting on Boris | Default |
 |---|---|
-| What's on the card | Picture, number, title, status, budget, red dot. No owner |
-| How a project opens on desktop | Panel over the board |
-| How adding works | One small screen: title, optional picture |
-| Where a new project goes | Last, with "Move to top" right after saving |
-| House questions on the phone | One at a time |
+| Dark mode | Yes, it follows the phone |
+| How dragging feels | Hold for a third of a second, then move |
+| Offline | Look only, no changes |
+| Ready to build | Yes, as shown in the prototype |
 
-Left for D3: drag feel, Claude failing or being late, the re-estimate flow, empty board, offline message, dark mode.
+Smaller choices made in D3:
+
+- Comments read oldest first, with the box at the bottom. The D2 page had it the other way round.
+- Steps move with Up and Down, not by dragging.
+- Sort by cost puts the cheapest first, and projects without a budget last.
+- Clearing a text or cost Claude wrote leaves it empty. "Fill in with Claude" asks again.
+- Long titles stop after three lines on the card. The project page shows them in full.
+
+Not checked yet: a real iPhone, including its keyboard and long press.
