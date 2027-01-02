@@ -16,3 +16,4 @@ Open projects.meandfrenchie.com in Safari at home, then tick these off. Write do
 - [ ] Add a project with only a title: it says "Estimating", and the description, steps and costs appear within a minute or so.
 - [ ] Settings, "Answer the questions": the keyboard doesn't cover "Skip" and "Next", and swiping back closes the question.
 - [ ] On a project with Claude's costs, open a price source. Coming back to the app, the project is still open.
+- [ ] Turn the phone sideways and back: the board fills the screen again, at its normal size.

@@ -1,11 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, shot, test, titles } from './helpers';
 
-const finding = async (page: Page, isPhone: boolean) => {
-  await page.getByRole('button', { name: isPhone ? 'Search, filter and sort' : 'Filter and sort' }).click();
-  await expect(page.getByRole('group', { name: 'Status' })).toBeVisible();
-};
-const pick = (page: Page, group: string, name: string) => page.getByRole('group', { name: group }).getByRole('button', { name, exact: true }).click();
+const finding = (page: Page) => page.getByRole('button', { name: 'Search', exact: true }).click();
 const goDone = async (page: Page, isPhone: boolean) => {
   if (isPhone) {
     await page.getByRole('button', { name: 'Menu' }).click();
@@ -16,7 +12,7 @@ const goDone = async (page: Page, isPhone: boolean) => {
 
 test('searches steps too, shows where, and keeps each project’s number', async ({ page, start, isPhone }) => {
   await start();
-  if (isPhone) await finding(page, true);
+  if (isPhone) await finding(page);
   const box = page.getByLabel('Search projects');
   if (isPhone) await expect(box).toBeFocused();
   await box.fill('wood');
@@ -32,20 +28,17 @@ test('searches steps too, shows where, and keeps each project’s number', async
   await expect(page.getByText('Dragging is off')).toHaveCount(0);
 });
 
-test('filters and sorts, and dragging says why it’s off', async ({ page, start, isPhone }) => {
+test('shows whose project it is, and only the owners that are ticked', async ({ page, start }) => {
   await start();
-  await finding(page, isPhone);
-  await pick(page, 'Owner', 'Boris');
+  const show = page.getByRole('group', { name: 'Show projects of' });
+  for (const who of ['Boris', 'Mui', 'Nobody']) await expect(show.getByLabel(who)).toBeChecked();
+  await expect(page.locator('.card').first().locator('.own')).toHaveText('Boris');
+
+  await show.getByLabel('Mui').uncheck();
+  await show.getByLabel('Nobody').uncheck();
   expect(await titles(page)).toEqual(['House Roof Insulation', 'Fix Kitchen drawers']);
   await expect(page.locator('.plate')).toHaveText(['1', '3']);
-  await pick(page, 'Status', 'Doing');
-  expect(await titles(page)).toEqual(['Fix Kitchen drawers']);
-  await pick(page, 'Status', 'Any');
-  await pick(page, 'Owner', 'Anyone');
-  await pick(page, 'Sort', 'Cost');
-  expect((await titles(page)).slice(0, 2)).toEqual(['Fix Kitchen drawers', 'Create a Compost system']);
-  const why = page.getByText('Dragging is off while the order isn’t yours.');
-  await expect(why).toBeVisible();
+  await expect(page.getByText('2 of 6 shown. Dragging is off while some are hidden.')).toBeVisible();
   await shot(page, 'filters');
 
   const [from, to] = [await page.locator('.pic').nth(0).boundingBox(), await page.locator('.pic').nth(1).boundingBox()];
@@ -57,9 +50,36 @@ test('filters and sorts, and dragging says why it’s off', async ({ page, start
   await page.mouse.up();
   await expect(page.locator('.page')).toHaveCount(0);
 
+  await show.getByLabel('Boris').uncheck();
+  await expect(page.getByRole('heading', { name: 'Nothing found' })).toBeVisible();
   await page.getByRole('button', { name: 'Clear' }).click();
-  expect((await titles(page))[0]).toBe('House Roof Insulation');
+  await expect(page.locator('.card')).toHaveCount(6);
+  await expect(show.getByLabel('Mui')).toBeChecked();
 });
+
+// Each width from a fresh start: resizing in Playwright's phone WebKit makes any short page zoom out, further each time.
+for (const narrow of [false, true])
+  test(`owners stay on one line with search and settings, and long budgets fit${narrow ? ', on a narrow screen' : ''}`, async ({ page, start, isPhone, request }) => {
+    const { width, height } = page.viewportSize()!;
+    if (narrow) await page.setViewportSize({ width: isPhone ? 360 : 1000, height });
+    await start();
+    const { projects } = (await (await request.get('/api/projects')).json()) as { projects: { id: number }[] };
+    await request.patch(`/api/projects/${projects[1]!.id}`, { data: { diyEur: 12_500 } });
+    await page.reload();
+    await expect(page.locator('.meta').nth(1)).toHaveText('Idea€12.5k–(35k)');
+    const middle = async (x: ReturnType<Page['locator']>) => {
+      const box = (await x.boundingBox())!;
+      return box.y + box.height / 2;
+    };
+    const show = page.getByRole('group', { name: 'Show projects of' });
+    const beside = isPhone
+      ? [page.getByRole('button', { name: 'Search', exact: true }), page.getByRole('button', { name: 'Menu' })]
+      : [page.getByLabel('Search projects'), page.getByRole('button', { name: 'Settings' })];
+    for (const x of [...beside, show.getByText('Boris'), show.getByText('Nobody')]) expect(Math.abs((await middle(x)) - (await middle(show)))).toBeLessThan(3);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    expect(await page.locator('.meta').evaluateAll((all) => all.filter((m) => m.scrollWidth > m.clientWidth).length)).toBe(0);
+    await shot(page, `line-${narrow ? 'narrow' : width}`);
+  });
 
 test('done projects have their own view, and can come back', async ({ page, start, isPhone }) => {
   await start({ projects: [{ title: 'Paint the hallway', status: 'done', diyEur: 180 }, { title: 'Roof' }, { title: 'Door' }] });
@@ -106,7 +126,7 @@ test('on a computer: searching or adding from Done goes to the board', async ({ 
 test('searching works offline', async ({ page, start, isPhone, context }) => {
   await start();
   await expect(page.locator('.card')).toHaveCount(6);
-  if (isPhone) await finding(page, true);
+  if (isPhone) await finding(page);
   await context.setOffline(true);
   await expect(page.getByText('You’re offline.')).toBeVisible();
   await page.getByLabel('Search projects').pressSequentially('compost');

@@ -5,7 +5,7 @@ test('shows the projects in order, in light and dark', async ({ page, start }) =
   await expect(page.locator('.card')).toHaveCount(6);
   expect((await titles(page))[0]).toBe('House Roof Insulation');
   await expect(page.locator('.plate')).toHaveText(['1', '2', '3', '4', '5', '6']);
-  await expect(page.locator('.meta')).toHaveText(['Planned€4k–9k', 'Idea~€35k', 'Doing€80–300', 'Planned~€120', 'Idea~€150', 'Idea€1k–3k']);
+  await expect(page.locator('.meta')).toHaveText(['Planned(€4k–9k)', 'Idea(~€35k)', 'Doing(€80–300)', 'Planned(~€120)', 'Idea(~€150)', 'Idea(€1k–3k)']);
   await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth));
   expect(await page.evaluate(() => document.fonts.check('600 17px Barlow'))).toBe(true);
   await shot(page, 'board-light');

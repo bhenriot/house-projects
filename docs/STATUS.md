@@ -26,6 +26,9 @@
   `web/src/Settings.tsx` and `web/src/Claude.tsx`. Two real runs: a corrected attic area (80 to 95 m²) changed only the area in the sums (8 seconds, no
   search), and the next project used it (31 seconds, 3 searches).
 
+- **Feedback from Boris** (2027-01-02): Claude's figures in parentheses, owner on the card, one filter (owner checkboxes, always visible); sorting and the
+  status filter are gone.
+
 ## Next
 
 Boris's findings from `IPHONE-CHECK.md`, and **B15**: polish with Boris and Mui on their own phones.

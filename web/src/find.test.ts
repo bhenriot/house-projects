@@ -25,17 +25,16 @@ it('shows where it was found, except in the title', () => {
   expect(hitIn(door, 'wood')).toEqual({ field: 'Description', before: '', match: 'Wood', after: ' or glass' });
 });
 
-it('filters and sorts; projects without a cost come last', () => {
-  expect(titles({ status: 'planned' })).toEqual(['Roof']);
-  expect(titles({ owner: 'nobody' })).toEqual(['Réparer la porte']);
-  expect(titles({ sort: 'cost' })).toEqual(['Réparer la porte', 'Roof', 'Fig tree']);
-  expect(titles({ sort: 'newest' })).toEqual(['Fig tree', 'Réparer la porte', 'Roof']);
+it('shows the projects of the owners that are ticked', () => {
+  expect(titles({ owners: ['nobody'] })).toEqual(['Réparer la porte']);
+  expect(titles({ owners: ['boris', 'mui'] })).toEqual(['Roof', 'Fig tree']);
+  expect(titles({ owners: [] })).toEqual([]);
+  expect(titles({ owners: ['mui'], q: 'wood' })).toEqual(['Fig tree']);
 });
 
 it('says why dragging is off', () => {
   expect(offBecause(ALL)).toBeNull();
   expect(offBecause({ ...ALL, q: ' ' })).toBeNull();
-  expect(offBecause({ ...ALL, q: 'x', sort: 'cost' })).toBe('you search');
-  expect(offBecause({ ...ALL, owner: 'mui' })).toBe('a filter is on');
-  expect(offBecause({ ...ALL, sort: 'newest' })).toBe('the order isn’t yours');
+  expect(offBecause({ q: 'x', owners: [] })).toBe('you search');
+  expect(offBecause({ ...ALL, owners: ['mui'] })).toBe('some are hidden');
 });

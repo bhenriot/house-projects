@@ -2,12 +2,12 @@ import type { Project } from '@house/shared';
 import { useRef, useState } from 'react';
 import { moveProject, unread } from './actions';
 import { useCardDrag } from './cardDrag';
-import { ALL, type Find, type Hit, offBecause, search } from './find';
+import { type Find, type Hit, offBecause, search } from './find';
 import { budget, PEOPLE, STATUS } from './format';
 import { pictureUrl } from './pictures';
 import { open } from './router';
 import { useStore } from './store';
-import { Chip, House, Icon, say, Status } from './ui';
+import { House, Icon, say, Status } from './ui';
 
 /** For VoiceOver and the like, which can't drag. */
 function MoveButtons({ project: p, count }: { project: Project; count: number }) {
@@ -49,13 +49,14 @@ export function NoBudget({ project: { claude } }: { project: Project }) {
 function Card({ project: p, count = 0, hole, hit }: { project: Project; count?: number; hole?: boolean; hit?: Hit | null }) {
   const money = budget(p);
   const dot = useStore((s) => unread(p, s.me));
-  const label = `${p.number ? `${p.number}. ` : ''}${p.title}. ${STATUS[p.status]}. ${money || (!p.claude ? 'No budget' : p.claude.state === 'working' ? 'Estimating' : 'Estimate later')}${dot ? '. New comment' : ''}`;
+  const label = `${p.number ? `${p.number}. ` : ''}${p.title}. ${STATUS[p.status]}. ${p.owner ? `${PEOPLE[p.owner]}’s project. ` : ''}${money || (!p.claude ? 'No budget' : p.claude.state === 'working' ? 'Estimating' : 'Estimate later')}${dot ? '. New comment' : ''}`;
   return (
     <li className={`card ${p.number ? '' : 'done'} ${hole ? 'hole' : ''}`} data-id={p.id}>
       <div className="pic">
         {p.pictures[0] ? <img src={pictureUrl(p.pictures[0].key, 'card')} alt="" draggable={false} /> : <House />}
         <span className="plate">{p.number ?? <Icon name="ok" />}</span>
         {dot && <span className="dot" />}
+        {p.owner && <span className="own">{PEOPLE[p.owner]}</span>}
       </div>
       <h2>
         <button type="button" aria-label={label} onClick={() => open(`/project/${p.id}`)}>
@@ -78,46 +79,8 @@ function Card({ project: p, count = 0, hole, hit }: { project: Project; count?: 
   );
 }
 
-function Choice<T>({ label, options, value, onPick }: { label: string; options: [T, string][]; value: T; onPick: (v: T) => void }) {
-  return (
-    <div className="fr" role="group" aria-label={label}>
-      <span>{label}</span>
-      <div className="chs">
-        {options.map(([v, text]) => (
-          <Chip key={text} on={v === value} onClick={() => onPick(v)}>
-            {text}
-          </Chip>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-const Filters = ({ find, onFind }: { find: Find; onFind: (f: Partial<Find>) => void }) => (
-  <>
-    <Choice<Find['status']>
-      label="Status"
-      options={[[null, 'Any'], ['idea', STATUS.idea], ['planned', STATUS.planned], ['doing', STATUS.doing]]}
-      value={find.status}
-      onPick={(status) => onFind({ status })}
-    />
-    <Choice<Find['owner']>
-      label="Owner"
-      options={[[null, 'Anyone'], ['boris', PEOPLE.boris], ['mui', PEOPLE.mui], ['nobody', 'Nobody']]}
-      value={find.owner}
-      onPick={(owner) => onFind({ owner })}
-    />
-    <Choice<Find['sort']>
-      label="Sort"
-      options={[['mine', 'My order'], ['cost', 'Cost'], ['newest', 'Newest']]}
-      value={find.sort}
-      onPick={(sort) => onFind({ sort })}
-    />
-  </>
-);
-
-/** Everything that isn't done. `filters`: the choices are open. */
-export function Board({ projects, find, filters, onFind }: { projects: Project[]; find: Find; filters: boolean; onFind: (f: Partial<Find>) => void }) {
+/** Everything that isn't done. */
+export function Board({ projects, find, onClear }: { projects: Project[]; find: Find; onClear: () => void }) {
   const grid = useRef<HTMLOListElement>(null);
   const [bumps, setBumps] = useState(0);
   const why = offBecause(find);
@@ -143,11 +106,10 @@ export function Board({ projects, find, filters, onFind }: { projects: Project[]
   return (
     <>
       <div id="bar">
-        {filters && <Filters find={find} onFind={onFind} />}
         {reason && (
           <div className={`say ${bumps ? 'bump' : ''}`} key={bumps}>
             <span>{reason}</span>
-            <button type="button" onClick={() => onFind(ALL)}>
+            <button type="button" onClick={onClear}>
               Clear
             </button>
           </div>
@@ -162,7 +124,7 @@ export function Board({ projects, find, filters, onFind }: { projects: Project[]
         (projects.length ? (
           <div className="none">
             <h2>Nothing found</h2>
-            <p>Try another word, or clear the filters.</p>
+            <p>Try another word, or tick more owners above.</p>
           </div>
         ) : (
           <div className="none">

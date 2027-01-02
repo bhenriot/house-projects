@@ -6,12 +6,22 @@ export const PEOPLE = { boris: 'Boris', mui: 'Mui' } as const;
 /** In full under 1,000, then as k with at most one decimal. */
 export const euros = (n: number) => '€' + (n >= 1000 ? `${Math.round(n / 100) / 10}k` : n);
 
-/** "€4k–9k" for two figures, "~€120" for one, "" for none. */
-export function budget(p: Pick<Project, 'diyEur' | 'contractorEur'>): string {
-  const costs = [p.diyEur, p.contractorEur].filter((n) => n !== null).sort((a, b) => a - b);
-  const [low, high] = costs.map(euros);
-  if (low === undefined) return '';
-  return high === undefined || high === low ? `~${low}` : `${low}–${high.slice(1)}`;
+/**
+ * "€4k–9k" for two figures, "~€120" for one, "" for none. Claude's are in parentheses: "(€4k–9k)", "(~€120)", and
+ * "€4k–(9k)" when only the higher one is Claude's.
+ */
+export function budget(p: Pick<Project, 'diyEur' | 'contractorEur' | 'diyBy' | 'contractorBy'>): string {
+  const costs = [
+    { eur: p.diyEur, claude: p.diyBy === 'claude' },
+    { eur: p.contractorEur, claude: p.contractorBy === 'claude' },
+  ].flatMap(({ eur, claude }) => (eur === null ? [] : [{ eur, text: euros(eur), claude }]));
+  costs.sort((a, b) => a.eur - b.eur);
+  const [low, high] = costs;
+  const mark = (text: string, claude: boolean) => (claude ? `(${text})` : text);
+  if (!low) return '';
+  if (!high || high.text === low.text) return mark(`~${low.text}`, costs.every((c) => c.claude));
+  const top = high.text.slice(1);
+  return low.claude && high.claude ? `(${low.text}–${top})` : `${mark(low.text, low.claude)}–${mark(top, high.claude)}`;
 }
 
 /** What someone typed as a cost: 1200, 1,200, 1.2k, €1200. Null when empty, undefined when it isn't a cost. */

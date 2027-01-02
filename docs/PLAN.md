@@ -26,8 +26,10 @@ Users: Boris and Mui only, equal rights, English, iPhone first, desktop too. One
   fighting the scroll, and there must be a non-drag way too ("Move to top", "Move to position…").
 - Layout is open: an even grid numbered from top left, or one column with large pictures. The Designer explores both.
 - Statuses: **Idea** (default), **Planned**, **Doing**, **Done**. Done projects leave the board and stay viewable in a Done view.
-- Search: title, description, steps, comments. Filter: status, owner. Sort: my order (default), cost, newest.
-- Dragging is on only in "my order" with no search or filter, and the screen says why when it's off.
+- Search: title, description, steps, comments. One filter: owner, as checkboxes (Boris, Mui, Nobody, all ticked),
+  always visible on the same line as search and settings. No sorting, no status filter (Boris, 2027-01-02).
+- Each card shows its owner, if it has one (Boris, 2027-01-02).
+- Dragging is on only with no search and every owner ticked, and the screen says why when it's off.
 
 ### Project
 | Field | Rule |
@@ -52,6 +54,7 @@ Users: Boris and Mui only, equal rights, English, iPhone first, desktop too. One
 ### Budget
 - Shown as a range from the lower cost to the higher: DIY 10k and contractor 20k reads **€10k–20k**.
 - If only one is known or realistic (few people build an extension themselves), show that one: **~€20k**.
+- Claude's figures are in parentheses, each one on its own: (€4k–9k), or €4k–(9k) when only the 9k is Claude's (Boris, 2027-01-02).
 - Costs are euros, VAT included.
 - **Claude's figures are rounded up** (Boris, 2027-01-01): to the next €10 below €500, €100 below €5,000, €500 below €20,000,
   €1,000 above. A cost someone typed is never rounded.

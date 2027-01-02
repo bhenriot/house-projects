@@ -156,7 +156,7 @@ Boris tried these timings on 2027-01-01 and wants them kept.
 - Listen to `touchmove` with `passive: false` and block scrolling only after the card is lifted.
 - Turn off text selection and the iOS long-press menu on cards (`-webkit-touch-callout: none`).
 - The prototype's auto-scroll speed is per frame. In the app, tie it to time so a 120Hz screen isn't twice as fast.
-- No dragging in Done, offline, or while searching, filtering or sorting. In that last case, the bar explaining why pulses twice.
+- No dragging in Done, offline, or while searching or with an owner unticked. In that last case, the bar explaining why pulses twice.
 - Without dragging: "…", then "Move to top" or "Move to position…".
 
 ## Dragging steps
@@ -208,12 +208,12 @@ Same on the project page and in "Add more details".
 **Notices on the board**
 
 - Offline: "You’re offline. You can look, but not change anything."
-- Dragging off: "N of N shown. Dragging is off while you search." or "…while a filter is on." or "…while the order isn’t yours." Button: "Clear". Leave out the count when all are shown.
+- Dragging off: "N of N shown. Dragging is off while you search." or "…while some are hidden." Button: "Clear". Leave out the count when all are shown.
 
 **Empty screens**
 
 - Board: "No projects yet", "Add the first thing you want to do in the house. A title is enough.", button "Add project".
-- Search: "Nothing found", "Try another word, or clear the filters."
+- Search: "Nothing found", "Try another word, or tick more owners above."
 - Done: "Nothing finished yet", "Projects you mark as Done move here."
 - Done, with projects: "To bring one back, open it and change its status."
 

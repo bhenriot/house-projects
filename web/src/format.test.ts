@@ -12,7 +12,20 @@ describe('budget', () => {
     [1000, 1010, '~€1k'],
     [0, 300, '€0–300'],
     [null, null, ''],
-  ])('%s and %s is %s', (diyEur, contractorEur, text) => expect(budget({ diyEur, contractorEur })).toBe(text));
+  ])('%s and %s is %s', (diyEur, contractorEur, text) =>
+    expect(budget({ diyEur, contractorEur, diyBy: 'person', contractorBy: 'person' })).toBe(text));
+
+  it.each([
+    [4000, 'claude', 9000, 'claude', '(€4k–9k)'],
+    [4000, 'person', 9000, 'claude', '€4k–(9k)'],
+    [4000, 'claude', 9000, 'person', '(€4k)–9k'],
+    [9000, 'claude', 4000, 'person', '€4k–(9k)'],
+    [null, 'claude', 35000, 'claude', '(~€35k)'],
+    [120, 'person', null, 'claude', '~€120'],
+    [1000, 'person', 1010, 'claude', '~€1k'],
+    [1000, 'claude', 1010, 'claude', '(~€1k)'],
+  ] as const)('puts Claude’s in parentheses: %s by %s, %s by %s', (diyEur, diyBy, contractorEur, contractorBy, text) =>
+    expect(budget({ diyEur, diyBy, contractorEur, contractorBy })).toBe(text));
 });
 
 describe('readEuros', () => {

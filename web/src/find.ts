@@ -1,19 +1,20 @@
-// Searching, filtering and sorting the board. All on the device: it has every project anyway, also offline.
-import type { Person, Project, ProjectStatus } from '@house/shared';
+// Searching and filtering the board. All on the device: it has every project anyway, also offline.
+import type { Person, Project } from '@house/shared';
+
+export type Owner = Person | 'nobody';
+export const OWNERS: readonly Owner[] = ['boris', 'mui', 'nobody'];
 
 export interface Find {
   q: string;
-  status: Exclude<ProjectStatus, 'done'> | null;
-  owner: Person | 'nobody' | null;
-  sort: 'mine' | 'cost' | 'newest';
+  /** Whose projects show. */
+  owners: readonly Owner[];
 }
-export const ALL: Find = { q: '', status: null, owner: null, sort: 'mine' };
+export const ALL: Find = { q: '', owners: OWNERS };
 
-/** Why dragging is off. Null when everything shows in our own order. */
+/** Why dragging is off. Null when everything shows. */
 export function offBecause(f: Find): string | null {
   if (f.q.trim()) return 'you search';
-  if (f.status || f.owner) return 'a filter is on';
-  return f.sort === 'mine' ? null : 'the order isn’t yours';
+  return f.owners.length < OWNERS.length ? 'some are hidden' : null;
 }
 
 /** Without accents and capitals, and exactly as long, so places in it are places in the text. */
@@ -55,20 +56,9 @@ export function hitIn(p: Project, query: string): Hit | null | undefined {
   return undefined;
 }
 
-const cost = (p: Project) => Math.min(p.diyEur ?? Infinity, p.contractorEur ?? Infinity);
-
-export function search(projects: Project[], f: Find): { project: Project; hit: Hit | null }[] {
-  const found = projects.flatMap((project) => {
-    if (f.status && project.status !== f.status) return [];
-    if (f.owner && (project.owner ?? 'nobody') !== f.owner) return [];
+export const search = (projects: Project[], f: Find): { project: Project; hit: Hit | null }[] =>
+  projects.flatMap((project) => {
+    if (!f.owners.includes(project.owner ?? 'nobody')) return [];
     const hit = hitIn(project, f.q);
     return hit === undefined ? [] : [{ project, hit }];
   });
-  if (f.sort === 'newest') found.sort((a, b) => b.project.id - a.project.id);
-  if (f.sort === 'cost')
-    found.sort((a, b) => {
-      const [x, y] = [cost(a.project), cost(b.project)];
-      return x === y ? 0 : x - y;
-    });
-  return found;
-}

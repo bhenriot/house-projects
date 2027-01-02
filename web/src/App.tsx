@@ -95,7 +95,7 @@ export function App() {
   const [find, setFind] = useState(ALL);
   const [finding, setFinding] = useState(false);
   const home = () => {
-    setFind(ALL);
+    setFind((f) => ({ ...f, q: '' }));
     setFinding(false);
     if (view !== 'board') close();
   };
@@ -131,12 +131,13 @@ export function App() {
       <div id="app" inert={page || sheet}>
         <Header
           view={view}
-          q={find.q}
+          find={find}
           finding={finding}
           onSearch={(q) => {
             setFind((f) => ({ ...f, q }));
             if (view !== 'board') close();
           }}
+          onOwners={(owners) => setFind((f) => ({ ...f, owners }))}
           onFinding={setFinding}
           onHome={home}
           onMenu={() => setMenu(true)}
@@ -149,7 +150,7 @@ export function App() {
               </div>
             </div>
           )}
-          {board && view === 'board' && <Board projects={board} find={find} filters={finding} onFind={(f) => setFind((now) => ({ ...now, ...f }))} />}
+          {board && view === 'board' && <Board projects={board} find={find} onClear={() => setFind(ALL)} />}
           {done && view === 'done' && <DoneBoard projects={done} />}
           {projects && view === 'settings' && <Settings question={route.page === 'settings' ? route.question : null} />}
           {!projects && failed && (
@@ -169,7 +170,8 @@ export function App() {
         <AddPage
           onClose={close}
           onAdded={(id) => {
-            home(); // nothing may hide the new one
+            home();
+            setFind(ALL); // nothing may hide the new one
             added(id);
           }}
         />
